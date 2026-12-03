@@ -1,0 +1,61 @@
+{
+  "name": "festoon",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Seasonal, holiday and sale-event storefront decorations for Shopify, rendered only through a theme app extension.",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build:runtime && remix vite:build",
+    "build:runtime": "node packages/runtime/build.mjs",
+    "dev": "shopify app dev",
+    "config:link": "shopify app config link",
+    "deploy": "npm run build:runtime && shopify app deploy",
+    "generate:textures": "node scripts/generate-textures.mjs",
+    "setup": "prisma generate && prisma migrate deploy",
+    "start": "remix-serve ./build/server/index.js",
+    "docker-start": "npm run setup && npm run start",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "npm run build:runtime && playwright test --trace off",
+    "lighthouse": "npm run build:runtime && node scripts/lighthouse.mjs",
+    "size": "node packages/runtime/build.mjs --check"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.19.0",
+    "@remix-run/dev": "2.17.5",
+    "@remix-run/fs-routes": "2.17.5",
+    "@remix-run/node": "2.17.5",
+    "@remix-run/react": "2.17.5",
+    "@remix-run/serve": "2.17.5",
+    "@shopify/app-bridge-react": "^4.2.0",
+    "@shopify/polaris": "^13.9.5",
+    "@shopify/polaris-icons": "^9.3.0",
+    "@shopify/shopify-app-remix": "^6.0.7",
+    "@shopify/shopify-app-session-storage-prisma": "^11.0.5",
+    "isbot": "^5.1.0",
+    "prisma": "^6.19.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "vite-tsconfig-paths": "^5.1.4"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@types/node": "^22.10.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "esbuild": "^0.25.0",
+    "jsdom": "^26.0.0",
+    "lighthouse": "^12.6.0",
+    "sharp": "^0.34.0",
+    "typescript": "~5.9.0",
+    "vite": "^6.3.0",
+    "vitest": "^3.2.0"
+  },
+  "engines": {
+    "node": ">=20.19"
+  }
+}

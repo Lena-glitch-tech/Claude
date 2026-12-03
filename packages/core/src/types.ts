@@ -1,0 +1,209 @@
+/**
+ * Festoon configuration model.
+ *
+ * The same shape is stored in the app database (draft) and published to the
+ * AppInstallation app-data metafield `festoon.config` (storefront snapshot).
+ * Keep it compact: every byte is inlined into every storefront page.
+ */
+
+export const OCCASIONS = [
+  // Seasonal
+  "christmas", "winter", "halloween", "autumn", "spring", "summer",
+  // Holidays
+  "valentines", "easter", "lunar-new-year", "ramadan-eid", "diwali", "new-year",
+  // Sale events
+  "black-friday", "cyber-monday", "flash-sale", "clearance", "grand-opening", "anniversary",
+] as const;
+export type Occasion = (typeof OCCASIONS)[number];
+
+export const STYLES = ["classy", "realistic", "doodle", "flat", "retro"] as const;
+export type Style = (typeof STYLES)[number];
+
+export const PARTICLE_SHAPES = ["snow", "confetti", "leaves", "petals", "hearts", "sparkles", "custom"] as const;
+export type ParticleShape = (typeof PARTICLE_SHAPES)[number];
+
+export const HEADER_KINDS = ["garland", "lights", "bunting", "icicles"] as const;
+export type HeaderKind = (typeof HEADER_KINDS)[number];
+
+export const CORNERS = ["tl", "tr", "bl", "br"] as const;
+export type Corner = (typeof CORNERS)[number];
+
+export const PAGE_TYPES = ["all", "home", "collection", "product", "cart", "page", "blog", "search", "other"] as const;
+export type PageType = (typeof PAGE_TYPES)[number];
+
+export type PerfMode = "auto" | "saver" | "full";
+export type PlanId = "free" | "season" | "pro";
+
+/** Which devices an element shows on. */
+export interface Devices {
+  desktop: boolean;
+  mobile: boolean;
+}
+
+export interface ParticlesEl {
+  on: boolean;
+  devices: Devices;
+  shape: ParticleShape;
+  /** CDN URL of a merchant-uploaded image, used when shape = "custom". */
+  image: string;
+  /** 0–100 */
+  density: number;
+  /** 0–100 */
+  speed: number;
+  /** 0–100 */
+  size: number;
+  /** -100 (blowing left) … 100 (blowing right) */
+  wind: number;
+  /** 0–100 */
+  opacity: number;
+  /** Multiplier (0–100 %) applied to density on mobile. */
+  mobileDensity: number;
+}
+
+export interface HeaderEl {
+  on: boolean;
+  devices: Devices;
+  kind: HeaderKind;
+  /** "top" hangs from the top of the page, "header" from the bottom edge of the theme header. */
+  anchor: "top" | "header";
+  twinkle: boolean;
+  /** 0–100 → scales the decor height */
+  size: number;
+}
+
+export interface CornersEl {
+  on: boolean;
+  devices: Devices;
+  positions: Corner[];
+  /** Thin decorative frame around the viewport. */
+  frame: boolean;
+  /** 0–100 */
+  size: number;
+  image: string;
+}
+
+export interface HeroEl {
+  on: boolean;
+  devices: Devices;
+  /** Optional CSS selector of the hero element; auto-detected when empty. */
+  selector: string;
+}
+
+export interface RibbonEl {
+  on: boolean;
+  devices: Devices;
+  kind: "corner" | "bar";
+  /** For kind = "corner" */
+  corner: "tl" | "tr";
+  text: string;
+  /** ISO 8601 instant the countdown ends at; empty = no countdown. */
+  endsAt: string;
+  /** Discount code shown with a copy button; empty = none. */
+  code: string;
+  link: string;
+}
+
+export interface BadgesEl {
+  on: boolean;
+  devices: Devices;
+  /** Default badge text, e.g. "Holiday Pick". */
+  text: string;
+  /** How the admin chooses products. Resolved at publish time into `items`. */
+  rule: { mode: "manual" | "tag" | "collection" | "on-sale"; value: string };
+  /** handle → badge text ("-30%", "Holiday Pick"). Filled at publish time. */
+  items: Record<string, string>;
+}
+
+export interface CursorEl {
+  on: boolean;
+}
+
+export interface SoundEl {
+  on: boolean;
+  /** 0–100 */
+  volume: number;
+}
+
+export interface PackElements {
+  particles: ParticlesEl;
+  header: HeaderEl;
+  corners: CornersEl;
+  hero: HeroEl;
+  ribbon: RibbonEl;
+  badges: BadgesEl;
+  cursor: CursorEl;
+  sound: SoundEl;
+}
+
+export interface Targeting {
+  pages: PageType[];
+  /** Path patterns, `*` wildcard, e.g. "/collections/sale*". Matched in addition to `pages`. */
+  include: string[];
+  /** Path patterns that always hide decor. */
+  exclude: string[];
+}
+
+export interface Pack {
+  id: string;
+  name: string;
+  occasion: Occasion;
+  style: Style;
+  /** 2–5 hex colors; index 0 = primary, 1 = secondary, 2 = accent, 3+ extras. */
+  palette: string[];
+  targeting: Targeting;
+  elements: PackElements;
+}
+
+export interface ScheduleEntry {
+  id: string;
+  packId: string;
+  /** Wall-clock "YYYY-MM-DDTHH:mm" in `tz`. */
+  start: string;
+  end: string;
+  /** IANA timezone, or "local" to use each shopper's own clock. */
+  tz: string;
+  /** ISO 3166-1 alpha-2 codes; empty = every country. */
+  countries: string[];
+  repeat: "none" | "yearly";
+  /** Higher wins when entries overlap. */
+  priority: number;
+}
+
+export interface A11ySettings {
+  /** Always show a small "pause animations" control while anything moves. */
+  pauseControl: boolean;
+  /** Fade particles over text, buttons and navigation. */
+  textSafe: boolean;
+  /** "respect": follow prefers-reduced-motion. "always-static": never animate. */
+  motion: "respect" | "always-static";
+}
+
+export interface FestoonConfig {
+  v: 1;
+  /** Master toggle. */
+  enabled: boolean;
+  plan: PlanId;
+  /** Epoch ms after which the storefront falls back to the free plan (season pass). 0 = never. */
+  planExpiresAt: number;
+  poweredBy: boolean;
+  perf: PerfMode;
+  a11y: A11ySettings;
+  /** Shop IANA timezone. */
+  tz: string;
+  /** Pack shown when no schedule entry is active; null = nothing. */
+  activePackId: string | null;
+  packs: Pack[];
+  schedule: ScheduleEntry[];
+}
+
+/** Context the storefront knows about the current request. */
+export interface PageContext {
+  /** Shopify `template.name`, e.g. "index", "product", "collection". */
+  template: string;
+  /** `request.path` */
+  path: string;
+  /** Shopper country ISO code from `localization.country`. */
+  country: string;
+  mobile: boolean;
+  designMode?: boolean;
+}

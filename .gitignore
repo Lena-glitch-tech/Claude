@@ -1,0 +1,17 @@
+node_modules
+/build
+/public/build
+/public/festoon
+.cache
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite-journal
+prisma/dev.sqlite*
+.shopify
+test-results
+playwright-report
+reports/lighthouse/*.html
+extensions/*/dist
+.DS_Store
