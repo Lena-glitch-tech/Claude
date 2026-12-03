@@ -30,7 +30,12 @@
       }
     }
   </script>
-  <script src="{{ 'festoon.js' | asset_url }}" defer></script>
+  {%- comment -%}
+    Load on idle: the runtime is injected after the page's load event, so the
+    parser never discovers it and it never competes with theme CSS, fonts or
+    the LCP image.
+  {%- endcomment -%}
+  <script>(function(){function l(){var s=document.createElement("script");s.src={{ 'festoon.js' | asset_url | json }};s.async=true;document.head.appendChild(s)}function i(){"requestIdleCallback"in window?requestIdleCallback(l,{timeout:3000}):setTimeout(l,200)}document.readyState==="complete"?i():addEventListener("load",i,{once:true})})()</script>
 {%- endif -%}
 
 {% schema %}

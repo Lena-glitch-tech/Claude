@@ -1,0 +1,211 @@
+# Festoon
+
+Seasonal, holiday and sale decorations for Shopify storefronts, with no theme code.
+
+Merchants pick an occasion (18 of them, from Christmas to Clearance) and a style:
+Classy, Realistic, Doodle, Flat or Retro. They place the decorations on a live
+preview of their store and schedule the whole year. Festoon delivers everything
+through a **Theme App Extension**, so turning the app embed off, or
+uninstalling, removes every decoration at once.
+
+* **Storefront**: one `<canvas>` of particles plus SVG header decor, corners,
+  page frame, hero frame, sale ribbon or bar with a countdown and copyable
+  discount code, product badges, an optional cursor trail and opt-in synthesized
+  chimes. The core runtime is **under 15 KB gzipped** and loads on idle. It adds
+  zero layout shift and never sits over the cart, nav or add-to-cart.
+* **Admin** (embedded, Polaris):
+  * onboarding in three steps
+  * gallery
+  * pack editor with drag-and-drop placement on a live storefront snapshot
+  * per-page and per-device targeting
+  * brand palette suggestions from the theme
+  * image uploads
+  * calendar and list scheduling with timezones, "queue my year" and geo-targeting
+  * settings and plans
+* **Plans** (Shopify Billing API):
+
+  | Plan | Price | What you get |
+  |---|---|---|
+  | Free | $0 | 1 pack, Flat and Doodle styles, particles, header and corners, small "Festoon" credit |
+  | Season Pass | $9.99 one-time | 60 days of everything; passes stack |
+  | Pro | $4.99/month or $39/year | Everything all year, plus geo-targeting; 7-day trial |
+
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how it fits together.
+
+```
+app/                      Remix admin (routes, Polaris components, server libs)
+packages/core/            @festoon/core: config parsing, scheduling/timezones, plans, billing state, targeting
+packages/runtime/         storefront runtime + 5 style kits + admin preview bridge (built with esbuild)
+extensions/festoon-theme/ theme app extension: app embed + hero/countdown/badge app blocks + built assets
+prisma/                   Session, Shop (draft config), BillingEvent, Upload
+scripts/                  fixture server, Lighthouse before/after, texture generator
+tests/                    Playwright e2e + theme fixtures
+reports/                  latest Lighthouse results
+```
+
+## Setup
+
+Requirements:
+
+* Node 20 or newer.
+* A [Shopify Partner](https://partners.shopify.com) account and a development store.
+* [Shopify CLI](https://shopify.dev/docs/api/shopify-cli) 3.x (`npm i -g @shopify/cli`).
+
+```sh
+npm install
+cp .env.example .env          # DATABASE_URL for local SQLite
+npm run setup                 # prisma generate + migrate
+npm run config:link           # create/link the app in your Partner org (writes client_id into shopify.app.toml)
+npm run dev                   # = shopify app dev
+```
+
+`shopify app dev` builds the theme extension, starts a tunnel and the Remix
+server, and prints an install link for your dev store. Then:
+
+1. Open the app in your store admin and pick a pack in **Gallery**.
+2. Follow the onboarding link to turn on the **Festoon decorations** app
+   embed. The theme editor opens with it pre-selected.
+3. Press **Publish**. Use **View on store** to see it live.
+
+The storefront runtime is prebuilt into `extensions/festoon-theme/assets`. After
+changing anything in `packages/runtime` or `packages/core`, run
+`npm run build:runtime`; `npm run size` also enforces the size budgets.
+
+Billing in development: charges are created as **test charges** whenever
+`NODE_ENV !== "production"`, or when `BILLING_TEST=true` is set. Use this on
+review stores.
+
+## Testing
+
+```sh
+npm test               # vitest: config parsing, scheduling + DST/timezones, plans & billing state, targeting, runtime (jsdom), admin libs
+npm run typecheck
+npm run test:e2e       # Playwright against local theme fixtures, desktop + Pixel 7
+PW_ALL_BROWSERS=1 npm run test:e2e   # + Firefox, WebKit, iPhone (run `npx playwright install firefox webkit` first)
+npm run lighthouse     # before/after, mobile, median of 5 → reports/lighthouse.md
+```
+
+The e2e suite runs every fixture with the full Christmas pack and checks:
+
+* no console errors;
+* a **CLS of 0**, including while scrolling;
+* decor layers ignore pointer events;
+* the cart icon, nav links, add-to-cart and Buy now stay clickable
+  (`elementFromPoint`) in every style;
+* `prefers-reduced-motion` gives still decor with no animation loop;
+* the pause button stops animation and remembers the choice;
+* decor hides while the cart drawer is open;
+* the countdown is exposed as `role="timer"` and the discount code can be copied;
+* `?festoon=off` turns everything off;
+* **nothing is drawn over text**, so text keeps the contrast the theme gave it.
+
+**About the fixtures.** `tests/fixtures/themes` holds hand-written
+approximations of common Online Store 2.0 layouts:
+
+* `dawn-*` uses Dawn's class names, with a sticky header, sticky add-to-cart and
+  cart drawer.
+* `classic` has a centred logo, an announcement bar and a full-bleed slideshow.
+* `overlay` has a transparent header over the hero.
+* `minimal` has a bare header.
+
+They are **not** the real themes, and running Dawn itself in CI would need a
+store. Before a release, do the manual pass below on real themes.
+
+### Real-theme checklist
+
+Run this on a dev store, with the full Christmas pack, on **Dawn, Refresh,
+Sense and Craft** (all free), plus any paid theme you target:
+
+- [ ] Header decor hangs under the header. It follows a sticky header on
+      scroll and leaves gaps around the logo and icons.
+- [ ] The cart icon, search, account and menu can all be clicked. The mobile
+      menu drawer and cart drawer hide the decor.
+- [ ] On a product page, Add to cart, Buy it now and the sticky add-to-cart bar
+      are uncovered. The pause button sits above the sticky bar.
+- [ ] The hero frame wraps the first slideshow or image banner.
+- [ ] Badges sit on the right product cards: manual, tag, collection and
+      on-sale rules.
+- [ ] The theme editor works with the embed on: section reorder and
+      re-render, and `request.design_mode`.
+- [ ] Lighthouse on the live store:
+      `npm run lighthouse -- --url https://STORE.myshopify.com/`.
+      "Before" uses `?festoon=off` and "after" is the live store. The drop must
+      be **2 points or less**.
+- [ ] Safari iOS and Firefox: the canvas renders, the pause control works and
+      code copy works.
+
+## Performance results
+
+See [reports/lighthouse.md](reports/lighthouse.md). The report uses applied
+(DevTools) throttling, mobile preset, median of 5:
+
+* FCP, LCP and CLS do not change.
+* TBT goes up by 0 to about 20 ms.
+* The fixture pages score 100 before and after. They are much lighter than a
+  real store, so the real-store run above is the one that counts. The script
+  exits non-zero if the budget is exceeded.
+
+Safeguards:
+
+* inline idle loader;
+* style chunks loaded on demand;
+* device tiers and DPR caps;
+* FPS-based particle shedding and auto-stop;
+* pause when the tab is hidden or the canvas is off-screen;
+* transform-only movement;
+* elements mounted one per task.
+
+## Deploying
+
+1. **Database.** Production needs Postgres. Set `provider = "postgresql"` in
+   `prisma/schema.prisma`, delete `prisma/migrations`, run
+   `npx prisma migrate dev --name init` against a Postgres `DATABASE_URL`, and
+   commit the result.
+2. **Host (Fly.io example).** `Dockerfile` and `fly.toml` are included.
+   ```sh
+   fly launch --no-deploy
+   fly postgres create && fly postgres attach <db-app>     # sets DATABASE_URL
+   fly secrets set SHOPIFY_API_KEY=... SHOPIFY_API_SECRET=... SHOPIFY_APP_URL=https://<app>.fly.dev
+   fly deploy
+   ```
+   The container runs `prisma migrate deploy` on start.
+3. **App config and extension.** Set `application_url` and the redirect URLs
+   in `shopify.app.toml` to your host, then run `npm run deploy`. This builds
+   the runtime and runs `shopify app deploy`, which pushes the app config,
+   webhooks and the theme extension as a new app version.
+4. Set `NODE_ENV=production`. Charges become real unless `BILLING_TEST=true`.
+
+### App Store and Built for Shopify notes
+
+* No ScriptTag API and no theme file edits. Uninstalling leaves nothing behind:
+  Shopify removes the embed, the blocks and the app-owned metafields.
+  `shop/redact` deletes our data.
+* The app is embedded, uses session-token auth and App Bridge navigation, and
+  relies on Polaris throughout.
+* All storefront animation can be stopped. `prefers-reduced-motion` is
+  respected. Text is never covered. The countdown is announced politely, about
+  once a minute.
+* Mandatory compliance webhooks are handled in
+  `app/routes/webhooks.compliance.tsx`. Festoon stores no customer data.
+* All charges go through the Billing API (`app/routes/app.billing.tsx`), with
+  test charges in development.
+* **Polaris React is in maintenance mode**: Shopify now recommends Polaris web
+  components. The admin uses `@shopify/polaris` 13, which is still supported
+  and accepted for Built for Shopify. Plan the migration before it is
+  deprecated.
+
+## Known limitations
+
+* The dates for Ramadan/Eid, Diwali and Lunar New Year come from built-in
+  tables for 2026–2030 (`TABLE_YEARS` in `packages/core/src/schedule/calendar.ts`).
+  Extend the tables before 2031. Islamic and Hindu dates are approximate, and
+  regional observance can differ by a day. Merchants see this note in **Schedule**.
+* The placement editor fetches the public storefront HTML on the server and
+  strips its scripts. It cannot preview password-protected stores, so it falls
+  back to a built-in demo store, and script-rendered sections show as static
+  markup.
+* Badge rules (tag, collection, on sale) are resolved when you publish, up to
+  250 products. Re-publish after big catalog changes. Billing webhooks also
+  republish automatically.
+* The fixture-based e2e and Lighthouse runs are approximations. See the
+  real-theme checklist above.

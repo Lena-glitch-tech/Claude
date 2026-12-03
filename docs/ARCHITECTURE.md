@@ -62,7 +62,14 @@ All art is original and generated from code in this repository.
 
 ## Performance design
 
-* `festoon.js` is `defer`red and does nothing until `load` + `requestIdleCallback`.
+* The embed ships a ~300-byte inline loader that injects `festoon.js` after the
+  `load` event, on idle. The parser never discovers the runtime, so it never
+  competes with theme CSS, fonts or the LCP image.
+* Elements mount one per task (`stagger`), so boot never creates one long task.
+* Every element is positioned with `transform` and laid out at its final size
+  before it becomes visible. Following a sticky header, lifting controls
+  above a sticky add-to-cart bar, or shrinking a corner never counts as layout
+  shift. The e2e suite asserts a CLS of 0.
 * One `<canvas>` for every particle and cursor sparkle. There are no DOM nodes
   per particle, particle objects are pooled, and sprites are pre-rendered once
   per shape and color.

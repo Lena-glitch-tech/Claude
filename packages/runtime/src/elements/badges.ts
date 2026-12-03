@@ -1,6 +1,6 @@
 import { readableOn, type BadgesEl } from "@festoon/core";
 import { debounce } from "../env";
-import { el, type Mounted, type SceneCtx } from "./types";
+import { el, type Mounted, type SceneCtx, at } from "./types";
 
 const CARD = ".card-wrapper,.product-card,.product-item,.grid-product,.card,.grid__item,li,article";
 const MAX_BADGES = 60;
@@ -37,7 +37,7 @@ export function mountBadges(s: SceneCtx, cfg: BadgesEl): Mounted {
         const b = s.toLayer(r);
         const n = el(s.doc, "div", `fe-bd fe-s-${s.pack.style}`, s.pg);
         n.textContent = text || cfg.text;
-        n.style.cssText = `left:${Math.round(b.x + 8)}px;top:${Math.round(b.y + 8)}px;background:${bg};color:${fg}`;
+        n.style.cssText = `${at(b.x + 8, b.y + 8)};background:${bg};color:${fg}`;
         nodes.push(n);
       }
     }

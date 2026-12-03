@@ -41,4 +41,6 @@ export const el = <K extends keyof HTMLElementTagNameMap>(doc: Document, tag: K,
   return e;
 };
 
-export const px = (b: Box) => `left:${Math.round(b.x)}px;top:${Math.round(b.y)}px;width:${Math.round(b.w)}px;height:${Math.round(b.h)}px`;
+/** Positions via transform: moving decor (e.g. following a sticky header) never counts as layout shift. */
+export const at = (x: number, y: number) => `transform:translate(${Math.round(x)}px,${Math.round(y)}px)`;
+export const px = (b: Box) => `${at(b.x, b.y)};width:${Math.round(b.w)}px;height:${Math.round(b.h)}px`;

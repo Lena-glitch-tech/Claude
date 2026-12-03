@@ -19,7 +19,8 @@ export const HEADER_SELECTORS =
 export const HERO_SELECTORS =
   "[data-fe-hero],.banner,slideshow-component,.slideshow,.image-banner,.hero,[class*='hero'],[id*='image_banner'],[id*='slideshow']";
 /** Extra boxes protected in text-safe mode. */
-export const TEXT_SELECTORS = "h1,h2,.price,.banner__heading,.banner__text,.product__title,button,.button";
+/** Text that particles must never cover (WCAG AA contrast is only guaranteed where nothing is drawn). */
+export const TEXT_SELECTORS = "h1,h2,h3,h4,p,li>a,label,.price,.banner__heading,.banner__text,.product__title,.card__heading,.caption,button,.button";
 
 export interface SceneOptions {
   pack: Pack;
@@ -37,6 +38,8 @@ export interface SceneOptions {
   now?: () => number;
   /** Watch drawers/modals and hide decor while they are open (storefront only). */
   watchOverlays?: boolean;
+  /** Mount each element in its own task so boot never makes one long task (storefront). */
+  stagger?: boolean;
   onEvent?: (name: "degraded" | "mounted", detail?: unknown) => void;
 }
 
@@ -61,6 +64,7 @@ export class Scene {
   paused: boolean;
   private parts: Mounted[] = [];
   private controls: { destroy(): void; update(): void } | null = null;
+  private destroyed = false;
   private cleanups: (() => void)[] = [];
   private safeCache: { t: number; boxes: Box[] } = { t: -Infinity, boxes: [] };
   private visible = true;
@@ -175,7 +179,7 @@ export class Scene {
         countScale: scale,
         dprCap: TIER_DPR[this.tier],
         kit: o.kit,
-        safeBoxes: o.a11y.textSafe ? () => collectSafeBoxes(o.contained ? root : doc, TEXT_SELECTORS) : undefined,
+        safeBoxes: o.a11y.textSafe ? () => collectSafeBoxes(o.contained ? root : doc, TEXT_SELECTORS, 200) : undefined,
         onDegrade: () => o.onEvent?.("degraded", { tier: this.tier }),
       });
       this.field.resize(ctx.width(), ctx.height());
@@ -192,18 +196,24 @@ export class Scene {
     }
 
     const kit = o.kit;
+    const jobs: (() => Mounted)[] = [];
     if (kit) {
       injectCss(doc, `festoon-css-${kit.id}`, kit.css);
-      if (show(el$.header)) this.parts.push(kit.mount.header(ctx, el$.header));
-      if (show(el$.corners)) this.parts.push(kit.mount.corners(ctx, el$.corners));
-      if (show(el$.hero)) this.parts.push(kit.mount.hero(ctx, el$.hero));
+      if (show(el$.header)) jobs.push(() => kit.mount.header(ctx, el$.header));
+      if (show(el$.corners)) jobs.push(() => kit.mount.corners(ctx, el$.corners));
+      if (show(el$.hero)) jobs.push(() => kit.mount.hero(ctx, el$.hero));
     }
-    if (show(el$.badges)) this.parts.push(mountBadges(ctx, el$.badges));
-    let countdown = false;
-    if (show(el$.ribbon)) {
-      this.parts.push(mountRibbon(ctx, el$.ribbon));
-      countdown = !!el$.ribbon.endsAt;
-    }
+    if (show(el$.badges)) jobs.push(() => mountBadges(ctx, el$.badges));
+    const countdown = show(el$.ribbon) && !!el$.ribbon.endsAt;
+    if (show(el$.ribbon)) jobs.push(() => mountRibbon(ctx, el$.ribbon));
+    const run = (job: () => Mounted) => {
+      if (this.destroyed) return;
+      const part = job();
+      if (this.paused) part.setPaused?.(true);
+      this.parts.push(part);
+    };
+    if (o.stagger) jobs.forEach((job, i) => setTimeout(() => run(job), 16 * (i + 1)));
+    else jobs.forEach(run);
 
     const animated = (motion && (!!this.field || (show(el$.header) && el$.header.twinkle))) || countdown;
     this.controls = mountControls(ctx, {
@@ -213,7 +223,6 @@ export class Scene {
       sound: { on: el$.sound.on, volume: el$.sound.volume },
       poweredBy: o.poweredBy,
     });
-    if (this.paused) this.parts.forEach((p) => p.setPaused?.(true));
 
     // Keep geometry in sync without touching the theme's layout.
     const refresh = debounce(() => this.refresh(), 150);
@@ -301,6 +310,7 @@ export class Scene {
   }
 
   destroy(): void {
+    this.destroyed = true;
     this.field?.stop();
     this.parts.forEach((p) => p.destroy());
     this.controls?.destroy();

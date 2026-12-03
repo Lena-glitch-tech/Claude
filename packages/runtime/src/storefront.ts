@@ -106,6 +106,7 @@ function boot(): void {
       perf: cfg.perf,
       poweredBy: cfg.poweredBy,
       watchOverlays: true,
+      stagger: true,
     }).mount();
   });
 

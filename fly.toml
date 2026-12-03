@@ -1,0 +1,19 @@
+# fly launch --no-deploy, then: fly secrets set SHOPIFY_API_KEY=... SHOPIFY_API_SECRET=... DATABASE_URL=...
+app = "festoon"
+primary_region = "iad"
+
+[env]
+  PORT = "3000"
+  SCOPES = "read_themes,read_products,write_files"
+  SHOPIFY_APP_HANDLE = "festoon"
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 1
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

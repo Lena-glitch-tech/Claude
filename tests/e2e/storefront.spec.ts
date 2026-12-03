@@ -1,0 +1,136 @@
+import { expect, test, type Page } from "@playwright/test";
+
+const THEMES = ["dawn-index", "dawn-product", "classic-index", "overlay-index", "minimal-index"];
+const ALL = "particles,header,corners,hero,ribbon,badges";
+
+declare global {
+  interface Window {
+    __cls: number;
+    Festoon: { scene: { field?: { running: boolean; count: number }; staticMode: boolean; refresh(): void } | null };
+  }
+}
+
+async function open(page: Page, path: string, errors: string[] = []) {
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+  await page.addInitScript(() => {
+    window.__cls = 0;
+    new PerformanceObserver((list) => {
+      for (const e of list.getEntries() as (PerformanceEntry & { value: number; hadRecentInput: boolean })[]) if (!e.hadRecentInput) window.__cls += e.value;
+    }).observe({ type: "layout-shift", buffered: true });
+  });
+  await page.goto(path);
+  await page.waitForSelector(".fe-fx", { state: "attached" });
+  await page.waitForTimeout(600);
+}
+
+/** True when the element under the centre of `selector` is that element (or inside it). */
+async function clickable(page: Page, selector: string) {
+  return page.evaluate((sel) => {
+    const nodes = [...document.querySelectorAll<HTMLElement>(sel)].filter((n) => n.getBoundingClientRect().width > 0 && getComputedStyle(n).visibility !== "hidden");
+    return nodes.map((n) => {
+      const r = n.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight) return true;
+      const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      return !!hit && (n === hit || n.contains(hit));
+    });
+  }, selector);
+}
+
+for (const theme of THEMES) {
+  test.describe(theme, () => {
+    test("decorates without errors, layout shift or blocking controls", async ({ page }) => {
+      const errors: string[] = [];
+      await open(page, `/${theme}.html?pack=christmas-classy&els=${ALL}`, errors);
+      expect(errors).toEqual([]);
+      await expect(page.locator(".fe-fx canvas")).toHaveCount(1);
+      // Decor layers never take pointer events.
+      const pe = await page.evaluate(() => [...document.querySelectorAll(".fe-fx, .fe-pg")].map((n) => getComputedStyle(n).pointerEvents));
+      expect(pe.every((v) => v === "none")).toBe(true);
+      for (const sel of [".header__icon--cart", ".header__menu-item", "button[name=add]", ".shopify-payment-button__button"]) {
+        expect((await clickable(page, sel)).every(Boolean), `${sel} is covered`).toBe(true);
+      }
+      await page.mouse.wheel(0, 600);
+      await page.waitForTimeout(300);
+      expect(await page.evaluate(() => window.__cls)).toBeLessThan(0.001);
+    });
+  });
+}
+
+test("cart icon stays clickable with every style", async ({ page }) => {
+  for (const style of ["classy", "realistic", "doodle", "flat", "retro"]) {
+    await open(page, `/dawn-index.html?pack=christmas-${style}&els=${ALL}`);
+    expect(await clickable(page, ".header__icon--cart")).toEqual([true]);
+    await page.locator(".header__icon--cart").click({ trial: true });
+  }
+});
+
+test("prefers-reduced-motion renders still decor with no animation loop", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await open(page, `/dawn-index.html?pack=christmas-flat&els=${ALL}&mobile-all`);
+  const s = await page.evaluate(() => ({ static: window.Festoon.scene?.staticMode, running: window.Festoon.scene?.field?.running ?? false }));
+  expect(s).toEqual({ static: true, running: false });
+  await expect(page.locator(".fe-hd")).toBeVisible();
+});
+
+test("pause control stops animation and persists", async ({ page }) => {
+  await open(page, `/dawn-index.html?pack=winter-flat&els=particles`);
+  const pause = page.getByRole("button", { name: "Pause decorations" });
+  await expect(pause).toBeVisible();
+  await pause.click();
+  expect(await page.evaluate(() => window.Festoon.scene?.field?.running)).toBe(false);
+  await page.reload();
+  await page.waitForSelector(".fe-fx", { state: "attached" });
+  await expect(page.getByRole("button", { name: "Play decorations" })).toHaveAttribute("aria-pressed", "true");
+});
+
+test("decor hides while the cart drawer is open", async ({ page }) => {
+  await open(page, `/dawn-product.html?pack=christmas-classy&els=${ALL}`);
+  await page.evaluate(() => {
+    document.querySelector("cart-drawer")!.classList.add("active");
+    document.body.classList.add("overflow-hidden");
+  });
+  await expect(page.locator(".fe-fx")).toHaveClass(/fe-hide/);
+  expect(await page.evaluate(() => window.Festoon.scene?.field?.running)).toBe(false);
+  expect(await clickable(page, "#checkout")).toEqual([true]);
+  await page.locator(".drawer__close").click();
+  await expect(page.locator(".fe-fx")).not.toHaveClass(/fe-hide/);
+});
+
+test("countdown is announced as a timer and the code can be copied", async ({ page, context, browserName }) => {
+  test.skip(browserName !== "chromium");
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await open(page, `/dawn-index.html?pack=black-friday-flat&els=ribbon`);
+  const timer = page.getByRole("timer");
+  await expect(timer).toHaveText(/3 days/);
+  await page.getByRole("button", { name: "Copy discount code HOLIDAY20" }).click();
+  await expect(page.getByRole("status")).toHaveText(/copied/i);
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("HOLIDAY20");
+});
+
+test("?festoon=off disables everything", async ({ page }) => {
+  await page.goto(`/dawn-index.html?pack=christmas-classy&els=${ALL}&festoon=off`);
+  await page.waitForTimeout(800);
+  await expect(page.locator(".fe-fx")).toHaveCount(0);
+});
+
+test("decor never lowers text contrast below AA", async ({ page }) => {
+  // Text-safe mode clears particles over text boxes, so text keeps the
+  // contrast the theme gave it. Sample the canvas behind visible text.
+  await open(page, `/dawn-index.html?pack=christmas-flat&els=particles`);
+  await page.waitForTimeout(1500);
+  const alpha = await page.evaluate(() => {
+    const c = document.querySelector<HTMLCanvasElement>(".fe-fx canvas")!;
+    const g = c.getContext("2d")!;
+    const k = c.width / c.getBoundingClientRect().width;
+    let max = 0;
+    for (const el of document.querySelectorAll("h1, h2, h3, p, .header__menu-item, button, .price")) {
+      const r = el.getBoundingClientRect();
+      if (r.width < 4 || r.top < 0 || r.bottom > innerHeight) continue;
+      const d = g.getImageData(r.left * k, r.top * k, Math.max(1, r.width * k), Math.max(1, r.height * k)).data;
+      for (let i = 3; i < d.length; i += 4) max = Math.max(max, d[i]);
+    }
+    return max;
+  });
+  expect(alpha).toBeLessThan(3); // nothing drawn over text (allowing antialiasing at box edges)
+});

@@ -315,10 +315,10 @@ export class ParticleField {
         this.boxes = this.o.safeBoxes();
         this.boxTime = now;
       }
-      // Text-safe: fade particles over navigation, buttons and price/CTA areas.
+      // Text-safe: clear particles over text, navigation, buttons and price/CTA areas.
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.globalCompositeOperation = "destination-out";
-      ctx.fillStyle = "rgba(0,0,0,.75)";
+      ctx.fillStyle = "#000"; // fully clear: partial overlays can push AA-contrast text below 4.5:1
       for (const b of this.boxes) ctx.fillRect(b.x, b.y, b.w, b.h);
       ctx.globalCompositeOperation = "source-over";
     }

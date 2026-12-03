@@ -43,12 +43,11 @@ export function mountCorners(s: SceneCtx, cfg: CornersEl): Mounted {
       });
       while (size >= 40 && safe.some((b) => intersects(place(size), b))) size -= 12;
       const ok = size >= 40;
-      n.style.cssText = `width:${size}px;height:${size}px;${pos[0] === "t" ? "top" : "bottom"}:0;${pos[1] === "l" ? "left" : "right"}:0;transform:${FLIP[pos]};transform-origin:center;${ok ? "" : "display:none"}`;
-      const svg = n.firstElementChild as HTMLElement | null;
-      if (svg) {
-        svg.setAttribute("width", String(size));
-        svg.setAttribute("height", String(size));
-      }
+      // Always laid out at full size; shrinking is a transform so it never counts as layout shift.
+      const origin = `${pos[0] === "t" ? "top" : "bottom"} ${pos[1] === "l" ? "left" : "right"}`;
+      n.style.cssText = `width:${full}px;height:${full}px;${pos[0] === "t" ? "top:0" : "top:auto;bottom:0"};${pos[1] === "l" ? "left:0" : "left:auto;right:0"};transform:scale(${(size / full).toFixed(3)});transform-origin:${origin};${ok ? "" : "display:none"}`;
+      const art = n.firstElementChild as HTMLElement | null;
+      if (art && FLIP[pos]) art.style.transform = FLIP[pos];
     }
     if (frame && s.kit) {
       const key = `${W}x${H}`;

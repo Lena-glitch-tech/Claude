@@ -55,7 +55,9 @@ function embed(q, file) {
   };
   // Mirrors Shopify's json filter: escape "<" so the payload cannot close the script tag.
   const json = JSON.stringify(data).replace(/</g, "\\u003c");
-  return `<script type="application/json" id="festoon-data">${json}</script><script src="/assets/festoon.js" defer></script>`;
+  // Same idle loader as the Liquid embed.
+  const loader = `(function(){function l(){var s=document.createElement("script");s.src="/assets/festoon.js";s.async=true;document.head.appendChild(s)}function i(){"requestIdleCallback"in window?requestIdleCallback(l,{timeout:3000}):setTimeout(l,200)}document.readyState==="complete"?i():addEventListener("load",i,{once:true})})()`;
+  return `<script type="application/json" id="festoon-data">${json}</script><script>${loader}</script>`;
 }
 
 export function start(port = 4173) {
@@ -64,6 +66,7 @@ export function start(port = 4173) {
     let file;
     if (url.pathname.startsWith("/assets/")) file = join(repo, "extensions/festoon-theme", normalize(url.pathname));
     else if (url.pathname.startsWith("/fixtures/")) file = join(repo, "tests", normalize(url.pathname));
+    else if (url.pathname.startsWith("/festoon/")) file = join(repo, "public", normalize(url.pathname));
     else file = join(repo, "tests/fixtures/themes", normalize(url.pathname === "/" ? "/dawn-index.html" : url.pathname));
     if (!file.startsWith(repo) || !existsSync(file)) {
       res.writeHead(404).end("not found");

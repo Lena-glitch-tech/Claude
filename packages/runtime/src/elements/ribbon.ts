@@ -1,7 +1,7 @@
 import { readableOn, type RibbonEl } from "@festoon/core";
 import { intersects } from "../safezones";
 import { countdown, type Countdown } from "./countdown";
-import { el, type Mounted, type SceneCtx } from "./types";
+import { el, type Mounted, type SceneCtx, at } from "./types";
 
 /**
  * Sale ribbon: a diagonal corner ribbon hanging under the header (decor only),
@@ -104,8 +104,7 @@ export function mountRibbon(s: SceneCtx, cfg: RibbonEl): Mounted {
     const W = s.width();
     const hb = header?.getBoundingClientRect();
     const box = s.toLayer({ x: cfg.corner === "tr" ? (s.root === s.doc.body ? W : s.root.getBoundingClientRect().right) - 150 : s.root === s.doc.body ? 0 : s.root.getBoundingClientRect().left, y: hb ? hb.bottom : s.root.getBoundingClientRect().top, w: 150, h: 150 });
-    host.style.left = `${Math.round(box.x)}px`;
-    host.style.top = `${Math.round(box.y)}px`;
+    host.style.cssText = at(box.x, box.y) + (cfg.corner === "tr" ? " scaleX(-1)" : "");
   };
   update();
   return {

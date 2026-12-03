@@ -3,7 +3,8 @@ export const CSS = `
 .fe-fx{position:fixed;inset:0;pointer-events:none;z-index:999;contain:strict;overflow:hidden}
 .fe-fx>canvas{position:absolute;inset:0;width:100%;height:100%}
 .fe-pg{position:absolute;top:0;left:0;width:0;height:0;pointer-events:none;z-index:999}
-.fe-pg>*,.fe-fx>div{position:absolute;pointer-events:none;contain:layout style}
+.fe-pg>*,.fe-fx>div{position:absolute;left:0;top:0;pointer-events:none;contain:layout style}
+.fe-pg>div:not([style]),.fe-fx>div:not([style]){display:none}
 .fe-in .fe-fx,.fe-in .fe-ui{position:absolute}
 .fe-fx,.fe-pg{transition:opacity .2s}
 .fe-hide{opacity:0!important;visibility:hidden}

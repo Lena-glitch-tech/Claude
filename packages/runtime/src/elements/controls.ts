@@ -83,18 +83,19 @@ export function mountControls(s: SceneCtx, o: ControlsOpts): { destroy(): void; 
     if (!wrap.isConnected || s.root !== s.doc.body) return;
     const H = s.height();
     // Left first, then right: stay clear of sticky bars and of buttons/links under the pill.
-    for (const side of ["left", "right"] as const) {
-      wrap.style.left = side === "left" ? "12px" : "auto";
-      wrap.style.right = side === "right" ? "12px" : "auto";
-      wrap.style.bottom = "12px";
+    // Moves use transform only (anchored bottom-left), so they never count as layout shift.
+    wrap.style.cssText = "left:12px;right:auto;bottom:12px";
+    const w = wrap.offsetWidth;
+    const place = (side: "left" | "right") => {
       const x = side === "left" ? 28 : s.width() - 28;
       const top = fixedTopAt(s.doc, x, H - 28);
-      if (top !== null) wrap.style.bottom = `${Math.round(H - top + 8)}px`;
+      const dx = side === "left" ? 0 : Math.round(s.width() - 24 - w);
+      const dy = top !== null ? Math.round(H - top + 8 - 12) : 0;
+      wrap.style.transform = `translate(${dx}px,${-dy}px)`;
       const r = wrap.getBoundingClientRect();
-      if (!s.safe().some((b) => intersects({ x: r.left, y: r.top, w: r.width, h: r.height }, b))) return;
-    }
-    wrap.style.left = "12px";
-    wrap.style.right = "auto";
+      return !s.safe().some((b) => intersects({ x: r.left, y: r.top, w: r.width, h: r.height }, b));
+    };
+    if (!place("left") && !place("right")) place("left");
   };
   requestAnimationFrame(update);
   return {
