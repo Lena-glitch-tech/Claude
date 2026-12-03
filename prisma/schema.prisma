@@ -1,0 +1,64 @@
+// SQLite for local development. For production switch the provider to
+// "postgresql" (see README → Deployment) and run `prisma migrate deploy`.
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Session {
+  id                  String    @id
+  shop                String
+  state               String
+  isOnline            Boolean   @default(false)
+  scope               String?
+  expires             DateTime?
+  accessToken         String
+  userId              BigInt?
+  firstName           String?
+  lastName            String?
+  email               String?
+  accountOwner        Boolean?
+  locale              String?
+  collaborator        Boolean?
+  emailVerified       Boolean?
+  refreshToken        String?
+  refreshTokenExpires DateTime?
+}
+
+/// One row per installed shop: the merchant's draft config and publish state.
+model Shop {
+  shop          String    @id
+  /// FestoonConfig JSON (draft; the storefront reads the published metafield)
+  config        String
+  timezone      String    @default("UTC")
+  publishedAt   DateTime?
+  publishedHash String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+/// Billing events received by webhook, kept for support and audit.
+model BillingEvent {
+  id        String   @id
+  shop      String
+  topic     String
+  name      String
+  status    String
+  test      Boolean  @default(false)
+  createdAt DateTime
+  @@index([shop])
+}
+
+/// Images merchants uploaded (stored in Shopify Files; we keep the CDN URL).
+model Upload {
+  id        String   @id @default(cuid())
+  shop      String
+  url       String
+  kind      String
+  createdAt DateTime @default(now())
+  @@index([shop])
+}

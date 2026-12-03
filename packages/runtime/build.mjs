@@ -45,6 +45,9 @@ for (const s of STYLES) {
   });
 }
 
+// Placement-editor bridge: admin only (public/festoon), never shipped to storefronts.
+await build({ ...common, entryPoints: [join(here, "src/preview-bridge.ts")], outfile: join(pub, "festoon-preview.js") });
+
 const rows = [];
 let failed = false;
 for (const f of readdirSync(assets)) {

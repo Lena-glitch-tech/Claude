@@ -1,0 +1,57 @@
+import { defaultConfig, parseDraft, type FestoonConfig } from "@festoon/core";
+import prisma from "../db.server";
+
+export interface ShopRecord {
+  shop: string;
+  config: FestoonConfig;
+  timezone: string;
+  publishedAt: Date | null;
+  publishedHash: string | null;
+}
+
+/** Loads the shop's draft config, creating a default one on first visit. */
+export async function loadShop(shop: string): Promise<ShopRecord> {
+  let row = await prisma.shop.findUnique({ where: { shop } });
+  if (!row) {
+    row = await prisma.shop.create({ data: { shop, config: JSON.stringify(defaultConfig()) } });
+  }
+  return {
+    shop,
+    config: parseDraft(row.config),
+    timezone: row.timezone,
+    publishedAt: row.publishedAt,
+    publishedHash: row.publishedHash,
+  };
+}
+
+/** Normalises and stores the draft. Returns what was stored plus any warnings. */
+export async function saveConfig(shop: string, input: unknown): Promise<{ config: FestoonConfig; warnings: string[] }> {
+  const warnings: string[] = [];
+  const config = parseDraft(input, warnings);
+  await prisma.shop.upsert({
+    where: { shop },
+    create: { shop, config: JSON.stringify(config) },
+    update: { config: JSON.stringify(config) },
+  });
+  return { config, warnings };
+}
+
+/** Applies `fn` to the current draft and saves it. */
+export async function updateConfig(shop: string, fn: (cfg: FestoonConfig) => void | FestoonConfig): Promise<FestoonConfig> {
+  const { config } = await loadShop(shop);
+  const next = fn(config) ?? config;
+  return (await saveConfig(shop, next)).config;
+}
+
+export async function setTimezone(shop: string, timezone: string) {
+  await prisma.shop.update({ where: { shop }, data: { timezone } });
+}
+
+export async function deleteShopData(shop: string) {
+  await prisma.$transaction([
+    prisma.shop.deleteMany({ where: { shop } }),
+    prisma.upload.deleteMany({ where: { shop } }),
+    prisma.billingEvent.deleteMany({ where: { shop } }),
+    prisma.session.deleteMany({ where: { shop } }),
+  ]);
+}

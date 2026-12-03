@@ -1,0 +1,42 @@
+# Run `shopify app config link` to connect this to your app in the Partner
+# Dashboard; it fills in client_id and the URLs.
+client_id = "REPLACE_WITH_CLIENT_ID"
+name = "Festoon"
+handle = "festoon"
+application_url = "https://example.com"
+embedded = true
+
+[build]
+automatically_update_urls_on_dev = true
+include_config_on_deploy = true
+
+[access_scopes]
+# read_themes: palette suggestions + "is the app embed on?" check (settings_data.json)
+# read_products: product-card badges by tag, collection or sale price
+# write_files: merchant uploads for custom particles and ornaments
+scopes = "read_themes,read_products,write_files"
+
+[auth]
+redirect_urls = [ "https://example.com/auth/callback", "https://example.com/auth/shopify/callback" ]
+
+[webhooks]
+api_version = "2026-10"
+
+  [[webhooks.subscriptions]]
+  topics = [ "app/uninstalled" ]
+  uri = "/webhooks/app/uninstalled"
+
+  [[webhooks.subscriptions]]
+  topics = [ "app/scopes_update" ]
+  uri = "/webhooks/app/scopes_update"
+
+  [[webhooks.subscriptions]]
+  topics = [ "app_subscriptions/update", "app_purchases_one_time/update" ]
+  uri = "/webhooks/app/billing"
+
+  [[webhooks.subscriptions]]
+  compliance_topics = [ "customers/data_request", "customers/redact", "shop/redact" ]
+  uri = "/webhooks/compliance"
+
+[pos]
+embedded = false

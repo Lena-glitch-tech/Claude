@@ -1,0 +1,61 @@
+import { createHash } from "node:crypto";
+import { compileForStorefront, livePackIds, planViolations, type FestoonConfig } from "@festoon/core";
+import prisma from "../db.server";
+import { assertNoUserErrors, gql, type AdminGraphql } from "./admin.server";
+import { resolveBadgeItems } from "./badges.server";
+import { getBilling, type BillingInfo } from "./billing.server";
+import { loadShop, saveConfig } from "./shop.server";
+
+export const METAFIELD = { namespace: "festoon", key: "config" } as const;
+
+const SET_METAFIELD = `#graphql
+  mutation FestoonPublish($metafields: [MetafieldsSetInput!]!) {
+    metafieldsSet(metafields: $metafields) { metafields { id } userErrors { field message } }
+  }`;
+
+export interface PublishResult {
+  ok: true;
+  bytes: number;
+  plan: BillingInfo["plan"];
+  violations: string[];
+  changed: boolean;
+}
+
+/**
+ * Compiles the draft for the storefront and writes it to the app-owned
+ * AppInstallation metafield read by the app embed. Idempotent: skips the
+ * write when nothing changed.
+ */
+export async function publish(admin: AdminGraphql, shop: string, now = Date.now()): Promise<PublishResult> {
+  const { config } = await loadShop(shop);
+  const billing = await getBilling(admin, now);
+
+  // Resolve badge rules into product handles for live packs.
+  const live = new Set(livePackIds(config));
+  for (const pack of config.packs) {
+    if (live.has(pack.id) && pack.elements.badges.on) {
+      try {
+        pack.elements.badges.items = await resolveBadgeItems(admin, pack.elements.badges);
+      } catch (e) {
+        console.warn("[festoon] badge resolution failed; keeping previous items", e);
+      }
+    }
+  }
+  const draft: FestoonConfig = { ...config, plan: billing.plan, planExpiresAt: billing.expiresAt };
+  await saveConfig(shop, draft);
+
+  const snapshot = compileForStorefront(draft, { plan: billing.plan, planExpiresAt: billing.expiresAt, now });
+  const value = JSON.stringify(snapshot);
+  const hash = createHash("sha256").update(value).digest("hex");
+  const row = await prisma.shop.findUnique({ where: { shop }, select: { publishedHash: true } });
+  const changed = row?.publishedHash !== hash;
+
+  if (changed) {
+    const data = await gql<{ metafieldsSet: { userErrors: { field: string[] | null; message: string }[] } }>(admin, SET_METAFIELD, {
+      metafields: [{ ownerId: billing.installationId, namespace: METAFIELD.namespace, key: METAFIELD.key, type: "json", value }],
+    });
+    assertNoUserErrors(data.metafieldsSet.userErrors, "metafieldsSet");
+    await prisma.shop.update({ where: { shop }, data: { publishedAt: new Date(now), publishedHash: hash } });
+  }
+  return { ok: true, bytes: Buffer.byteLength(value), plan: billing.plan, violations: planViolations(draft, billing.plan), changed };
+}
