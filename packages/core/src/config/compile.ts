@@ -6,7 +6,7 @@
 import { enforcePlan, livePackIds } from "../plans/plans";
 import { wallToUtc } from "../schedule/tz";
 import type { FestoonConfig, PlanId } from "../types";
-import { parseConfig } from "./parse";
+import { parseDraft as parseConfig } from "./draft";
 
 /** Shopify JSON metafields allow much more, but every byte is inlined on every page. */
 export const MAX_SNAPSHOT_BYTES = 64 * 1024;

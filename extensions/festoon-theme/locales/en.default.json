@@ -1,0 +1,10 @@
+{
+  "festoon": {
+    "countdown": {
+      "region": "Promotion",
+      "ended": "This offer has ended",
+      "copied": "Copied!",
+      "copy": "Copy discount code {{ code }}"
+    }
+  }
+}

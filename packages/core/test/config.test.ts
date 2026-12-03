@@ -5,6 +5,7 @@ import {
   defaultConfig,
   MAX_SNAPSHOT_BYTES,
   parseConfig,
+  parseDraft,
   safeLink,
   type FestoonConfig,
 } from "../src";
@@ -18,6 +19,12 @@ function sample(): FestoonConfig {
 }
 
 describe("parseConfig", () => {
+  it("storefront parser fills generic defaults for missing elements", () => {
+    const cfg = parseConfig({ v: 1, enabled: true, packs: [{ id: "x", occasion: "easter" }] });
+    expect(cfg.packs[0].elements.particles.shape).toBe("snow");
+    expect(cfg.packs[0].elements.ribbon.on).toBe(false);
+  });
+
   it("round-trips a valid config unchanged", () => {
     const cfg = sample();
     const warnings: string[] = [];
@@ -49,7 +56,7 @@ describe("parseConfig", () => {
   });
 
   it("fills defaults for missing elements and fields", () => {
-    const cfg = parseConfig({ v: 1, enabled: true, packs: [{ id: "x", occasion: "easter", style: "retro" }], activePackId: "x" });
+    const cfg = parseDraft({ v: 1, enabled: true, packs: [{ id: "x", occasion: "easter", style: "retro" }], activePackId: "x" });
     const pack = cfg.packs[0];
     expect(pack.palette.length).toBeGreaterThanOrEqual(2);
     expect(pack.elements.particles.shape).toBe("petals");
@@ -73,7 +80,10 @@ describe("parseConfig", () => {
     // Only 2 valid entries → kept
     expect(palette).toEqual(["#aabbcc", "#112233"]);
     raw.packs[0].palette = ["#fff"];
-    expect(parseConfig(raw).packs[0].palette.length).toBeGreaterThan(1); // falls back to occasion palette
+    expect(parseDraft(raw).packs[0].palette).toEqual(["#b3202a", "#1f6b3a", "#e6c068", "#ffffff"]); // occasion palette
+    raw.packs[0].occasion = "winter";
+    expect(parseDraft(raw).packs[0].palette[0]).toBe("#2f5d8a");
+    expect(parseConfig(raw).packs[0].palette.length).toBeGreaterThan(1); // storefront: generic fallback
   });
 
   it("drops packs without ids and de-duplicates ids", () => {

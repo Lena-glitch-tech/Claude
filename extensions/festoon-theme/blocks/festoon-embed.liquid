@@ -1,0 +1,50 @@
+{%- comment -%}
+  Festoon app embed. Everything Festoon shows on the storefront comes from
+  here: switch the embed off (or uninstall the app) and it is all gone.
+  Config is read from the app-owned metafield, so there is no extra request.
+{%- endcomment -%}
+{%- liquid
+  assign festoon_cfg = app.metafields.festoon.config
+  assign festoon_country = localization.country.iso_code | default: ''
+-%}
+{%- if block.settings.enabled and festoon_cfg != blank -%}
+  <script type="application/json" id="festoon-data">
+    {
+      "cfg": {{ festoon_cfg.value | json }},
+      "ctx": {
+        "t": {{ template.name | json }},
+        "p": {{ request.path | json }},
+        "c": {{ festoon_country | json }},
+        "d": {{ request.design_mode | json }},
+        "s": {
+          "classy": {{ 'festoon-style-classy.js' | asset_url | json }},
+          "realistic": {{ 'festoon-style-realistic.js' | asset_url | json }},
+          "doodle": {{ 'festoon-style-doodle.js' | asset_url | json }},
+          "flat": {{ 'festoon-style-flat.js' | asset_url | json }},
+          "retro": {{ 'festoon-style-retro.js' | asset_url | json }}
+        },
+        "x": {
+          "pine": {{ 'festoon-pine.webp' | asset_url | json }},
+          "bokeh": {{ 'festoon-bokeh.webp' | asset_url | json }}
+        }
+      }
+    }
+  </script>
+  <script src="{{ 'festoon.js' | asset_url }}" defer></script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Festoon decorations",
+  "target": "body",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enabled",
+      "label": "Show decorations",
+      "default": true,
+      "info": "Master switch. Choose packs, schedule and placement in the Festoon app."
+    }
+  ]
+}
+{% endschema %}

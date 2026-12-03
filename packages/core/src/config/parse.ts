@@ -11,7 +11,6 @@
  * storefront bundle.
  */
 import { normalizeHex } from "../color";
-import { OCCASION_META } from "../occasions";
 import {
   CORNERS,
   HEADER_KINDS,
@@ -26,9 +25,22 @@ import {
   type PageType,
   type ScheduleEntry,
 } from "../types";
-import { defaultConfig, defaultElements } from "./defaults";
+import { baseElements, defaultConfig } from "./defaults";
+import type { Occasion, PackElements } from "../types";
 
 type Obj = Record<string, unknown>;
+
+export interface ParseDefaults {
+  /** Element defaults for an occasion; the storefront uses generic ones. */
+  elements(occasion: Occasion): PackElements;
+  /** Fallback palette when a pack has fewer than 2 valid colors. */
+  palette(occasion: Occasion): string[];
+}
+
+const GENERIC: ParseDefaults = {
+  elements: baseElements,
+  palette: () => ["#b3202a", "#1f6b3a", "#e6c068", "#ffffff"],
+};
 type Warn = (msg: string) => void;
 
 export const LIMITS = {
@@ -54,8 +66,9 @@ const bool = (v: unknown, def: boolean): boolean => (typeof v === "boolean" ? v 
 
 function str(v: unknown, def: string, max: number = LIMITS.text): string {
   if (typeof v !== "string") return def;
-  // Strip control characters; the storefront inserts these with textContent, never innerHTML.
-  return v.replace(/[\u0000-\u001f\u007f]/g, "").slice(0, max);
+  // Strip control characters and angle brackets: the storefront only uses textContent,
+  // but the value is also serialised into a <script type="application/json"> by Liquid.
+  return v.replace(/[\u0000-\u001f\u007f<>]/g, "").slice(0, max);
 }
 
 function oneOf<T extends string>(v: unknown, list: readonly T[], def: T): T {
@@ -110,7 +123,7 @@ export function isValidTimeZone(tz: unknown): tz is string {
   }
 }
 
-export function parsePack(input: unknown, warn: Warn = () => {}): Pack | null {
+export function parsePack(input: unknown, warn: Warn = () => {}, defaults: ParseDefaults = GENERIC): Pack | null {
   if (!isObj(input)) return null;
   const occasion = oneOf(input.occasion, OCCASIONS, "christmas");
   if (input.occasion !== occasion) warn(`pack: unknown occasion "${String(input.occasion)}", using ${occasion}`);
@@ -120,14 +133,13 @@ export function parsePack(input: unknown, warn: Warn = () => {}): Pack | null {
     warn("pack: missing id, dropped");
     return null;
   }
-  const meta = OCCASION_META[occasion];
-  const d = defaultElements(occasion);
+  const d = defaults.elements(occasion);
   const el = asObj(input.elements);
 
   let palette = Array.isArray(input.palette)
     ? (input.palette.map(normalizeHex).filter(Boolean) as string[]).slice(0, 5)
     : [];
-  if (palette.length < 2) palette = [...meta.palette];
+  if (palette.length < 2) palette = [...defaults.palette(occasion)];
 
   const p = asObj(el.particles);
   const h = asObj(el.header);
@@ -150,7 +162,7 @@ export function parsePack(input: unknown, warn: Warn = () => {}): Pack | null {
 
   return {
     id,
-    name: str(input.name, meta.label, 80),
+    name: str(input.name, occasion, 80),
     occasion,
     style,
     palette,
@@ -246,7 +258,7 @@ export function parseScheduleEntry(input: unknown, packIds: Set<string>, warn: W
   };
 }
 
-export function parseConfig(input: unknown, warnings?: string[]): FestoonConfig {
+export function parseConfig(input: unknown, warnings?: string[], defaults: ParseDefaults = GENERIC): FestoonConfig {
   const warn: Warn = (m) => warnings?.push(m);
   let raw = input;
   if (typeof raw === "string") {
@@ -267,7 +279,7 @@ export function parseConfig(input: unknown, warnings?: string[]): FestoonConfig 
   const packs: Pack[] = [];
   const seen = new Set<string>();
   for (const p of (Array.isArray(raw.packs) ? raw.packs : []).slice(0, LIMITS.packs)) {
-    const pack = parsePack(p, warn);
+    const pack = parsePack(p, warn, defaults);
     if (pack && !seen.has(pack.id)) {
       seen.add(pack.id);
       packs.push(pack);

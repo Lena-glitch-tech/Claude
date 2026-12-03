@@ -4,6 +4,8 @@ export * from "./occasions";
 export * from "./targeting";
 export * from "./config/defaults";
 export * from "./config/parse";
+export * from "./config/draft";
+export * from "./motifs";
 export * from "./config/compile";
 export * from "./schedule/tz";
 export * from "./schedule/resolve";

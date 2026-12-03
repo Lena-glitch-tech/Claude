@@ -1,0 +1,84 @@
+// Local storefront fixture server for e2e tests, Lighthouse and visual review.
+// Serves tests/fixtures/themes/*.html with the Festoon app embed injected
+// exactly as blocks/festoon-embed.liquid would render it.
+//
+//   node scripts/fixture-server.mjs [port]
+//   http://localhost:4173/dawn-index.html                       no Festoon (baseline)
+//   http://localhost:4173/dawn-index.html?pack=christmas-classy  default Christmas pack
+//   ...&els=particles,header,corners,hero,ribbon,badges         choose elements
+//   ...&motion=static  &perf=saver  &country=IN  &cfg=<base64 JSON config>
+import { build } from "esbuild";
+import { createServer } from "node:http";
+import { mkdirSync, readFileSync, existsSync } from "node:fs";
+import { dirname, extname, join, normalize } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+
+const repo = join(dirname(fileURLToPath(import.meta.url)), "..");
+const cacheDir = join(repo, "node_modules/.cache/festoon");
+mkdirSync(cacheDir, { recursive: true });
+const coreFile = join(cacheDir, "core.mjs");
+await build({ entryPoints: [join(repo, "packages/core/src/index.ts")], bundle: true, format: "esm", platform: "neutral", outfile: coreFile, logLevel: "silent" });
+const core = await import(pathToFileURL(coreFile).href + `?t=${Date.now()}`);
+
+const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".webp": "image/webp", ".svg": "image/svg+xml", ".json": "application/json" };
+const ELEMENTS = ["particles", "header", "corners", "hero", "ribbon", "badges", "cursor", "sound"];
+
+export function buildConfig(q) {
+  if (q.get("cfg")) return JSON.parse(Buffer.from(q.get("cfg"), "base64").toString("utf8"));
+  const [occasion, style] = (q.get("pack") || "christmas-classy").split(/-(?=[a-z]+$)/);
+  const pack = core.createPack(occasion, style);
+  const els = q.get("els");
+  if (els) for (const k of ELEMENTS) pack.elements[k].on = els.split(",").includes(k);
+  if (pack.elements.ribbon.on && !q.has("noends")) pack.elements.ribbon.endsAt = new Date(Date.now() + 3 * 864e5 + 3723e3).toISOString();
+  if (pack.elements.ribbon.on) pack.elements.ribbon.code = "HOLIDAY20";
+  pack.elements.badges.items = { "wool-scarf": "-20%", "pine-candle": pack.elements.badges.text, "gift-box": pack.elements.badges.text };
+  for (const k of ["header", "corners"]) if (q.has("mobile-all")) pack.elements[k].devices.mobile = true;
+  const cfg = { ...core.defaultConfig(), enabled: true, plan: "pro", poweredBy: !q.has("nocredit"), packs: [pack], activePackId: pack.id };
+  if (q.get("motion") === "static") cfg.a11y.motion = "always-static";
+  if (q.get("perf")) cfg.perf = q.get("perf");
+  return core.compileForStorefront(cfg, { plan: "pro", planExpiresAt: 0, now: Date.now() });
+}
+
+function embed(q, file) {
+  if (!q.has("pack") && !q.has("cfg")) return "";
+  const template = file.includes("product") ? "product" : "index";
+  const data = {
+    cfg: buildConfig(q),
+    ctx: {
+      t: template,
+      p: template === "product" ? "/products/wool-scarf" : "/",
+      c: q.get("country") || "US",
+      d: false,
+      s: Object.fromEntries(["classy", "realistic", "doodle", "flat", "retro"].map((s) => [s, `/assets/festoon-style-${s}.js`])),
+      x: { pine: "/assets/festoon-pine.webp", bokeh: "/assets/festoon-bokeh.webp" },
+    },
+  };
+  // Mirrors Shopify's json filter: escape "<" so the payload cannot close the script tag.
+  const json = JSON.stringify(data).replace(/</g, "\\u003c");
+  return `<script type="application/json" id="festoon-data">${json}</script><script src="/assets/festoon.js" defer></script>`;
+}
+
+export function start(port = 4173) {
+  const server = createServer((req, res) => {
+    const url = new URL(req.url, "http://localhost");
+    let file;
+    if (url.pathname.startsWith("/assets/")) file = join(repo, "extensions/festoon-theme", normalize(url.pathname));
+    else if (url.pathname.startsWith("/fixtures/")) file = join(repo, "tests", normalize(url.pathname));
+    else file = join(repo, "tests/fixtures/themes", normalize(url.pathname === "/" ? "/dawn-index.html" : url.pathname));
+    if (!file.startsWith(repo) || !existsSync(file)) {
+      res.writeHead(404).end("not found");
+      return;
+    }
+    let body = readFileSync(file);
+    if (extname(file) === ".html") body = Buffer.from(body.toString().replace("<!--FESTOON-->", embed(url.searchParams, file)));
+    res.writeHead(200, { "content-type": TYPES[extname(file)] ?? "application/octet-stream", "cache-control": "no-cache" });
+    res.end(body);
+  });
+  return new Promise((resolve) => server.listen(port, () => resolve(server)));
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  const port = Number(process.argv[2] || 4173);
+  await start(port);
+  console.log(`Fixture storefront on http://localhost:${port}/dawn-index.html?pack=christmas-classy`);
+}

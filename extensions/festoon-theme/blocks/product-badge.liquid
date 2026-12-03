@@ -1,0 +1,29 @@
+{%- comment -%}
+  Product page badge: shows the discount ("-30%") from compare-at price, or a
+  custom label. Product-card badges in grids are drawn by the app embed.
+{%- endcomment -%}
+{%- liquid
+  assign p = product | default: closest.product
+  assign label = block.settings.label
+  if block.settings.mode == 'discount' and p.compare_at_price > p.price
+    assign saved = p.compare_at_price | minus: p.price | times: 100.0 | divided_by: p.compare_at_price | round
+    assign label = '-' | append: saved | append: '%'
+  endif
+-%}
+{%- if label != blank and p -%}
+  <span class="festoon-badge" style="--fe-bg: {{ block.settings.background }}; --fe-fg: {{ block.settings.text }};" {{ block.shopify_attributes }}>{{ label | escape }}</span>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Festoon badge",
+  "target": "section",
+  "stylesheet": "festoon-blocks.css",
+  "settings": [
+    { "type": "select", "id": "mode", "label": "Show", "default": "discount", "options": [ { "value": "discount", "label": "Discount from compare-at price" }, { "value": "label", "label": "Custom label" } ] },
+    { "type": "text", "id": "label", "label": "Custom label", "default": "Holiday Pick" },
+    { "type": "color", "id": "background", "label": "Background", "default": "#b3202a" },
+    { "type": "color", "id": "text", "label": "Text", "default": "#ffffff" }
+  ]
+}
+{% endschema %}

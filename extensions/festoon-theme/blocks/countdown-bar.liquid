@@ -1,0 +1,44 @@
+{%- comment -%}
+  In-flow announcement bar with an accessible countdown and discount code.
+  Unlike the floating promo bar of the app embed, this sits in the page flow
+  wherever the merchant places it (e.g. at the top of the header group).
+{%- endcomment -%}
+{%- liquid
+  assign ends = block.settings.ends_at | strip
+  assign bg = block.settings.background
+  assign fg = block.settings.text
+-%}
+<div class="festoon-cbar" style="--fe-bg: {{ bg }}; --fe-fg: {{ fg }};" role="region" aria-label="{{ 'festoon.countdown.region' | t }}" {{ block.shopify_attributes }}>
+  <span class="festoon-cbar__text">{{ block.settings.message | escape }}</span>
+  {%- if ends != blank -%}
+    <span class="festoon-cbar__cd" data-festoon-countdown="{{ ends | escape }}" data-ended="{{ 'festoon.countdown.ended' | t | escape }}">
+      <span aria-hidden="true"></span>
+      <span class="festoon-sr" role="timer" aria-atomic="true"></span>
+    </span>
+  {%- endif -%}
+  {%- if block.settings.code != blank -%}
+    <button type="button" class="festoon-cbar__code" data-festoon-copy="{{ block.settings.code | escape }}" data-copied="{{ 'festoon.countdown.copied' | t | escape }}" aria-label="{{ 'festoon.countdown.copy' | t: code: block.settings.code | escape }}">{{ block.settings.code | escape }}</button>
+    <span class="festoon-sr" role="status"></span>
+  {%- endif -%}
+  {%- if block.settings.link != blank -%}
+    <a class="festoon-cbar__link" href="{{ block.settings.link }}">{{ block.settings.link_label | escape }}</a>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Festoon countdown bar",
+  "target": "section",
+  "stylesheet": "festoon-blocks.css",
+  "javascript": "festoon-countdown.js",
+  "settings": [
+    { "type": "text", "id": "message", "label": "Message", "default": "Holiday sale — 20% off everything" },
+    { "type": "text", "id": "ends_at", "label": "Ends at", "info": "ISO date and time with timezone, e.g. 2026-12-24T23:59:00-05:00. Leave empty for no countdown." },
+    { "type": "text", "id": "code", "label": "Discount code" },
+    { "type": "url", "id": "link", "label": "Link" },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "Shop now" },
+    { "type": "color", "id": "background", "label": "Background", "default": "#b3202a" },
+    { "type": "color", "id": "text", "label": "Text", "default": "#ffffff", "info": "Keep a contrast ratio of at least 4.5:1 with the background." }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,114 @@
+// @vitest-environment jsdom
+import { createPack, type Pack } from "@festoon/core";
+import { describe, expect, it } from "vitest";
+import { detectTier, formatShort, formatSpoken, isOverlayOpen, Scene, split } from "../src";
+import { place, rotatePath, star } from "../src/art/prims";
+import { header } from "../src/art/pieces";
+import { KITS } from "../src/styles";
+
+describe("device tier", () => {
+  it("honours the merchant's performance mode", () => {
+    expect(detectTier("saver", false, { hardwareConcurrency: 16, deviceMemory: 16 })).toBe("low");
+    expect(detectTier("full", true, { hardwareConcurrency: 2, deviceMemory: 1 })).toBe("high");
+  });
+  it("auto-detects low-end and mobile devices", () => {
+    expect(detectTier("auto", false, { hardwareConcurrency: 2 })).toBe("low");
+    expect(detectTier("auto", false, { hardwareConcurrency: 8, deviceMemory: 8, connection: { saveData: true } })).toBe("low");
+    expect(detectTier("auto", true, { hardwareConcurrency: 8, deviceMemory: 8 })).toBe("mid");
+    expect(detectTier("auto", false, { hardwareConcurrency: 8, deviceMemory: 8 })).toBe("high");
+    expect(detectTier("auto", false, {})).toBe("mid"); // Safari: unknown → cautious
+  });
+});
+
+describe("countdown text", () => {
+  it("formats visible and spoken forms", () => {
+    const ms = ((2 * 24 + 4) * 3600 + 13 * 60 + 9) * 1000;
+    expect(split(ms)).toEqual({ d: 2, h: 4, m: 13, s: 9 });
+    expect(formatShort(ms)).toBe("2d 04:13:09");
+    expect(formatSpoken(ms)).toBe("Ends in 2 days, 4 hours, 13 minutes");
+    expect(formatSpoken(61_000)).toBe("Ends in 1 minute");
+    expect(formatSpoken(5_000)).toBe("Ends in less than a minute");
+  });
+});
+
+describe("art", () => {
+  it("place() scales and translates absolute and relative path data", () => {
+    const [p] = place([{ d: "M0 0L100 100", s: 0, w: 10 }], 10, 20, 50);
+    expect(p.d).toBe("M10 20L60 70");
+    expect(p.w).toBe(5);
+  });
+  it("rotatePath rotates around the centre", () => {
+    expect(rotatePath("M50 0", 90)).toBe("M100 50");
+  });
+  it("header decor skips safe zones", () => {
+    const all = header("lights", 900, 60, ["star"], {});
+    const blocked = header("lights", 900, 60, ["star"], { safe: [[0, 900]] });
+    expect(all.length).toBeGreaterThan(10);
+    expect(blocked.filter((p) => !p.tex)).toHaveLength(0);
+  });
+  it("every style renders every header kind to well-formed SVG", () => {
+    for (const kit of Object.values(KITS)) {
+      for (const kind of ["garland", "lights", "bunting", "icicles"] as const) {
+        const svg = kit.svg(kit.header(kind, 400, 50, ["holly", "bauble"]), ["#b3202a", "#1f6b3a", "#e6c068", "#ffffff"], { w: 400, h: 50 });
+        const doc = new DOMParser().parseFromString(svg, "image/svg+xml");
+        expect(doc.querySelector("parsererror"), `${kit.id}/${kind}`).toBeNull();
+        expect(svg).toContain('aria-hidden="true"');
+      }
+      expect(kit.svg([{ d: star(50, 50, 40, 20, 5), f: 0 }], ["#000000", "#ffffff"], { w: 10, h: 10 })).toMatch(/<path/);
+    }
+  });
+});
+
+function mountScene(pack: Pack, extra: Partial<ConstructorParameters<typeof Scene>[0]> = {}) {
+  document.body.innerHTML = `<header class="header" style="height:80px"><a href="/cart" id="cart-icon-bubble">Cart</a></header><main></main>`;
+  return new Scene({
+    pack,
+    kit: KITS[pack.style],
+    a11y: { pauseControl: true, textSafe: true, motion: "respect" },
+    perf: "auto",
+    poweredBy: true,
+    reducedMotion: true, // jsdom has no canvas: exercise the static path
+    storage: null,
+    ...extra,
+  }).mount();
+}
+
+describe("Scene (static mode)", () => {
+  it("renders static decor with no canvas under reduced motion", () => {
+    const pack = createPack("christmas", "flat");
+    const scene = mountScene(pack, { mobile: false });
+    expect(document.querySelector(".fe-fx canvas")).toBeNull();
+    expect(document.querySelector(".fe-hd svg")).not.toBeNull();
+    expect(document.querySelector(".fe-fx")?.className).toContain("fe-static");
+    scene.destroy();
+    expect(document.querySelector(".fe-root")).toBeNull();
+  });
+
+  it("respects device settings (header hidden on mobile by default)", () => {
+    const scene = mountScene(createPack("christmas", "flat"), { mobile: true });
+    expect(document.querySelector(".fe-hd")).toBeNull();
+    scene.destroy();
+  });
+
+  it("shows the credit link only when poweredBy is on and keeps all text out of innerHTML", () => {
+    const pack = createPack("black-friday", "flat");
+    pack.elements.ribbon.text = '<img src=x onerror="alert(1)">';
+    pack.elements.ribbon.endsAt = new Date(Date.now() + 3600e3).toISOString();
+    const scene = mountScene(pack, { poweredBy: false, mobile: false });
+    expect(document.querySelector(".fe-ctl a")).toBeNull();
+    expect(document.querySelector(".fe-bar img")).toBeNull();
+    expect(document.querySelector(".fe-bar")?.textContent).toContain("<img");
+    expect(document.querySelector("[role=timer]")?.textContent).toMatch(/^Ends in/);
+    // A countdown is auto-updating content: a pause control must exist (WCAG 2.2.2).
+    expect(document.querySelector(".fe-ctl button[aria-pressed]")).not.toBeNull();
+    scene.destroy();
+  });
+
+  it("detects open drawers and modals", () => {
+    document.body.innerHTML = `<cart-drawer class="drawer"></cart-drawer>`;
+    expect(isOverlayOpen()).toBe(false);
+    document.body.classList.add("overflow-hidden");
+    expect(isOverlayOpen()).toBe(true);
+    document.body.classList.remove("overflow-hidden");
+  });
+});
