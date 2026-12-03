@@ -1,0 +1,698 @@
+{
+  "runs": 5,
+  "desktop": false,
+  "results": [
+    {
+      "name": "baseline: no Festoon",
+      "url": "http://localhost:4175/dawn-index.html",
+      "baseline": true,
+      "median": {
+        "score": 100,
+        "fcp": 1318.266,
+        "lcp": 1372.342,
+        "tbt": 0,
+        "cls": 0,
+        "si": 1336
+      },
+      "runs": [
+        {
+          "score": 100,
+          "fcp": 1302.646,
+          "lcp": 1366.572,
+          "tbt": 0,
+          "cls": 0,
+          "si": 1324
+        },
+        {
+          "score": 100,
+          "fcp": 1288.528,
+          "lcp": 1363.694,
+          "tbt": 0,
+          "cls": 0,
+          "si": 1313
+        },
+        {
+          "score": 100,
+          "fcp": 1318.266,
+          "lcp": 1372.342,
+          "tbt": 0,
+          "cls": 0,
+          "si": 1336
+        },
+        {
+          "score": 100,
+          "fcp": 1365.213,
+          "lcp": 1472.855,
+          "tbt": 0,
+          "cls": 0,
+          "si": 1399
+        },
+        {
+          "score": 100,
+          "fcp": 1335.805,
+          "lcp": 1423.853,
+          "tbt": 0,
+          "cls": 0,
+          "si": 1364
+        }
+      ]
+    },
+    {
+      "name": "Christmas · Classy · all elements",
+      "url": "http://localhost:4175/dawn-index.html?pack=christmas-classy&els=particles,header,corners,hero,ribbon,badges",
+      "median": {
+        "score": 100,
+        "fcp": 1295.046,
+        "lcp": 1365.612,
+        "tbt": 15.86699999904613,
+        "cls": 0,
+        "si": 1514
+      },
+      "runs": [
+        {
+          "score": 100,
+          "fcp": 1310.622,
+          "lcp": 1365.878,
+          "tbt": 19.465000000000146,
+          "cls": 0,
+          "si": 1518
+        },
+        {
+          "score": 100,
+          "fcp": 1284.049,
+          "lcp": 1347.06,
+          "tbt": 15.86699999904613,
+          "cls": 0,
+          "si": 1496
+        },
+        {
+          "score": 100,
+          "fcp": 1293.037,
+          "lcp": 1365.042,
+          "tbt": 4.480000000000018,
+          "cls": 0,
+          "si": 1519
+        },
+        {
+          "score": 100,
+          "fcp": 1295.046,
+          "lcp": 1365.612,
+          "tbt": 29.984999999046522,
+          "cls": 0,
+          "si": 1506
+        },
+        {
+          "score": 100,
+          "fcp": 1303.369,
+          "lcp": 1372.534,
+          "tbt": 15.222999999999502,
+          "cls": 0,
+          "si": 1514
+        }
+      ]
+    },
+    {
+      "name": "Christmas · Realistic · all elements",
+      "url": "http://localhost:4175/dawn-index.html?pack=christmas-realistic&els=particles,header,corners,hero,ribbon,badges",
+      "median": {
+        "score": 100,
+        "fcp": 1299.047,
+        "lcp": 1376.725,
+        "tbt": 3.8099999999999454,
+        "cls": 0,
+        "si": 1574
+      },
+      "runs": [
+        {
+          "score": 100,
+          "fcp": 1299.047,
+          "lcp": 1383.215,
+          "tbt": 3.8099999999999454,
+          "cls": 0,
+          "si": 1560
+        },
+        {
+          "score": 100,
+          "fcp": 1303.725,
+          "lcp": 1365.375,
+          "tbt": 0,
+          "cls": 0,
+          "si": 1612
+        },
+        {
+          "score": 100,
+          "fcp": 1291.839,
+          "lcp": 1376.725,
+          "tbt": 2.563000000000102,
+          "cls": 0,
+          "si": 1591
+        },
+        {
+          "score": 100,
+          "fcp": 1311.98,
+          "lcp": 1396.133,
+          "tbt": 20.289999999999964,
+          "cls": 0,
+          "si": 1574
+        },
+        {
+          "score": 100,
+          "fcp": 1284.008,
+          "lcp": 1357.762,
+          "tbt": 32.27399999999989,
+          "cls": 0,
+          "si": 1549
+        }
+      ]
+    },
+    {
+      "name": "Christmas · Flat · particles+header+corners",
+      "url": "http://localhost:4175/dawn-index.html?pack=christmas-flat&els=particles,header,corners",
+      "median": {
+        "score": 100,
+        "fcp": 1315.162,
+        "lcp": 1389.225,
+        "tbt": 18.188000000000557,
+        "cls": 0,
+        "si": 1442
+      },
+      "runs": [
+        {
+          "score": 100,
+          "fcp": 1315.162,
+          "lcp": 1385.312,
+          "tbt": 16.436999999999898,
+          "cls": 0,
+          "si": 1445
+        },
+        {
+          "score": 100,
+          "fcp": 1323.35,
+          "lcp": 1389.225,
+          "tbt": 15.963999999999942,
+          "cls": 0,
+          "si": 1442
+        },
+        {
+          "score": 100,
+          "fcp": 1308.367,
+          "lcp": 1377.221,
+          "tbt": 32.0300000000002,
+          "cls": 0,
+          "si": 1428
+        },
+        {
+          "score": 100,
+          "fcp": 1307.208,
+          "lcp": 1393.534,
+          "tbt": 28.621000000000095,
+          "cls": 0,
+          "si": 1431
+        },
+        {
+          "score": 100,
+          "fcp": 1318.547,
+          "lcp": 1412.011,
+          "tbt": 18.188000000000557,
+          "cls": 0,
+          "si": 1446
+        }
+      ]
+    },
+    {
+      "name": "Black Friday · Retro · ribbon+badges",
+      "url": "http://localhost:4175/dawn-index.html?pack=black-friday-retro&els=ribbon,badges,particles",
+      "median": {
+        "score": 100,
+        "fcp": 1310.344,
+        "lcp": 1374.564,
+        "tbt": 20.539999999999964,
+        "cls": 0,
+        "si": 1574
+      },
+      "runs": [
+        {
+          "score": 100,
+          "fcp": 1298.392,
+          "lcp": 1369.079,
+          "tbt": 22.596999999999753,
+          "cls": 0,
+          "si": 1557
+        },
+        {
+          "score": 100,
+          "fcp": 1339.318,
+          "lcp": 1411.074,
+          "tbt": 11.221999999999753,
+          "cls": 0,
+          "si": 1598
+        },
+        {
+          "score": 100,
+          "fcp": 1275.778,
+          "lcp": 1331.706,
+          "tbt": 15.061999999999898,
+          "cls": 0,
+          "si": 1533
+        },
+        {
+          "score": 100,
+          "fcp": 1310.344,
+          "lcp": 1374.564,
+          "tbt": 47.034999999046704,
+          "cls": 0,
+          "si": 1574
+        },
+        {
+          "score": 100,
+          "fcp": 1325.389,
+          "lcp": 1409.231,
+          "tbt": 20.539999999999964,
+          "cls": 0,
+          "si": 1588
+        }
+      ]
+    },
+    {
+      "name": "Product page · Christmas · Classy",
+      "url": "http://localhost:4175/dawn-product.html?pack=christmas-classy&els=particles,header,corners,hero,ribbon,badges",
+      "compareTo": "http://localhost:4175/dawn-product.html",
+      "median": {
+        "score": 100,
+        "fcp": 1289.071,
+        "lcp": 1289.071,
+        "tbt": 16.353999999999814,
+        "cls": 0,
+        "si": 1498
+      },
+      "runs": [
+        {
+          "score": 100,
+          "fcp": 1292.756,
+          "lcp": 1292.756,
+          "tbt": 2.3409999999998945,
+          "cls": 0,
+          "si": 1533
+        },
+        {
+          "score": 100,
+          "fcp": 1271.31,
+          "lcp": 1271.31,
+          "tbt": 33.44100000000026,
+          "cls": 0,
+          "si": 1490
+        },
+        {
+          "score": 100,
+          "fcp": 1289.071,
+          "lcp": 1289.071,
+          "tbt": 16.353999999999814,
+          "cls": 0,
+          "si": 1530
+        },
+        {
+          "score": 100,
+          "fcp": 1311.151,
+          "lcp": 1311.151,
+          "tbt": 24.36299999999983,
+          "cls": 0,
+          "si": 1498
+        },
+        {
+          "score": 100,
+          "fcp": 1282.174,
+          "lcp": 1282.174,
+          "tbt": 3.321999999046511,
+          "cls": 0,
+          "si": 1476
+        }
+      ]
+    }
+  ],
+  "baselines": {
+    "http://localhost:4175/dawn-index.html": {
+      "median": {
+        "score": 100,
+        "fcp": 1318.266,
+        "lcp": 1372.342,
+        "tbt": 0,
+        "cls": 0,
+        "si": 1336
+      },
+      "runs": [
+        {
+          "score": 100,
+          "fcp": 1302.646,
+          "lcp": 1366.572,
+          "tbt": 0,
+          "cls": 0,
+          "si": 1324
+        },
+        {
+          "score": 100,
+          "fcp": 1288.528,
+          "lcp": 1363.694,
+          "tbt": 0,
+          "cls": 0,
+          "si": 1313
+        },
+        {
+          "score": 100,
+          "fcp": 1318.266,
+          "lcp": 1372.342,
+          "tbt": 0,
+          "cls": 0,
+          "si": 1336
+        },
+        {
+          "score": 100,
+          "fcp": 1365.213,
+          "lcp": 1472.855,
+          "tbt": 0,
+          "cls": 0,
+          "si": 1399
+        },
+        {
+          "score": 100,
+          "fcp": 1335.805,
+          "lcp": 1423.853,
+          "tbt": 0,
+          "cls": 0,
+          "si": 1364
+        }
+      ]
+    },
+    "http://localhost:4175/dawn-index.html?pack=christmas-classy&els=particles,header,corners,hero,ribbon,badges": {
+      "median": {
+        "score": 100,
+        "fcp": 1295.046,
+        "lcp": 1365.612,
+        "tbt": 15.86699999904613,
+        "cls": 0,
+        "si": 1514
+      },
+      "runs": [
+        {
+          "score": 100,
+          "fcp": 1310.622,
+          "lcp": 1365.878,
+          "tbt": 19.465000000000146,
+          "cls": 0,
+          "si": 1518
+        },
+        {
+          "score": 100,
+          "fcp": 1284.049,
+          "lcp": 1347.06,
+          "tbt": 15.86699999904613,
+          "cls": 0,
+          "si": 1496
+        },
+        {
+          "score": 100,
+          "fcp": 1293.037,
+          "lcp": 1365.042,
+          "tbt": 4.480000000000018,
+          "cls": 0,
+          "si": 1519
+        },
+        {
+          "score": 100,
+          "fcp": 1295.046,
+          "lcp": 1365.612,
+          "tbt": 29.984999999046522,
+          "cls": 0,
+          "si": 1506
+        },
+        {
+          "score": 100,
+          "fcp": 1303.369,
+          "lcp": 1372.534,
+          "tbt": 15.222999999999502,
+          "cls": 0,
+          "si": 1514
+        }
+      ]
+    },
+    "http://localhost:4175/dawn-index.html?pack=christmas-realistic&els=particles,header,corners,hero,ribbon,badges": {
+      "median": {
+        "score": 100,
+        "fcp": 1299.047,
+        "lcp": 1376.725,
+        "tbt": 3.8099999999999454,
+        "cls": 0,
+        "si": 1574
+      },
+      "runs": [
+        {
+          "score": 100,
+          "fcp": 1299.047,
+          "lcp": 1383.215,
+          "tbt": 3.8099999999999454,
+          "cls": 0,
+          "si": 1560
+        },
+        {
+          "score": 100,
+          "fcp": 1303.725,
+          "lcp": 1365.375,
+          "tbt": 0,
+          "cls": 0,
+          "si": 1612
+        },
+        {
+          "score": 100,
+          "fcp": 1291.839,
+          "lcp": 1376.725,
+          "tbt": 2.563000000000102,
+          "cls": 0,
+          "si": 1591
+        },
+        {
+          "score": 100,
+          "fcp": 1311.98,
+          "lcp": 1396.133,
+          "tbt": 20.289999999999964,
+          "cls": 0,
+          "si": 1574
+        },
+        {
+          "score": 100,
+          "fcp": 1284.008,
+          "lcp": 1357.762,
+          "tbt": 32.27399999999989,
+          "cls": 0,
+          "si": 1549
+        }
+      ]
+    },
+    "http://localhost:4175/dawn-index.html?pack=christmas-flat&els=particles,header,corners": {
+      "median": {
+        "score": 100,
+        "fcp": 1315.162,
+        "lcp": 1389.225,
+        "tbt": 18.188000000000557,
+        "cls": 0,
+        "si": 1442
+      },
+      "runs": [
+        {
+          "score": 100,
+          "fcp": 1315.162,
+          "lcp": 1385.312,
+          "tbt": 16.436999999999898,
+          "cls": 0,
+          "si": 1445
+        },
+        {
+          "score": 100,
+          "fcp": 1323.35,
+          "lcp": 1389.225,
+          "tbt": 15.963999999999942,
+          "cls": 0,
+          "si": 1442
+        },
+        {
+          "score": 100,
+          "fcp": 1308.367,
+          "lcp": 1377.221,
+          "tbt": 32.0300000000002,
+          "cls": 0,
+          "si": 1428
+        },
+        {
+          "score": 100,
+          "fcp": 1307.208,
+          "lcp": 1393.534,
+          "tbt": 28.621000000000095,
+          "cls": 0,
+          "si": 1431
+        },
+        {
+          "score": 100,
+          "fcp": 1318.547,
+          "lcp": 1412.011,
+          "tbt": 18.188000000000557,
+          "cls": 0,
+          "si": 1446
+        }
+      ]
+    },
+    "http://localhost:4175/dawn-index.html?pack=black-friday-retro&els=ribbon,badges,particles": {
+      "median": {
+        "score": 100,
+        "fcp": 1310.344,
+        "lcp": 1374.564,
+        "tbt": 20.539999999999964,
+        "cls": 0,
+        "si": 1574
+      },
+      "runs": [
+        {
+          "score": 100,
+          "fcp": 1298.392,
+          "lcp": 1369.079,
+          "tbt": 22.596999999999753,
+          "cls": 0,
+          "si": 1557
+        },
+        {
+          "score": 100,
+          "fcp": 1339.318,
+          "lcp": 1411.074,
+          "tbt": 11.221999999999753,
+          "cls": 0,
+          "si": 1598
+        },
+        {
+          "score": 100,
+          "fcp": 1275.778,
+          "lcp": 1331.706,
+          "tbt": 15.061999999999898,
+          "cls": 0,
+          "si": 1533
+        },
+        {
+          "score": 100,
+          "fcp": 1310.344,
+          "lcp": 1374.564,
+          "tbt": 47.034999999046704,
+          "cls": 0,
+          "si": 1574
+        },
+        {
+          "score": 100,
+          "fcp": 1325.389,
+          "lcp": 1409.231,
+          "tbt": 20.539999999999964,
+          "cls": 0,
+          "si": 1588
+        }
+      ]
+    },
+    "http://localhost:4175/dawn-product.html?pack=christmas-classy&els=particles,header,corners,hero,ribbon,badges": {
+      "median": {
+        "score": 100,
+        "fcp": 1289.071,
+        "lcp": 1289.071,
+        "tbt": 16.353999999999814,
+        "cls": 0,
+        "si": 1498
+      },
+      "runs": [
+        {
+          "score": 100,
+          "fcp": 1292.756,
+          "lcp": 1292.756,
+          "tbt": 2.3409999999998945,
+          "cls": 0,
+          "si": 1533
+        },
+        {
+          "score": 100,
+          "fcp": 1271.31,
+          "lcp": 1271.31,
+          "tbt": 33.44100000000026,
+          "cls": 0,
+          "si": 1490
+        },
+        {
+          "score": 100,
+          "fcp": 1289.071,
+          "lcp": 1289.071,
+          "tbt": 16.353999999999814,
+          "cls": 0,
+          "si": 1530
+        },
+        {
+          "score": 100,
+          "fcp": 1311.151,
+          "lcp": 1311.151,
+          "tbt": 24.36299999999983,
+          "cls": 0,
+          "si": 1498
+        },
+        {
+          "score": 100,
+          "fcp": 1282.174,
+          "lcp": 1282.174,
+          "tbt": 3.321999999046511,
+          "cls": 0,
+          "si": 1476
+        }
+      ]
+    },
+    "http://localhost:4175/dawn-product.html": {
+      "median": {
+        "score": 100,
+        "fcp": 1290.072,
+        "lcp": 1290.072,
+        "tbt": 0,
+        "cls": 0,
+        "si": 1295
+      },
+      "runs": [
+        {
+          "score": 100,
+          "fcp": 1276.471,
+          "lcp": 1276.471,
+          "tbt": 0,
+          "cls": 0,
+          "si": 1281
+        },
+        {
+          "score": 100,
+          "fcp": 1283.656,
+          "lcp": 1283.656,
+          "tbt": 0,
+          "cls": 0,
+          "si": 1287
+        },
+        {
+          "score": 100,
+          "fcp": 1292.323,
+          "lcp": 1292.323,
+          "tbt": 0,
+          "cls": 0,
+          "si": 1296
+        },
+        {
+          "score": 100,
+          "fcp": 1329.536,
+          "lcp": 1329.536,
+          "tbt": 0,
+          "cls": 0,
+          "si": 1333
+        },
+        {
+          "score": 100,
+          "fcp": 1290.072,
+          "lcp": 1290.072,
+          "tbt": 0,
+          "cls": 0,
+          "si": 1295
+        }
+      ]
+    }
+  }
+}
