@@ -1,5 +1,5 @@
 import type { HeadersFunction, LoaderFunctionArgs } from "@remix-run/node";
-import { Link, Outlet, useLoaderData, useRouteError } from "@remix-run/react";
+import { isRouteErrorResponse, Link, Outlet, useLoaderData, useRouteError } from "@remix-run/react";
 import { boundary } from "@shopify/shopify-app-remix/server";
 import { AppProvider } from "@shopify/shopify-app-remix/react";
 import { NavMenu } from "@shopify/app-bridge-react";
@@ -31,7 +31,18 @@ export default function App() {
 
 // Shopify needs Remix to catch thrown responses so headers are included.
 export function ErrorBoundary() {
-  return boundary.error(useRouteError());
+  const error = useRouteError();
+  if (isRouteErrorResponse(error)) return boundary.error(error);
+  // Unexpected errors: show them inside the admin frame instead of a blank page.
+  return (
+    <div style={{ fontFamily: "system-ui, sans-serif", padding: 24, color: "#303030" }}>
+      <h1 style={{ fontSize: 20 }}>Something went wrong</h1>
+      <p>Festoon hit an error loading this page. Reload to try again. If it keeps happening, copy the details below.</p>
+      <pre style={{ whiteSpace: "pre-wrap", fontSize: 12, background: "#f6f6f7", padding: 12, borderRadius: 8 }}>
+        {error instanceof Error ? `${error.message}\n\n${error.stack ?? ""}` : String(error)}
+      </pre>
+    </div>
+  );
 }
 
 export const headers: HeadersFunction = (headersArgs) => boundary.headers(headersArgs);

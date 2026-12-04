@@ -1,4 +1,4 @@
-import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "@remix-run/react";
+import { isRouteErrorResponse, Links, Meta, Outlet, Scripts, ScrollRestoration, useRouteError } from "@remix-run/react";
 
 export default function App() {
   return (
@@ -14,6 +14,29 @@ export default function App() {
       <body>
         <Outlet />
         <ScrollRestoration />
+        <Scripts />
+      </body>
+    </html>
+  );
+}
+
+/** Last-resort error screen: anything better than a blank page inside the admin. */
+export function ErrorBoundary() {
+  const error = useRouteError();
+  const title = isRouteErrorResponse(error) ? `${error.status} ${error.statusText}` : "Something went wrong";
+  const detail = isRouteErrorResponse(error) ? String(error.data ?? "") : error instanceof Error ? `${error.message}\n\n${error.stack ?? ""}` : String(error);
+  return (
+    <html lang="en">
+      <head>
+        <meta charSet="utf-8" />
+        <title>Festoon error</title>
+        <Meta />
+        <Links />
+      </head>
+      <body style={{ fontFamily: "system-ui, sans-serif", padding: 24, color: "#303030" }}>
+        <h1 style={{ fontSize: 20 }}>{title}</h1>
+        <p>Festoon hit an error loading this page. Reload to try again. If it keeps happening, copy the details below.</p>
+        <pre style={{ whiteSpace: "pre-wrap", fontSize: 12, background: "#f6f6f7", padding: 12, borderRadius: 8 }}>{detail}</pre>
         <Scripts />
       </body>
     </html>
