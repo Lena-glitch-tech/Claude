@@ -1,0 +1,8 @@
+# Tells `shopify app dev` how to run the Remix admin (frontend + backend).
+name = "remix"
+roles = ["frontend", "backend"]
+webhooks_path = "/webhooks/app/uninstalled"
+
+[commands]
+predev = "npx prisma generate && node packages/runtime/build.mjs"
+dev = "npx prisma migrate deploy && npm exec remix vite:dev"
