@@ -5,7 +5,7 @@ import { KITS } from "@festoon/runtime/styles";
 import { DEMO_HANDLES, miniStoreHtml } from "./miniStore";
 
 for (const kit of Object.values(KITS)) {
-  kit.textures = { pine: "/festoon/festoon-pine.webp", bokeh: "/festoon/festoon-bokeh.webp" };
+  kit.textures = { pine: "/festoon/festoon-pine.png", bokeh: "/festoon/festoon-bokeh.png" };
 }
 
 /** Badge items for the demo products, so badges show in previews. */

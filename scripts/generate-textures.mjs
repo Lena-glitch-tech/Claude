@@ -61,10 +61,10 @@ function bokeh(w = 768, h = 192, seed = 7) {
 }
 
 const jobs = [
-  ["festoon-pine.webp", pine(), 80],
-  ["festoon-bokeh.webp", bokeh(), 70],
+  ["festoon-pine.png", pine(), 80],
+  ["festoon-bokeh.png", bokeh(), 70],
 ];
 for (const [name, svg, quality] of jobs) {
-  const info = await sharp(Buffer.from(svg)).webp({ quality, alphaQuality: 80, effort: 6 }).toFile(join(out, name));
+  const info = await sharp(Buffer.from(svg)).png({ palette: true, quality, effort: 10, compressionLevel: 9 }).toFile(join(out, name));
   console.log(`${name}: ${info.width}×${info.height}, ${(info.size / 1024).toFixed(1)} KB`);
 }

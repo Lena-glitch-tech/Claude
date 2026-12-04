@@ -20,7 +20,7 @@ const coreFile = join(cacheDir, "core.mjs");
 await build({ entryPoints: [join(repo, "packages/core/src/index.ts")], bundle: true, format: "esm", platform: "neutral", outfile: coreFile, logLevel: "silent" });
 const core = await import(pathToFileURL(coreFile).href + `?t=${Date.now()}`);
 
-const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".webp": "image/webp", ".svg": "image/svg+xml", ".json": "application/json" };
+const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".webp": "image/webp", ".png": "image/png", ".svg": "image/svg+xml", ".json": "application/json" };
 const ELEMENTS = ["particles", "header", "corners", "hero", "ribbon", "badges", "cursor", "sound"];
 
 export function buildConfig(q) {
@@ -50,7 +50,7 @@ function embed(q, file) {
       c: q.get("country") || "US",
       d: false,
       s: Object.fromEntries(["classy", "realistic", "doodle", "flat", "retro"].map((s) => [s, `/assets/festoon-style-${s}.js`])),
-      x: { pine: "/assets/festoon-pine.webp", bokeh: "/assets/festoon-bokeh.webp" },
+      x: { pine: "/assets/festoon-pine.png", bokeh: "/assets/festoon-bokeh.png" },
     },
   };
   // Mirrors Shopify's json filter: escape "<" so the payload cannot close the script tag.

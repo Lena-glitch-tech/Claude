@@ -155,7 +155,7 @@ export function PlacementEditor({ pack, onChange, a11y, poweredBy }: PlacementEd
 
   const render = useCallback(() => {
     frame.current?.contentWindow?.postMessage(
-      { type: "festoon:render", pack, a11y, poweredBy, textures: { pine: `${location.origin}/festoon/festoon-pine.webp`, bokeh: `${location.origin}/festoon/festoon-bokeh.webp` } },
+      { type: "festoon:render", pack, a11y, poweredBy, textures: { pine: `${location.origin}/festoon/festoon-pine.png`, bokeh: `${location.origin}/festoon/festoon-bokeh.png` } },
       "*",
     );
   }, [pack, a11y, poweredBy]);

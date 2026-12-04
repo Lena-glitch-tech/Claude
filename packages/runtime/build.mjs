@@ -51,7 +51,7 @@ await build({ ...common, entryPoints: [join(here, "src/preview-bridge.ts")], out
 const rows = [];
 let failed = false;
 for (const f of readdirSync(assets)) {
-  if (!f.endsWith(".js") && !f.endsWith(".webp")) continue;
+  if (!f.endsWith(".js") && !f.endsWith(".png")) continue;
   copyFileSync(join(assets, f), join(pub, f));
   if (!f.endsWith(".js")) continue;
   const buf = readFileSync(join(assets, f));
