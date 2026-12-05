@@ -1,4 +1,4 @@
-import { type FestoonConfig, type PackElements, type PlanId, type Style } from "../types";
+import { type GlintfoxConfig, type PackElements, type PlanId, type Style } from "../types";
 
 /** Billing plan names as registered with the Shopify Billing API. */
 export const BILLING = {
@@ -91,13 +91,13 @@ export const can = {
 };
 
 /** The plan the storefront should apply right now (season pass expiry is enforced client-side too). */
-export function planAt(config: Pick<FestoonConfig, "plan" | "planExpiresAt">, now: number): PlanId {
+export function planAt(config: Pick<GlintfoxConfig, "plan" | "planExpiresAt">, now: number): PlanId {
   if (config.plan !== "free" && config.planExpiresAt > 0 && now >= config.planExpiresAt) return "free";
   return config.plan;
 }
 
 /** Pack ids that are live: the manual pack plus every scheduled pack, in order of first use. */
-export function livePackIds(config: Pick<FestoonConfig, "activePackId" | "schedule">): string[] {
+export function livePackIds(config: Pick<GlintfoxConfig, "activePackId" | "schedule">): string[] {
   const ids: string[] = [];
   if (config.activePackId) ids.push(config.activePackId);
   for (const e of config.schedule) if (!ids.includes(e.packId)) ids.push(e.packId);
@@ -109,7 +109,7 @@ export function livePackIds(config: Pick<FestoonConfig, "activePackId" | "schedu
  * publishing, and by the storefront when a season pass has expired, so
  * decorations degrade gracefully instead of disappearing or staying paid.
  */
-export function enforcePlan(config: FestoonConfig, plan: PlanId): FestoonConfig {
+export function enforcePlan(config: GlintfoxConfig, plan: PlanId): GlintfoxConfig {
   const ent = PLANS[plan];
   const allowed = new Set(livePackIds(config).slice(0, ent.maxLivePacks));
   let schedule = ent.scheduling ? config.schedule.filter((e) => allowed.has(e.packId)) : [];
@@ -157,7 +157,7 @@ export interface PlanIssue {
   v?: Record<string, string | number>;
 }
 
-export function planIssues(config: FestoonConfig, plan: PlanId): PlanIssue[] {
+export function planIssues(config: GlintfoxConfig, plan: PlanId): PlanIssue[] {
   const ent = PLANS[plan];
   const out: PlanIssue[] = [];
   const live = livePackIds(config);
@@ -180,7 +180,7 @@ export function planIssues(config: FestoonConfig, plan: PlanId): PlanIssue[] {
 }
 
 /** The same reasons in English (logs and tests). */
-export function planViolations(config: FestoonConfig, plan: PlanId): string[] {
+export function planViolations(config: GlintfoxConfig, plan: PlanId): string[] {
   return planIssues(config, plan).map(({ k, v = {} }) => {
     switch (k) {
       case "packs":

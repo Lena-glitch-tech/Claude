@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { LANGS } from "@festoon/core";
+import { LANGS } from "@glintfox/core";
 import { en } from "./en";
 import { MESSAGES } from "./messages";
 import { format } from "./index";

@@ -13,7 +13,7 @@ const isDots = (p: Prim) => {
 /** Luxe / Elegant: gold-foil line art and small foil accents; ribbons and badges go dark with gold type. */
 export default makeKit({
   id: "luxe",
-  css: `.fe-s-luxe.fe-bd,.fe-rb.fe-s-luxe>div,.fe-s-luxe.fe-bar{background:linear-gradient(135deg,#1c1813,#2b2318 55%,#1c1813)!important;color:#ecd08f!important;font-family:Didot,'Bodoni 72','Playfair Display',Georgia,serif;font-weight:400;letter-spacing:.14em;text-transform:uppercase;box-shadow:inset 0 0 0 1px #c9a54a,inset 0 0 0 3px #1c1813,inset 0 0 0 4px rgba(201,165,74,.5),0 4px 14px rgba(0,0,0,.3)}.fe-s-luxe.fe-bar a{color:#ecd08f}`,
+  css: `.gf-s-luxe.gf-bd,.gf-rb.gf-s-luxe>div,.gf-s-luxe.gf-bar{background:linear-gradient(135deg,#1c1813,#2b2318 55%,#1c1813)!important;color:#ecd08f!important;font-family:Didot,'Bodoni 72','Playfair Display',Georgia,serif;font-weight:400;letter-spacing:.14em;text-transform:uppercase;box-shadow:inset 0 0 0 1px #c9a54a,inset 0 0 0 3px #1c1813,inset 0 0 0 4px rgba(201,165,74,.5),0 4px 14px rgba(0,0,0,.3)}.gf-s-luxe.gf-bar a{color:#ecd08f}`,
   snowVariant: 0,
   defs(pal, uid) {
     const m = GOLD;

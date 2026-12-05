@@ -3,7 +3,7 @@ import { canvasPlain, color, lighten, makeKit, pathEl } from "./base";
 /** Watercolor: translucent washes, bleeding edges, darker pigment at the rims and paper grain. */
 export default makeKit({
   id: "watercolor",
-  css: `.fe-s-watercolor.fe-bd,.fe-s-watercolor.fe-bar,.fe-rb.fe-s-watercolor>div{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:400;background-image:radial-gradient(circle at 18% 30%,rgba(255,255,255,.35),transparent 55%),radial-gradient(circle at 82% 70%,rgba(0,0,0,.1),transparent 50%);box-shadow:0 2px 14px rgba(0,0,0,.08)}.fe-s-watercolor.fe-bar{border-radius:22px 14px 26px 16px}`,
+  css: `.gf-s-watercolor.gf-bd,.gf-s-watercolor.gf-bar,.gf-rb.gf-s-watercolor>div{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:400;background-image:radial-gradient(circle at 18% 30%,rgba(255,255,255,.35),transparent 55%),radial-gradient(circle at 82% 70%,rgba(0,0,0,.1),transparent 50%);box-shadow:0 2px 14px rgba(0,0,0,.08)}.gf-s-watercolor.gf-bar{border-radius:22px 14px 26px 16px}`,
   snowVariant: 0,
   defs: (_pal, uid) =>
     `<filter id="${uid}w" x="-6%" y="-6%" width="112%" height="112%" color-interpolation-filters="sRGB">` +

@@ -2,13 +2,13 @@ import "@shopify/shopify-app-remix/adapters/node";
 import { ApiVersion, AppDistribution, BillingInterval, shopifyApp } from "@shopify/shopify-app-remix/server";
 import type { BillingConfigOneTimePlan, BillingConfigSubscriptionLineItemPlan } from "@shopify/shopify-api";
 import { PrismaSessionStorage } from "@shopify/shopify-app-session-storage-prisma";
-import { BILLING, PRICES } from "@festoon/core";
+import { BILLING, PRICES } from "@glintfox/core";
 import prisma from "./db.server";
 
 export const API_VERSION = ApiVersion.October26;
 
 /**
- * Billing API plans. Pure entitlement logic lives in @festoon/core (plans.ts);
+ * Billing API plans. Pure entitlement logic lives in @glintfox/core (plans.ts);
  * these names must match core's BILLING constants.
  */
 const seasonPass: BillingConfigOneTimePlan = {

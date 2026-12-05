@@ -1,5 +1,5 @@
 /**
- * Languages Festoon ships: English plus the European languages Shopify's own
+ * Languages Glintfox ships: English plus the European languages Shopify's own
  * admin supports. Storefront text follows the shopper's language and the admin
  * follows the merchant's.
  */

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import type { ActionFunctionArgs, LoaderFunctionArgs } from "@remix-run/node";
 import { useFetcher, useLoaderData } from "@remix-run/react";
 import { Banner, BlockStack, Button, Card, Checkbox, ChoiceList, InlineStack, Layout, Page, Select, Text } from "@shopify/polaris";
-import { embedDeepLink, LANG_NAMES, LANGS, type A11ySettings, type PerfMode } from "@festoon/core";
+import { embedDeepLink, LANG_NAMES, LANGS, type A11ySettings, type PerfMode } from "@glintfox/core";
 import { authenticate } from "../shopify.server";
 import { loadShop, updateConfig } from "../lib/shop.server";
 import { getBilling } from "../lib/billing.server";

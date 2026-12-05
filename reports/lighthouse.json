@@ -3,7 +3,7 @@
   "desktop": false,
   "results": [
     {
-      "name": "baseline: no Festoon",
+      "name": "baseline: no Glintfox",
       "url": "http://localhost:4175/dawn-index.html",
       "baseline": true,
       "median": {

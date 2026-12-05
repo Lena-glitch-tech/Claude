@@ -2,7 +2,7 @@ import type { ActionFunctionArgs, LoaderFunctionArgs } from "@remix-run/node";
 import { useFetcher, useLoaderData, useNavigate } from "@remix-run/react";
 import { BlockStack, Box, Button, Card, InlineStack, Layout, Page, Text, Badge, Banner, List, Icon } from "@shopify/polaris";
 import { CheckCircleIcon } from "@shopify/polaris-icons";
-import { DATED_OCCASIONS, daysLeft, embedDeepLink, nextOccasionWindow, resolveActivePack, upcomingOccurrences } from "@festoon/core";
+import { DATED_OCCASIONS, daysLeft, embedDeepLink, nextOccasionWindow, resolveActivePack, upcomingOccurrences } from "@glintfox/core";
 import { authenticate } from "../shopify.server";
 import { loadShop, updateConfig } from "../lib/shop.server";
 import { getBilling } from "../lib/billing.server";
@@ -66,7 +66,7 @@ export default function Dashboard() {
   const packName = (id: string) => config.packs.find((p) => p.id === id)?.name ?? id;
 
   return (
-    <Page title="Festoon" titleMetadata={<PlanBadge plan={data.plan} daysLeft={data.daysLeft} />}>
+    <Page title="Glintfox" titleMetadata={<PlanBadge plan={data.plan} daysLeft={data.daysLeft} />}>
       <Layout>
         {fetcher.data?.issues?.length ? (
           <Layout.Section>
@@ -124,7 +124,7 @@ export default function Dashboard() {
                   <PackPreview pack={active.pack} height={260} />
                   <InlineStack gap="200">
                     <Button onClick={() => navigate(`/app/packs/${active.pack.id}`)}>{t("home.editPack")}</Button>
-                    <Button url={`https://${data.shop}/?festoon_preview=${active.pack.id}`} target="_blank">{t("common.viewOnStore")}</Button>
+                    <Button url={`https://${data.shop}/?glintfox_preview=${active.pack.id}`} target="_blank">{t("common.viewOnStore")}</Button>
                   </InlineStack>
                 </>
               ) : (

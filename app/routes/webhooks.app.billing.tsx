@@ -29,7 +29,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
     await publish(admin, shop);
   } catch (e) {
     // No offline session (e.g. already uninstalled) — nothing to update.
-    console.warn(`[festoon] could not republish after ${topic} for ${shop}`, e);
+    console.warn(`[glintfox] could not republish after ${topic} for ${shop}`, e);
   }
   return new Response();
 };

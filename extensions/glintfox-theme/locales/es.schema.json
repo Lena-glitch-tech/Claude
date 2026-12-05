@@ -1,0 +1,52 @@
+{
+  "embed": {
+    "name": "Decoraciones Glintfox",
+    "enabled": {
+      "label": "Mostrar decoraciones",
+      "info": "Interruptor general. Elige packs, calendario y ubicación en la app Glintfox."
+    }
+  },
+  "countdown": {
+    "name": "Barra de cuenta atrás Glintfox",
+    "message": {
+      "label": "Mensaje",
+      "default": "Rebajas navideñas: 20 % en todo"
+    },
+    "ends_at": {
+      "label": "Termina el",
+      "info": "Fecha y hora ISO con zona horaria, p. ej. 2026-12-24T23:59:00+01:00. Déjalo vacío para no mostrar cuenta atrás."
+    },
+    "code": {
+      "label": "Código de descuento"
+    },
+    "link": {
+      "label": "Enlace"
+    },
+    "link_label": {
+      "label": "Texto del enlace",
+      "default": "Comprar ahora"
+    },
+    "text": {
+      "info": "Mantén un contraste de al menos 4,5:1 con el fondo."
+    }
+  },
+  "common": {
+    "background": "Fondo",
+    "text": "Texto"
+  },
+  "badge": {
+    "name": "Insignia Glintfox",
+    "mode": {
+      "label": "Mostrar",
+      "discount": "Descuento según el precio de comparación",
+      "custom": "Etiqueta personalizada"
+    },
+    "label": {
+      "default": "Favorito de las fiestas"
+    }
+  },
+  "hero": {
+    "name": "Marco destacado Glintfox",
+    "content": "Glintfox dibuja su marco festivo alrededor de esta sección mientras haya activo un pack con el marco destacado."
+  }
+}

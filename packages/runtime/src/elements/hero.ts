@@ -1,9 +1,9 @@
-import { OCCASION_MOTIFS, type HeroEl } from "@festoon/core";
+import { OCCASION_MOTIFS, type HeroEl } from "@glintfox/core";
 import { el, px, type Mounted, type SceneCtx } from "./types";
 
 /** Festive frame drawn over the edges of the theme's hero banner. */
 export function mountHero(s: SceneCtx, cfg: HeroEl): Mounted {
-  const host = el(s.doc, "div", "fe-hero", s.pg);
+  const host = el(s.doc, "div", "gf-hero", s.pg);
   const motifs = OCCASION_MOTIFS[s.pack.occasion];
   let ro: ResizeObserver | null = null;
   let target: HTMLElement | null = null;

@@ -1,4 +1,4 @@
-import { darken, hexToRgb } from "@festoon/core";
+import { darken, hexToRgb } from "@glintfox/core";
 import type { Prim } from "../art/prims";
 import { canvasPlain, color, makeKit, pathEl } from "./base";
 
@@ -61,7 +61,7 @@ function raster(prims: Prim[], pal: string[], x0: number, y0: number, cell: numb
 /** Pixel Art: shapes are rasterised onto a coarse grid and redrawn as crisp square pixels. */
 export default makeKit({
   id: "pixel",
-  css: `.fe-s-pixel.fe-bd,.fe-s-pixel.fe-bar,.fe-rb.fe-s-pixel>div{font-family:'Press Start 2P','VT323','Courier New',monospace;font-size:11px;letter-spacing:.04em;border-radius:0;box-shadow:3px 0 0 #1d1d1f,-3px 0 0 #1d1d1f,0 3px 0 #1d1d1f,0 -3px 0 #1d1d1f,6px 6px 0 rgba(0,0,0,.25)}`,
+  css: `.gf-s-pixel.gf-bd,.gf-s-pixel.gf-bar,.gf-rb.gf-s-pixel>div{font-family:'Press Start 2P','VT323','Courier New',monospace;font-size:11px;letter-spacing:.04em;border-radius:0;box-shadow:3px 0 0 #1d1d1f,-3px 0 0 #1d1d1f,0 3px 0 #1d1d1f,0 -3px 0 #1d1d1f,6px 6px 0 rgba(0,0,0,.25)}`,
   snowVariant: 0,
   defs: () => "",
   prim(p, pal) {

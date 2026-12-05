@@ -1,11 +1,11 @@
 # fly launch --no-deploy, then: fly secrets set SHOPIFY_API_KEY=... SHOPIFY_API_SECRET=... DATABASE_URL=...
-app = "festoon"
+app = "glintfox"
 primary_region = "iad"
 
 [env]
   PORT = "3000"
   SCOPES = "read_themes,read_products,write_files,read_locales,write_pixels,read_customer_events"
-  SHOPIFY_APP_HANDLE = "festoon"
+  SHOPIFY_APP_HANDLE = "glintfox"
 
 [http_service]
   internal_port = 3000

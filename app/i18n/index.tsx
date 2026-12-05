@@ -8,7 +8,7 @@ import {
   type Lang,
   type Occasion,
   type Style,
-} from "@festoon/core";
+} from "@glintfox/core";
 import { en, type Messages, type MsgKey } from "./en";
 
 export type Vars = Record<string, string | number>;

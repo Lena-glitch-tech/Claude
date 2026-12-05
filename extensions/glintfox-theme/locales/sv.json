@@ -1,0 +1,33 @@
+{
+  "glintfox": {
+    "ui": {
+      "pause": "Pausa dekorationer",
+      "play": "Spela upp dekorationer",
+      "sound": "Spela festlig musik",
+      "stop": "Stoppa festlig musik",
+      "promo": "Kampanj",
+      "copy": "Kopiera rabattkoden {code}",
+      "copied": "Kopierad!",
+      "copied_sr": "Rabattkoden {code} har kopierats",
+      "shop": "Handla nu",
+      "dismiss": "Stäng kampanjen",
+      "ends": "Slutar om {time}",
+      "soon": "Slutar om mindre än en minut",
+      "fs_away": "{amount} kvar till fri frakt",
+      "fs_done": "Du har fått fri frakt!",
+      "fs_from": "Fri frakt på beställningar över {amount}",
+      "catch_label": "En present faller. Fånga den för en överraskning",
+      "catch_found": "Du fångade en present!",
+      "catch_code": "Din kod: {code}",
+      "advent_title": "Adventskalender",
+      "advent_day": "Dag {day}",
+      "advent_locked": "Öppnas {date}",
+      "advent_past": "Dagens kod har gått ut",
+      "close": "Stäng",
+      "deadline": "Beställ senast {date} så kommer det fram i tid"
+    },
+    "countdown": {
+      "ended": "Erbjudandet har tagit slut"
+    }
+  }
+}

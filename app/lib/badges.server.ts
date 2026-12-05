@@ -1,4 +1,4 @@
-import type { BadgesEl } from "@festoon/core";
+import type { BadgesEl } from "@glintfox/core";
 import { gql, type AdminGraphql } from "./admin.server";
 
 const FIELDS = `nodes { handle compareAtPriceRange { maxVariantCompareAtPrice { amount } } priceRangeV2 { minVariantPrice { amount } } }`;
@@ -37,17 +37,17 @@ export async function resolveBadgeItems(admin: AdminGraphql, badges: BadgesEl): 
     if (!handles.length) return badges.items;
     const q = handles.map((h) => `handle:'${h.replace(/'/g, "")}'`).join(" OR ");
     products = (await gql<{ products: { nodes: ProductNode[] } }>(admin, `#graphql
-      query FestoonBadgeManual($q: String!) { products(first: 250, query: $q) { ${FIELDS} } }`, { q })).products.nodes;
+      query GlintfoxBadgeManual($q: String!) { products(first: 250, query: $q) { ${FIELDS} } }`, { q })).products.nodes;
   } else if (mode === "tag") {
     products = (await gql<{ products: { nodes: ProductNode[] } }>(admin, `#graphql
-      query FestoonBadgeTag($q: String!) { products(first: 250, query: $q) { ${FIELDS} } }`, { q: `tag:'${value.replace(/'/g, "")}' AND status:active` })).products.nodes;
+      query GlintfoxBadgeTag($q: String!) { products(first: 250, query: $q) { ${FIELDS} } }`, { q: `tag:'${value.replace(/'/g, "")}' AND status:active` })).products.nodes;
   } else if (mode === "collection") {
     const data = await gql<{ collections: { nodes: { products: { nodes: ProductNode[] } }[] } }>(admin, `#graphql
-      query FestoonBadgeCollection($q: String!) { collections(first: 1, query: $q) { nodes { products(first: 250) { ${FIELDS} } } } }`, { q: `handle:'${value.replace(/'/g, "")}'` });
+      query GlintfoxBadgeCollection($q: String!) { collections(first: 1, query: $q) { nodes { products(first: 250) { ${FIELDS} } } } }`, { q: `handle:'${value.replace(/'/g, "")}'` });
     products = data.collections.nodes[0]?.products.nodes ?? [];
   } else {
     products = (await gql<{ products: { nodes: ProductNode[] } }>(admin, `#graphql
-      query FestoonBadgeSale { products(first: 250, query: "status:active", sortKey: UPDATED_AT, reverse: true) { ${FIELDS} } }`)).products.nodes.filter((p) => discountPercent(p) > 0);
+      query GlintfoxBadgeSale { products(first: 250, query: "status:active", sortKey: UPDATED_AT, reverse: true) { ${FIELDS} } }`)).products.nodes.filter((p) => discountPercent(p) > 0);
   }
   const template = mode === "on-sale" && !badges.text.includes("{discount}") ? "{discount}" : badges.text;
   const items: Record<string, string> = {};

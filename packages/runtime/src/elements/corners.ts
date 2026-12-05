@@ -1,4 +1,4 @@
-import { OCCASION_MOTIFS, type CornersEl } from "@festoon/core";
+import { OCCASION_MOTIFS, type CornersEl } from "@glintfox/core";
 import { intersects } from "../safezones";
 import { el, type Mounted, type SceneCtx } from "./types";
 
@@ -8,11 +8,11 @@ const FLIP: Record<string, string> = { tl: "", tr: "scaleX(-1)", bl: "scaleY(-1)
 export function mountCorners(s: SceneCtx, cfg: CornersEl): Mounted {
   const motifs = OCCASION_MOTIFS[s.pack.occasion];
   const nodes = cfg.positions.map((pos) => {
-    const n = el(s.doc, "div", "fe-cn", s.fx);
+    const n = el(s.doc, "div", "gf-cn", s.fx);
     n.dataset.pos = pos;
     return n;
   });
-  const frame = cfg.frame ? el(s.doc, "div", "fe-fr", s.fx) : null;
+  const frame = cfg.frame ? el(s.doc, "div", "gf-fr", s.fx) : null;
   let lastSize = -1;
   let lastFrame = "";
 

@@ -1,8 +1,8 @@
-import { isEmbedEnabled, suggestPalette, type PaletteSuggestion } from "@festoon/core";
+import { isEmbedEnabled, suggestPalette, type PaletteSuggestion } from "@glintfox/core";
 import { gql, type AdminGraphql } from "./admin.server";
 
 const THEME_QUERY = `#graphql
-  query FestoonTheme {
+  query GlintfoxTheme {
     themes(first: 1, roles: [MAIN]) {
       nodes {
         id
@@ -38,7 +38,7 @@ export async function getThemeInfo(admin: AdminGraphql): Promise<ThemeInfo> {
       palette: content ? suggestPalette(content) : null,
     };
   } catch (e) {
-    console.warn("[festoon] theme lookup failed", e);
+    console.warn("[glintfox] theme lookup failed", e);
     return { id: null, name: null, embedEnabled: false, palette: null };
   }
 }
@@ -51,7 +51,7 @@ export async function getShopTimezone(admin: AdminGraphql): Promise<string> {
 export async function getShopLocale(admin: AdminGraphql): Promise<{ tz: string; country: string }> {
   try {
     const data = await gql<{ shop: { ianaTimezone: string; billingAddress?: { countryCodeV2?: string } | null } }>(admin, `#graphql
-      query FestoonShopLocale { shop { ianaTimezone billingAddress { countryCodeV2 } } }`);
+      query GlintfoxShopLocale { shop { ianaTimezone billingAddress { countryCodeV2 } } }`);
     return { tz: data.shop.ianaTimezone || "UTC", country: data.shop.billingAddress?.countryCodeV2 ?? "" };
   } catch {
     return { tz: "UTC", country: "" };
@@ -65,13 +65,13 @@ export async function getShopLocale(admin: AdminGraphql): Promise<{ tz: string; 
 export async function getShopLanguages(admin: AdminGraphql): Promise<string[]> {
   try {
     const data = await gql<{ shopLocales: { locale: string; primary: boolean; published: boolean }[] }>(admin, `#graphql
-      query FestoonShopLocales { shopLocales { locale primary published } }`);
+      query GlintfoxShopLocales { shopLocales { locale primary published } }`);
     return data.shopLocales
       .filter((l) => l.published || l.primary)
       .sort((a, b) => Number(b.primary) - Number(a.primary))
       .map((l) => l.locale);
   } catch (e) {
-    console.warn("[festoon] shopLocales unavailable", e);
+    console.warn("[glintfox] shopLocales unavailable", e);
     return [];
   }
 }

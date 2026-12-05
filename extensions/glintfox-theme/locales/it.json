@@ -1,0 +1,33 @@
+{
+  "glintfox": {
+    "ui": {
+      "pause": "Metti in pausa le decorazioni",
+      "play": "Riproduci le decorazioni",
+      "sound": "Riproduci musica festiva",
+      "stop": "Ferma la musica festiva",
+      "promo": "Promozione",
+      "copy": "Copia il codice sconto {code}",
+      "copied": "Copiato!",
+      "copied_sr": "Codice sconto {code} copiato",
+      "shop": "Acquista ora",
+      "dismiss": "Chiudi la promozione",
+      "ends": "Termina tra {time}",
+      "soon": "Termina tra meno di un minuto",
+      "fs_away": "Ancora {amount} per la spedizione gratuita",
+      "fs_done": "Hai ottenuto la spedizione gratuita!",
+      "fs_from": "Spedizione gratuita per ordini oltre {amount}",
+      "catch_label": "Sta cadendo un regalo. Prendilo per una sorpresa",
+      "catch_found": "Hai preso un regalo!",
+      "catch_code": "Il tuo codice: {code}",
+      "advent_title": "Calendario dell'Avvento",
+      "advent_day": "Giorno {day}",
+      "advent_locked": "Si apre il {date}",
+      "advent_past": "Il codice di questo giorno è scaduto",
+      "close": "Chiudi",
+      "deadline": "Ordina entro il {date} per riceverlo in tempo"
+    },
+    "countdown": {
+      "ended": "Questa offerta è terminata"
+    }
+  }
+}

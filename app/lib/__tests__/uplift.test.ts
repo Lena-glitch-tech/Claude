@@ -49,7 +49,7 @@ describe("impact-test endpoint", () => {
   });
 
   it("points the pixel at the app", () => {
-    expect(pixelEndpoint("https://festoon.example/")).toBe("https://festoon.example/api/uplift");
+    expect(pixelEndpoint("https://glintfox.example/")).toBe("https://glintfox.example/api/uplift");
     expect(pixelEndpoint("")).toBe("");
   });
 });

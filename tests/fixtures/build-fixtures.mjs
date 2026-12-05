@@ -22,7 +22,7 @@ const enc = (s) => encodeURIComponent(s).replace(/'/g, "%27");
 const img = (hue, w = 600, h = 600, label = "") =>
   `data:image/svg+xml,${enc(`<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='hsl(${hue},45%,82%)'/><stop offset='1' stop-color='hsl(${(hue + 40) % 360},40%,62%)'/></linearGradient></defs><rect width='100%' height='100%' fill='url(#g)'/><text x='50%' y='52%' font-family='sans-serif' font-size='${Math.round(w / 14)}' text-anchor='middle' fill='rgba(0,0,0,.35)'>${label}</text></svg>`)}`;
 
-const body = (inner, cls = "") => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fixture store</title><link rel="stylesheet" href="/fixtures/base.css"></head><body class="${cls}">${inner}<!--FESTOON--></body></html>`;
+const body = (inner, cls = "") => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fixture store</title><link rel="stylesheet" href="/fixtures/base.css"></head><body class="${cls}">${inner}<!--GLINTFOX--></body></html>`;
 
 const footer = `<footer class="footer"><div class="page-width"><p>© 2026 Fixture Goods</p><ul><li><a href="/pages/contact">Contact</a></li><li><a href="/policies/refund-policy">Refunds</a></li></ul></div></footer>`;
 

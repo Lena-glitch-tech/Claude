@@ -3,7 +3,7 @@ import { authenticate } from "../shopify.server";
 import { deleteShopData } from "../lib/shop.server";
 
 /**
- * Mandatory compliance webhooks. Festoon stores no customer personal data:
+ * Mandatory compliance webhooks. Glintfox stores no customer personal data:
  * customers/data_request and customers/redact have nothing to return or erase.
  * shop/redact (48h after uninstall) erases everything we hold for the shop.
  */

@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { createPack, HEADER_KINDS, OCCASION_MOTIFS, type Pack } from "@festoon/core";
+import { createPack, HEADER_KINDS, OCCASION_MOTIFS, type Pack } from "@glintfox/core";
 import { describe, expect, it } from "vitest";
 import { detectTier, formatShort, formatSpoken, isOverlayOpen, Scene, split } from "../src";
 import { place, rotatePath, star } from "../src/art/prims";
@@ -77,16 +77,16 @@ describe("Scene (static mode)", () => {
   it("renders static decor with no canvas under reduced motion", () => {
     const pack = createPack("christmas", "flat");
     const scene = mountScene(pack, { mobile: false });
-    expect(document.querySelector(".fe-fx canvas")).toBeNull();
-    expect(document.querySelector(".fe-hd svg")).not.toBeNull();
-    expect(document.querySelector(".fe-fx")?.className).toContain("fe-static");
+    expect(document.querySelector(".gf-fx canvas")).toBeNull();
+    expect(document.querySelector(".gf-hd svg")).not.toBeNull();
+    expect(document.querySelector(".gf-fx")?.className).toContain("gf-static");
     scene.destroy();
-    expect(document.querySelector(".fe-root")).toBeNull();
+    expect(document.querySelector(".gf-root")).toBeNull();
   });
 
   it("respects device settings (header hidden on mobile by default)", () => {
     const scene = mountScene(createPack("christmas", "flat"), { mobile: true });
-    expect(document.querySelector(".fe-hd")).toBeNull();
+    expect(document.querySelector(".gf-hd")).toBeNull();
     scene.destroy();
   });
 
@@ -95,12 +95,12 @@ describe("Scene (static mode)", () => {
     pack.elements.ribbon.text = '<img src=x onerror="alert(1)">';
     pack.elements.ribbon.endsAt = new Date(Date.now() + 3600e3).toISOString();
     const scene = mountScene(pack, { poweredBy: false, mobile: false });
-    expect(document.querySelector(".fe-ctl a")).toBeNull();
-    expect(document.querySelector(".fe-bar img")).toBeNull();
-    expect(document.querySelector(".fe-bar")?.textContent).toContain("<img");
+    expect(document.querySelector(".gf-ctl a")).toBeNull();
+    expect(document.querySelector(".gf-bar img")).toBeNull();
+    expect(document.querySelector(".gf-bar")?.textContent).toContain("<img");
     expect(document.querySelector("[role=timer]")?.textContent).toMatch(/^Ends in/);
     // A countdown is auto-updating content: a pause control must exist (WCAG 2.2.2).
-    expect(document.querySelector(".fe-ctl button[aria-pressed]")).not.toBeNull();
+    expect(document.querySelector(".gf-ctl button[aria-pressed]")).not.toBeNull();
     scene.destroy();
   });
 

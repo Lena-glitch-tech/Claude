@@ -2,7 +2,7 @@
 
 **Last updated:** {{EFFECTIVE_DATE}}
 
-We want everyone to be able to shop on stores that use Festoon. Festoon's storefront features are designed to conform to **WCAG 2.2 level AA**, the standard used by the European Accessibility Act (EN 301 549), the UK Equality Act guidance and the US ADA case law.
+We want everyone to be able to shop on stores that use Glintfox. Glintfox's storefront features are designed to conform to **WCAG 2.2 level AA**, the standard used by the European Accessibility Act (EN 301 549), the UK Equality Act guidance and the US ADA case law.
 
 ## What we do
 
@@ -10,7 +10,7 @@ We want everyone to be able to shop on stores that use Festoon. Festoon's storef
   * every animation can be paused with a visible, keyboard-accessible button, and the choice is remembered;
   * the "catch-a-deal" gift moves for less than 5 seconds, then stays still;
   * bulbs blink at most three times.
-* **Reduced motion:** Festoon respects the operating system's "reduce motion" setting and shows still decorations instead. Merchants can also choose "never animate".
+* **Reduced motion:** Glintfox respects the operating system's "reduce motion" setting and shows still decorations instead. Merchants can also choose "never animate".
 * **No flashing (2.3.1):** nothing flashes more than three times per second.
 * **Content is never hidden:**
   * decorations do not take pointer events;
@@ -35,4 +35,4 @@ These behaviours are covered by automated browser tests on several theme layouts
 
 ## Feedback
 
-If something in Festoon makes a store hard to use for you, email {{EMAIL}}. We aim to reply within 5 business days. If you are a shopper, please also tell the store, which can turn features off at once.
+If something in Glintfox makes a store hard to use for you, email {{EMAIL}}. We aim to reply within 5 business days. If you are a shopper, please also tell the store, which can turn features off at once.

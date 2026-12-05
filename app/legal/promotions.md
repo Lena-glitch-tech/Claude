@@ -2,13 +2,13 @@
 
 **Last updated:** {{EFFECTIVE_DATE}}
 
-Festoon's boosters help you sell. They must never mislead shoppers. This guide summarises rules that commonly apply to online promotions in the EU, UK and US. **It is general information, not legal advice.** The rules in your country may differ. Using Festoon lawfully is your responsibility (see our [Terms of service](/legal/terms), section 3). If in doubt, ask a lawyer.
+Glintfox's boosters help you sell. They must never mislead shoppers. This guide summarises rules that commonly apply to online promotions in the EU, UK and US. **It is general information, not legal advice.** The rules in your country may differ. Using Glintfox lawfully is your responsibility (see our [Terms of service](/legal/terms), section 3). If in doubt, ask a lawyer.
 
 ## Countdowns and urgency
 
 * A countdown must end when it says. When it ends, the offer must actually end. Do not restart it for each visitor or extend it quietly.
 * Do not say an offer is available "only today" if it isn't. In the EU this is a blacklisted practice in all circumstances (Unfair Commercial Practices Directive, Annex I, point 7). The UK DMCC Act 2024 has the same rule. In the US the FTC treats fake urgency as a "dark pattern".
-* Festoon's ribbon countdown uses the end date you set. Set the date when the offer really ends.
+* Glintfox's ribbon countdown uses the end date you set. Set the date when the offer really ends.
 
 ## Discounts and reference prices
 
@@ -30,7 +30,7 @@ Festoon's boosters help you sell. They must never mislead shoppers. This guide s
 ## Delivery deadlines
 
 * Use your carriers' real cut-off dates, with a safety margin. "Order by the 18th to get it by Christmas" is a promise. If it isn't realistic, don't show it.
-* Make deadlines country-specific. Festoon lets you set them per country.
+* Make deadlines country-specific. Glintfox lets you set them per country.
 
 ## Children and sensitive products
 
@@ -38,10 +38,10 @@ Festoon's boosters help you sell. They must never mislead shoppers. This guide s
 
 ## The impact test
 
-* Use it only with a working cookie or consent banner. Festoon includes only shoppers who allow analytics.
-* Mention it in your privacy policy. Festoon's Settings page has suggested text.
+* Use it only with a working cookie or consent banner. Glintfox includes only shoppers who allow analytics.
+* Mention it in your privacy policy. Glintfox's Settings page has suggested text.
 * Shoppers in the "without decorations" group must get the same prices and offers. Only the decorations differ. Do not use the test to show different prices to different people.
 
 ## Need to stop something fast?
 
-Turn the booster off in **Festoon → Boosters** and save. The change reaches your store within minutes. Turning off the Festoon app embed in your theme removes everything immediately.
+Turn the booster off in **Glintfox → Boosters** and save. The change reaches your store within minutes. Turning off the Glintfox app embed in your theme removes everything immediately.

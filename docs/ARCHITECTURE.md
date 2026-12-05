@@ -1,6 +1,6 @@
-# Festoon architecture
+# Glintfox architecture
 
-Festoon decorates a Shopify storefront for seasons, holidays and sale events.
+Glintfox decorates a Shopify storefront for seasons, holidays and sale events.
 Every storefront byte is delivered by a **Theme App Extension** (one app embed
 plus optional app blocks), so turning the embed off or uninstalling the app
 removes all decor instantly: there is no ScriptTag and no theme file edit.
@@ -8,17 +8,17 @@ removes all decor instantly: there is no ScriptTag and no theme file edit.
 ## Data flow
 
 ```
-Admin (Remix + Polaris)  ──publish──▶  AppInstallation app-data metafield  festoon.config  (JSON)
+Admin (Remix + Polaris)  ──publish──▶  AppInstallation app-data metafield  glintfox.config  (JSON)
    │  draft config in Prisma                     │  read by Liquid, zero extra requests
    ▼                                             ▼
-@festoon/core  ◀──── shared ────▶  Theme app extension: blocks/festoon-embed.liquid (target: body)
+@glintfox/core  ◀──── shared ────▶  Theme app extension: blocks/glintfox-embed.liquid (target: body)
  parse · compile · schedule ·        ├─ inlines {cfg, ctx} as <script type="application/json">
- plans · targeting · theme           └─ <script defer> festoon.js  (core runtime, < 16 KB gz)
-                                            └─ loads festoon-style-<style>.js on idle, on demand
+ plans · targeting · theme           └─ <script defer> glintfox.js  (core runtime, < 16 KB gz)
+                                            └─ loads glintfox-style-<style>.js on idle, on demand
 ```
 
 * **Why app-data metafields** (`$app` namespace on the AppInstallation, read as
-  `app.metafields.festoon.config`): app-owned, not editable by other apps or
+  `app.metafields.glintfox.config`): app-owned, not editable by other apps or
   merchants, readable from theme app extensions without network calls, and
   deleted automatically on uninstall.
 * **Scheduling is resolved in the browser.** Storefront HTML is cached by
@@ -39,7 +39,7 @@ Admin (Remix + Polaris)  ──publish──▶  AppInstallation app-data metafi
 | `packages/core` | Config types, tolerant parser, compile, timezone + schedule resolution, occasion calendar, plans/billing state, theme settings helpers. No dependencies. | admin + storefront + tests |
 | `packages/runtime` | Storefront engine: loader, single-canvas particles, DOM elements, safe zones, styles/art. Built by esbuild into the extension's `assets/`. Also imported by the admin for live previews. | storefront + admin preview |
 | `app/` | Remix admin (Polaris, App Bridge), Prisma, billing, webhooks. | server + admin iframe |
-| `extensions/festoon-theme` | App embed and app blocks (Liquid + built assets). | Shopify |
+| `extensions/glintfox-theme` | App embed and app blocks (Liquid + built assets). | Shopify |
 
 ## Packs = occasion × style
 
@@ -69,8 +69,8 @@ Mother's and Father's Days.
   * **Clay:** puffy lighting for a 3D look.
   * **Folk:** Scandinavian stitching and dotted pattern.
   Old packs saved as Classy or Realistic load as Luxe and Classic.
-* **Art** is split by occasion: `festoon.js` carries no ornaments, and the
-  storefront fetches one style chunk plus `festoon-art-<occasion>.js` in
+* **Art** is split by occasion: `glintfox.js` carries no ornaments, and the
+  storefront fetches one style chunk plus `glintfox-art-<occasion>.js` in
   parallel. Motifs placed into headers and corners carry their scale (`k`),
   so each style keeps outlines in proportion.
 * Recoloring swaps palette entries, so every pack follows the merchant's brand
@@ -80,7 +80,7 @@ All art is original and generated from code in this repository.
 
 ## Performance design
 
-* The embed ships a ~300-byte inline loader that injects `festoon.js` after the
+* The embed ships a ~300-byte inline loader that injects `glintfox.js` after the
   `load` event, on idle. The parser never discovers the runtime, so it never
   competes with theme CSS, fonts or the LCP image.
 * Elements mount one per task (`stagger`), so boot never creates one long task.
@@ -105,7 +105,7 @@ All art is original and generated from code in this repository.
 
 * Viewport decor sits in one `position:fixed; pointer-events:none` layer. Page
   decor (header, hero, badges) sits in one absolutely positioned layer in
-  document coordinates. Festoon never changes the theme's own elements'
+  document coordinates. Glintfox never changes the theme's own elements'
   styles or layout.
 * **Safe zones:** navigation links, the cart icon, search, add-to-cart,
   dynamic checkout and checkout links. Header pieces that would overlap them
@@ -132,15 +132,15 @@ Supported: `LANGS` in `packages/core/src/i18n/langs.ts` (English plus 12
 European languages).
 
 * **Storefront controls.** The embed passes `request.locale.iso_code` as
-  `ctx.l` and the translated control strings (`festoon.ui.*` in the theme
+  `ctx.l` and the translated control strings (`glintfox.ui.*` in the theme
   extension's `locales/*.json`, via Liquid `| t`) as `ctx.i`. The runtime has
   English defaults only (`packages/runtime/src/i18n.ts`), so no translation
-  tables ship in `festoon.js`. Countdown units use `Intl.NumberFormat` with
+  tables ship in `glintfox.js`. Countdown units use `Intl.NumberFormat` with
   the shopper's language.
 * **Promo text.** `RibbonEl.tr` and `BadgesEl.tr` map a language to text. On
   publish, `withDefaultTranslations` fills them for the store's published
   languages (`shopLocales`, needs `read_locales`) while the text is still a
-  Festoon default. Merchant entries always win. The runtime picks one with
+  Glintfox default. Merchant entries always win. The runtime picks one with
   `localizePack` (full tag, then base language; `no`/`nn` read `nb`).
 * **Admin.** `app/i18n/en.ts` is the source catalog; `app/i18n/messages/*`
   hold the other 12. A unit test checks every language has every key with the
@@ -155,7 +155,7 @@ European languages).
 
 | Plan | Charge | Includes |
 | --- | --- | --- |
-| Free | n/a | 1 live pack; Flat and Doodle styles; particles, header and corners; "Powered by Festoon" |
+| Free | n/a | 1 live pack; Flat and Doodle styles; particles, header and corners; "Powered by Glintfox" |
 | Season Pass | `appPurchaseOneTimeCreate`, $9.99, 60 days (stacks) | All styles and elements, scheduling, uploads, boosters |
 | Pro | `appSubscriptionCreate`, $4.99/mo or $39/yr, 7-day trial | Everything, including geo-targeting |
 

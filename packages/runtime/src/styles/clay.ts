@@ -3,7 +3,7 @@ import { canvasPlain, color, darken, isArea, lighten, makeKit, pathEl } from "./
 /** 3D / Clay: soft matte shapes with a puffy bevel, a glossy rim light and a soft shadow underneath. */
 export default makeKit({
   id: "clay",
-  css: `.fe-s-clay.fe-bd,.fe-s-clay.fe-bar,.fe-rb.fe-s-clay>div{border-radius:16px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.16),inset 0 3px 0 rgba(255,255,255,.35),0 6px 14px rgba(0,0,0,.18);font-family:'Arial Rounded MT Bold','Nunito',system-ui,sans-serif}.fe-rb.fe-s-clay>div{border-radius:0}`,
+  css: `.gf-s-clay.gf-bd,.gf-s-clay.gf-bar,.gf-rb.gf-s-clay>div{border-radius:16px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.16),inset 0 3px 0 rgba(255,255,255,.35),0 6px 14px rgba(0,0,0,.18);font-family:'Arial Rounded MT Bold','Nunito',system-ui,sans-serif}.gf-rb.gf-s-clay>div{border-radius:0}`,
   snowVariant: 0,
   palette: (pal) => pal.map((c) => lighten(c, 0.1)),
   defs: (_pal, uid) =>

@@ -1,4 +1,4 @@
-import { readableOn, type BadgesEl } from "@festoon/core";
+import { readableOn, type BadgesEl } from "@glintfox/core";
 import { debounce } from "../env";
 import { el, type Mounted, type SceneCtx, at } from "./types";
 
@@ -35,7 +35,7 @@ export function mountBadges(s: SceneCtx, cfg: BadgesEl): Mounted {
         const r = media.getBoundingClientRect();
         if (r.width < 60 || r.height < 40) continue;
         const b = s.toLayer(r);
-        const n = el(s.doc, "div", `fe-bd fe-s-${s.pack.style}`, s.pg);
+        const n = el(s.doc, "div", `gf-bd gf-s-${s.pack.style}`, s.pg);
         n.textContent = text || cfg.text;
         n.style.cssText = `${at(b.x + 8, b.y + 8)};background:${bg};color:${fg}`;
         nodes.push(n);
@@ -48,7 +48,7 @@ export function mountBadges(s: SceneCtx, cfg: BadgesEl): Mounted {
   if (typeof MutationObserver !== "undefined") {
     // Infinite scroll / filtering re-renders product grids.
     mo = new MutationObserver((recs) => {
-      if (recs.some((r) => !(r.target as Element).closest?.(".fe-pg,.fe-fx,.fe-ui"))) deb();
+      if (recs.some((r) => !(r.target as Element).closest?.(".gf-pg,.gf-fx,.gf-ui"))) deb();
     });
     mo.observe(s.root.querySelector("main") ?? s.root, { childList: true, subtree: true });
   }

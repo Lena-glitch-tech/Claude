@@ -6,7 +6,7 @@ const FACED = ["chick", "bunny", "ghost"];
 /** Cute / Kawaii: pastel colors, soft round outlines and a happy face on every ornament. */
 export default makeKit({
   id: "kawaii",
-  css: `.fe-s-kawaii.fe-bd,.fe-s-kawaii.fe-bar,.fe-rb.fe-s-kawaii>div{font-family:'Arial Rounded MT Bold','Varela Round','Nunito',system-ui,sans-serif;border-radius:999px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.85),0 4px 0 rgba(0,0,0,.08)}.fe-rb.fe-s-kawaii>div{border-radius:0}`,
+  css: `.gf-s-kawaii.gf-bd,.gf-s-kawaii.gf-bar,.gf-rb.gf-s-kawaii>div{font-family:'Arial Rounded MT Bold','Varela Round','Nunito',system-ui,sans-serif;border-radius:999px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.85),0 4px 0 rgba(0,0,0,.08)}.gf-rb.gf-s-kawaii>div{border-radius:0}`,
   snowVariant: 0,
   palette: (pal) => pal.map((c) => lighten(c, 0.32)),
   decorate: (id, prims) => (FACED.includes(id) ? prims : [...prims, ...cuteFace(id)]),

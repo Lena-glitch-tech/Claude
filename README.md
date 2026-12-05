@@ -1,4 +1,4 @@
-# Festoon
+# Glintfox
 
 Seasonal, holiday and sale decorations for Shopify storefronts, with no theme code.
 
@@ -16,7 +16,7 @@ turns on by itself on its dates.
   add one entry per market.
 * **Styles:** Funny / Cartoon (googly faces and puns), Doodle, Classic, Minimal,
   Cute / Kawaii, Watercolor, Retro, Pixel Art, Flat, Luxe (gold foil, dark
-  themes), Paper Cut, Neon / Glow, 3D / Clay and Folk / Scandinavian. Festoon delivers everything
+  themes), Paper Cut, Neon / Glow, 3D / Clay and Folk / Scandinavian. Glintfox delivers everything
 through a **Theme App Extension**, so turning the app embed off, or
 uninstalling, removes every decoration at once.
 
@@ -50,7 +50,7 @@ uninstalling, removes every decoration at once.
   Portuguese (European wording), Polish, Swedish, Danish, Norwegian Bokmål,
   Finnish and Czech.
   * Shoppers see controls, countdowns and promo text in the store language
-    they are browsing in. Festoon's default ribbon and badge texts are translated
+    they are browsing in. Glintfox's default ribbon and badge texts are translated
     automatically; merchants can write their own per language in the pack editor.
   * The admin follows the merchant's Shopify admin language, with an override
     in **Settings → Language**.
@@ -67,10 +67,10 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how it fits together.
 
 ```
 app/                      Remix admin (routes, Polaris components, server libs)
-packages/core/            @festoon/core: config parsing, scheduling/timezones, plans, billing state, targeting
+packages/core/            @glintfox/core: config parsing, scheduling/timezones, plans, billing state, targeting
 packages/runtime/         storefront runtime + 14 style kits + per-occasion art chunks + admin preview bridge (built with esbuild)
-extensions/festoon-theme/ theme app extension: app embed + hero/countdown/badge app blocks + built assets
-extensions/festoon-pixel/ web pixel for the optional impact test (analytics consent only)
+extensions/glintfox-theme/ theme app extension: app embed + hero/countdown/badge app blocks + built assets
+extensions/glintfox-pixel/ web pixel for the optional impact test (analytics consent only)
 app/legal/                legal documents (Markdown, served at /legal/*)
 prisma/                   Session, Shop (draft config), BillingEvent, Upload, UpliftDaily
 scripts/                  fixture server, Lighthouse before/after, texture generator
@@ -98,15 +98,15 @@ npm run dev                   # = shopify app dev
 server, and prints an install link for your dev store. Then:
 
 1. Open the app in your store admin and pick a pack in **Gallery**.
-2. Follow the onboarding link to turn on the **Festoon decorations** app
+2. Follow the onboarding link to turn on the **Glintfox decorations** app
    embed. The theme editor opens with it pre-selected.
 3. Press **Publish**. Use **View on store** to see it live.
 
-The storefront runtime is prebuilt into `extensions/festoon-theme/assets`. After
+The storefront runtime is prebuilt into `extensions/glintfox-theme/assets`. After
 changing anything in `packages/runtime` or `packages/core`, run
 `npm run build:runtime`; `npm run size` also enforces the size budgets.
 
-Access scopes: `read_locales` was added so Festoon can see which languages
+Access scopes: `read_locales` was added so Glintfox can see which languages
 your store publishes. After pulling this change, open the app on your dev store
 and approve the updated permissions when Shopify asks.
 
@@ -135,7 +135,7 @@ The e2e suite runs every fixture with the full Christmas pack and checks:
 * the pause button stops animation and remembers the choice;
 * decor hides while the cart drawer is open;
 * the countdown is exposed as `role="timer"` and the discount code can be copied;
-* `?festoon=off` turns everything off;
+* `?glintfox=off` turns everything off;
 * **nothing is drawn over text**, so text keeps the contrast the theme gave it.
 
 **About the fixtures.** `tests/fixtures/themes` holds hand-written
@@ -168,7 +168,7 @@ Sense and Craft** (all free), plus any paid theme you target:
       re-render, and `request.design_mode`.
 - [ ] Lighthouse on the live store:
       `npm run lighthouse -- --url https://STORE.myshopify.com/`.
-      "Before" uses `?festoon=off` and "after" is the live store. The drop must
+      "Before" uses `?glintfox=off` and "after" is the live store. The drop must
       be **2 points or less**.
 - [ ] Safari iOS and Firefox: the canvas renders, the pause control works and
       code copy works.
@@ -225,7 +225,7 @@ Safeguards:
   respected. Text is never covered. The countdown is announced politely, about
   once a minute.
 * Mandatory compliance webhooks are handled in
-  `app/routes/webhooks.compliance.tsx`. Festoon stores no customer data.
+  `app/routes/webhooks.compliance.tsx`. Glintfox stores no customer data.
 * All charges go through the Billing API (`app/routes/app.billing.tsx`), with
   test charges in development.
 * **Polaris React is in maintenance mode**: Shopify now recommends Polaris web
@@ -246,7 +246,7 @@ Safeguards:
 * Badge rules (tag, collection, on sale) are resolved when you publish, up to
   250 products. Re-publish after big catalog changes. Billing webhooks also
   republish automatically.
-* Automatic promo-text translations cover Festoon's own default texts only.
+* Automatic promo-text translations cover Glintfox's own default texts only.
   Text a merchant writes is shown as written unless they add their own
   translation in the pack editor's **Languages** card. Languages outside the
   13 supported ones fall back to English for controls, and units like "3 days"

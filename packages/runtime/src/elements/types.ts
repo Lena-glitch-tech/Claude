@@ -1,4 +1,4 @@
-import type { Pack } from "@festoon/core";
+import type { Pack } from "@glintfox/core";
 import type { Box } from "../safezones";
 import type { StyleKit } from "../styles/types";
 

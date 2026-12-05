@@ -11,7 +11,7 @@ Last reviewed: 5 December 2026. **This is an engineering audit, not legal advice
 | Storefront changes only through a theme app extension, with no theme code edits | ✅ App embed and app blocks only; uninstalling removes everything |
 | Mandatory compliance webhooks (`customers/data_request`, `customers/redact`, `shop/redact`) | ✅ `app/routes/webhooks.compliance.tsx`; `shop/redact` deletes every table, including the new `UpliftDaily` |
 | Billing through the Shopify Billing API | ✅ `app/lib/billing.server.ts` |
-| App Store requirement 5.1.4: app branding on storefronts limited to standard attribution; no self-promotion through theme extensions | ⚠️→✅ **Fixed.** The Free plan used to force a "✦ Festoon" link to the App Store listing on every storefront. The credit is now off by default on every plan, plain text with no link, at most 24 px tall, and no longer a paid feature |
+| App Store requirement 5.1.4: app branding on storefronts limited to standard attribution; no self-promotion through theme extensions | ⚠️→✅ **Fixed.** The Free plan used to force a "✦ Glintfox" link to the App Store listing on every storefront. The credit is now off by default on every plan, plain text with no link, at most 24 px tall, and no longer a paid feature |
 | Least-privilege scopes | ✅ Each scope is explained in `shopify.app.toml`. `write_pixels` and `read_customer_events` exist only for the optional impact test; the pixel is created only while a test runs and deleted otherwise |
 | Protected customer data | ✅ Not requested and not needed. The pixel subscribes to `page_viewed` and `product_added_to_cart` only, never reads `init.data.customer`, and sends no PII. **In the Partner Dashboard, declare that the app does not use protected customer data** |
 | Privacy policy URL in the listing | ✅ `/legal/privacy` (public, no login) |
@@ -21,7 +21,7 @@ Last reviewed: 5 December 2026. **This is an engineering audit, not legal advice
 | Rule | Status |
 |---|---|
 | Data minimisation | ✅ Merchant data only. Offline tokens only, so no staff names or emails. No shopper data on our servers except aggregated impact-test counts |
-| Cookies and device storage (ePrivacy Art. 5(3)) | ✅ No storefront cookies. Functional `localStorage` keys are set only after a shopper action (strictly necessary). The analytics key `festoon_ab` is set only after consent through Shopify's Customer Privacy API and removed when consent is withdrawn. Two layers enforce this: our script, and Shopify itself, because the pixel declares `analytics = true` |
+| Cookies and device storage (ePrivacy Art. 5(3)) | ✅ No storefront cookies. Functional `localStorage` keys are set only after a shopper action (strictly necessary). The analytics key `glintfox_ab` is set only after consent through Shopify's Customer Privacy API and removed when consent is withdrawn. Two layers enforce this: our script, and Shopify itself, because the pixel declares `analytics = true` |
 | A test checks the disclosure against the code | ✅ `app/lib/__tests__/legal.test.ts` fails if the storefront writes a storage key that `storage.md` does not list |
 | Equal treatment in the A/B test | ⚠️→✅ **Fixed.** The holdout group also lost the boosters, so it missed discount codes. Now only decorations differ; offers are the same for everyone |
 | IP addresses | ✅ Used in memory for rate limiting at `/api/uplift`, never stored or logged by the app. (Your hosting provider's own access logs may still record them; cover this with `LEGAL_LOG_RETENTION`) |
@@ -64,18 +64,18 @@ All of the roughly 570 third-party production dependencies are permissive (MIT, 
    * governing law;
    * the DPA's SCC choices;
    * refunds and consumer-law carve-outs.
-2. **Who provides the app.** You can launch as an individual: Shopify Partner accounts and the Billing API work for individuals, and the documents work with `LEGAL_COMPANY="Your Name, trading as Festoon"`. Know the trade-offs:
+2. **Who provides the app.** You can launch as an individual: Shopify Partner accounts and the Billing API work for individuals, and the documents work with `LEGAL_COMPANY="Your Name, trading as Glintfox"`. Know the trade-offs:
    * **Personal liability.** As an individual (sole trader / sole proprietor) there is no separation between you and the business. If a merchant or shopper sues and wins more than the Terms' liability cap holds, your personal savings and assets are at risk. The cap and the indemnity in the Terms help, but courts do not always enforce them. A company (UK Ltd, Irish/EU GmbH or SARL equivalents, US LLC) separates that risk. It is cheap and quick in most countries, and you can switch later; the documents only need the new name.
    * **Your address is published.** Privacy law requires the provider's identity and contact details in the privacy policy, and EU/UK e-commerce rules require a postal address. Use a virtual office, mail-forwarding or registered-address service rather than your home address.
    * **Registration and tax.** In most countries you must register as self-employed and declare the income. Shopify pays partners without deducting your taxes. Check local VAT/sales-tax rules for digital services.
    * **Insurance** (item 7) matters more without a company.
-3. **Fill the placeholders** through environment variables (`.env.example` lists them: `LEGAL_COMPANY`, `LEGAL_ADDRESS`, `SUPPORT_EMAIL` and so on). Use a dedicated support address (for example support@ your own domain, or a separate mailbox just for Festoon), not your personal email. The pages show a "Draft" notice until every value is set.
+3. **Fill the placeholders** through environment variables (`.env.example` lists them: `LEGAL_COMPANY`, `LEGAL_ADDRESS`, `SUPPORT_EMAIL` and so on). Use a dedicated support address (for example support@ your own domain, or a separate mailbox just for Glintfox), not your personal email. The pages show a "Draft" notice until every value is set.
 4. **Hosting in the EU, or transfer safeguards.** `fly.toml` currently uses `primary_region = "iad"` (USA). Either move to an EU region (for example `fra` or `ams`), or make sure the provider is certified under the EU-US Data Privacy Framework or signs SCCs, and set `LEGAL_HOSTING_*` accordingly. Sign your hosting and database providers' DPAs.
 5. **Registration or representatives where required:**
    * UK: the ICO data protection fee if you process UK data;
    * an Art. 27 GDPR representative if you have no EU establishment;
    * a UK Art. 27 representative if you have no UK establishment.
-6. **Trademark check** for the name "Festoon" in your main markets (EUIPO, UKIPO, USPTO) before launch.
+6. **Trademark check** for the name "Glintfox" in your main markets (EUIPO, UKIPO, USPTO) before launch.
 7. **Insurance:** professional indemnity / errors and omissions, plus cyber liability cover.
 8. **App Store listing:**
    * privacy policy URL `https://<your app URL>/legal/privacy`;

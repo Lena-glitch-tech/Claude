@@ -1,7 +1,7 @@
 import type { ActionFunctionArgs, LoaderFunctionArgs } from "@remix-run/node";
 import { useFetcher, useLoaderData } from "@remix-run/react";
 import { Badge, Banner, BlockStack, Box, Button, Card, InlineGrid, Layout, List, Page, Text } from "@shopify/polaris";
-import { BILLING, daysLeft, PRICES, type PlanId } from "@festoon/core";
+import { BILLING, daysLeft, PRICES, type PlanId } from "@glintfox/core";
 import { authenticate, isTestBilling } from "../shopify.server";
 import { getBilling } from "../lib/billing.server";
 import { publish } from "../lib/publish.server";
@@ -13,7 +13,7 @@ const PLAN_NAMES = Object.values(BILLING) as string[];
 
 function returnUrl(shop: string) {
   const store = shop.replace(/\.myshopify\.com$/, "");
-  const handle = process.env.SHOPIFY_APP_HANDLE || "festoon";
+  const handle = process.env.SHOPIFY_APP_HANDLE || "glintfox";
   return `https://admin.shopify.com/store/${store}/apps/${handle}/app/billing?confirmed=1`;
 }
 
@@ -22,7 +22,7 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
   const billing = await getBilling(admin);
   const confirmed = new URL(request.url).searchParams.get("confirmed") === "1";
   // Returning from the charge approval page: push the new entitlements to the storefront.
-  if (confirmed) await publish(admin, session.shop).catch((e) => console.warn("[festoon] publish after billing failed", e));
+  if (confirmed) await publish(admin, session.shop).catch((e) => console.warn("[glintfox] publish after billing failed", e));
   return { billing, daysLeft: daysLeft(billing, Date.now()), confirmed, test: isTestBilling() };
 };
 

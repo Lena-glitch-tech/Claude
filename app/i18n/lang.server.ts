@@ -1,4 +1,4 @@
-import { langFromAcceptLanguage, LANGS, matchLang, type Lang } from "@festoon/core";
+import { langFromAcceptLanguage, LANGS, matchLang, type Lang } from "@glintfox/core";
 import prisma from "../db.server";
 import { MESSAGES } from "./messages";
 import type { Messages } from "./en";
@@ -23,10 +23,10 @@ const POLARIS: Record<Lang, unknown> = {
 };
 
 /** Remembers the Shopify admin language between page loads (Shopify only sends `locale` on the first one). */
-const COOKIE = "festoon_lang";
+const COOKIE = "glintfox_lang";
 
 function cookieLang(request: Request): Lang | null {
-  const m = (request.headers.get("cookie") ?? "").match(/(?:^|;\s*)festoon_lang=([a-z]{2})/);
+  const m = (request.headers.get("cookie") ?? "").match(/(?:^|;\s*)glintfox_lang=([a-z]{2})/);
   return matchLang(m?.[1]);
 }
 

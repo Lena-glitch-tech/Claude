@@ -7,11 +7,11 @@ import {
   parseConfig,
   parseDraft,
   safeLink,
-  type FestoonConfig,
+  type GlintfoxConfig,
   parseBoost,
 } from "../src";
 
-function sample(): FestoonConfig {
+function sample(): GlintfoxConfig {
   const cfg = defaultConfig();
   cfg.enabled = true;
   cfg.packs = [createPack("christmas", "luxe"), createPack("halloween", "doodle")];

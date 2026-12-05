@@ -1,4 +1,4 @@
-import { contrast, vivid } from "@festoon/core";
+import { contrast, vivid } from "@glintfox/core";
 import type { Prim } from "../art/prims";
 import { color, lighten, makeKit, pathEl } from "./base";
 
@@ -15,7 +15,7 @@ function tube(p: Prim, pal: string[]): string | null {
 /** Neon / Glow: every shape becomes a bright glowing tube with a white-hot core. */
 export default makeKit({
   id: "neon",
-  css: `.fe-s-neon.fe-bd,.fe-s-neon.fe-bar,.fe-rb.fe-s-neon>div{background:#120d24!important;color:#fff!important;text-shadow:0 0 4px rgba(255,255,255,.8),0 0 12px #ff4fd8;box-shadow:0 0 0 2px #ff4fd8,0 0 14px #ff4fd8,inset 0 0 12px rgba(255,79,216,.35)}.fe-s-neon.fe-bar a{color:#7df9ff}`,
+  css: `.gf-s-neon.gf-bd,.gf-s-neon.gf-bar,.gf-rb.gf-s-neon>div{background:#120d24!important;color:#fff!important;text-shadow:0 0 4px rgba(255,255,255,.8),0 0 12px #ff4fd8;box-shadow:0 0 0 2px #ff4fd8,0 0 14px #ff4fd8,inset 0 0 12px rgba(255,79,216,.35)}.gf-s-neon.gf-bar a{color:#7df9ff}`,
   snowVariant: 0,
   palette: (pal) => pal.map((c) => vivid(lighten(c, 0.12), 0.45)),
   defs: (_pal, uid) =>

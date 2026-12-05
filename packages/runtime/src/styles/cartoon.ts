@@ -1,4 +1,4 @@
-import { vivid } from "@festoon/core";
+import { vivid } from "@glintfox/core";
 import { goofyFace } from "../art/faces";
 import { color, darken, makeKit, pathEl, K } from "./base";
 
@@ -8,7 +8,7 @@ const FACED = ["chick", "bunny", "ghost"];
 /** Funny / Cartoon: punchy colors, thick ink outlines, a hard shadow and googly-eyed faces. */
 export default makeKit({
   id: "cartoon",
-  css: `.fe-s-cartoon.fe-bd,.fe-s-cartoon.fe-bar,.fe-rb.fe-s-cartoon>div{font-family:'Comic Sans MS','Chalkboard SE','Comic Neue',cursive;font-weight:700;border:3px solid ${INK};box-shadow:4px 4px 0 ${INK}}.fe-s-cartoon.fe-bar{rotate:-1.5deg;border-radius:16px}.fe-s-cartoon.fe-bd{rotate:-4deg}`,
+  css: `.gf-s-cartoon.gf-bd,.gf-s-cartoon.gf-bar,.gf-rb.gf-s-cartoon>div{font-family:'Comic Sans MS','Chalkboard SE','Comic Neue',cursive;font-weight:700;border:3px solid ${INK};box-shadow:4px 4px 0 ${INK}}.gf-s-cartoon.gf-bar{rotate:-1.5deg;border-radius:16px}.gf-s-cartoon.gf-bd{rotate:-4deg}`,
   snowVariant: 0,
   palette: (pal) => pal.map((c) => vivid(c, 0.35)),
   decorate: (id, prims) => (FACED.includes(id) ? prims : [...prims, ...goofyFace(id)]),

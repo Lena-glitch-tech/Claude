@@ -18,7 +18,7 @@ import {
   type Occasion,
   type ScheduleEntry,
   type Style,
-} from "@festoon/core";
+} from "@glintfox/core";
 import { authenticate } from "../shopify.server";
 import { loadShop, setTimezone, updateConfig } from "../lib/shop.server";
 import { getBilling } from "../lib/billing.server";

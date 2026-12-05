@@ -9,7 +9,7 @@ import db from "../db.server";
  */
 export const action = async ({ request }: ActionFunctionArgs) => {
   const { shop, session, topic } = await authenticate.webhook(request);
-  console.log(`[festoon] ${topic} for ${shop}`);
+  console.log(`[glintfox] ${topic} for ${shop}`);
   if (session) await db.session.deleteMany({ where: { shop } });
   return new Response();
 };

@@ -6,7 +6,7 @@ import { mkdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const out = join(dirname(fileURLToPath(import.meta.url)), "../extensions/festoon-theme/assets");
+const out = join(dirname(fileURLToPath(import.meta.url)), "../extensions/glintfox-theme/assets");
 mkdirSync(out, { recursive: true });
 
 function rng(seed) {
@@ -61,8 +61,8 @@ function bokeh(w = 768, h = 192, seed = 7) {
 }
 
 const jobs = [
-  ["festoon-pine.png", pine(), 80],
-  ["festoon-bokeh.png", bokeh(), 70],
+  ["glintfox-pine.png", pine(), 80],
+  ["glintfox-bokeh.png", bokeh(), 70],
 ];
 for (const [name, svg, quality] of jobs) {
   const info = await sharp(Buffer.from(svg)).png({ palette: true, quality, effort: 10, compressionLevel: 9 }).toFile(join(out, name));

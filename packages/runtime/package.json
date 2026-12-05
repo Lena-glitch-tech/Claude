@@ -1,5 +1,5 @@
 {
-  "name": "@festoon/runtime",
+  "name": "@glintfox/runtime",
   "private": true,
   "version": "0.1.0",
   "type": "module",

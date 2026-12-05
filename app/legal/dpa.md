@@ -2,12 +2,12 @@
 
 **Effective date:** {{EFFECTIVE_DATE}}
 
-This addendum ("DPA") forms part of the [Terms of service](/legal/terms) between the merchant ("Controller") and {{COMPANY}} ("Processor"). It applies when Festoon processes personal data of the Controller's shoppers on the Controller's behalf. It is written to meet:
+This addendum ("DPA") forms part of the [Terms of service](/legal/terms) between the merchant ("Controller") and {{COMPANY}} ("Processor"). It applies when Glintfox processes personal data of the Controller's shoppers on the Controller's behalf. It is written to meet:
 
 * Article 28 of the GDPR;
 * the UK GDPR;
 * the Swiss FADP;
-* US state privacy laws, which treat Festoon as a "service provider" or "processor".
+* US state privacy laws, which treat Glintfox as a "service provider" or "processor".
 
 ## 1. Details of the processing
 
@@ -27,7 +27,7 @@ The decorations and the other boosters do not send shopper personal data to the 
 
 The Processor will:
 
-1. process personal data only on the Controller's documented instructions. These terms and the Controller's settings in Festoon are the instructions. The Processor will tell the Controller if an instruction appears to break the law;
+1. process personal data only on the Controller's documented instructions. These terms and the Controller's settings in Glintfox are the instructions. The Processor will tell the Controller if an instruction appears to break the law;
 2. ensure that the people authorised to process the data are bound by confidentiality;
 3. take the technical and organisational measures in Annex 1;
 4. engage subprocessors only as set out in section 3;
@@ -39,7 +39,7 @@ The Processor will:
 
 ## 3. Subprocessors
 
-The Controller gives general authorisation for the subprocessors listed at [Subprocessors](/legal/subprocessors). The Processor will announce a new subprocessor at least 30 days in advance on that page and in the app. The Controller may object on reasonable data protection grounds; if no solution is found, the Controller may stop using the impact test or Festoon. The Processor binds each subprocessor to data protection terms no less protective than this DPA and remains responsible for it.
+The Controller gives general authorisation for the subprocessors listed at [Subprocessors](/legal/subprocessors). The Processor will announce a new subprocessor at least 30 days in advance on that page and in the app. The Controller may object on reasonable data protection grounds; if no solution is found, the Controller may stop using the impact test or Glintfox. The Processor binds each subprocessor to data protection terms no less protective than this DPA and remains responsible for it.
 
 ## 4. International transfers
 

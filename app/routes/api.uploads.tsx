@@ -1,12 +1,12 @@
 import type { ActionFunctionArgs } from "@remix-run/node";
-import { can } from "@festoon/core";
+import { can } from "@glintfox/core";
 import prisma from "../db.server";
 import { authenticate } from "../shopify.server";
 import { gql } from "../lib/admin.server";
 import { getBilling } from "../lib/billing.server";
 
 const STAGE = `#graphql
-  mutation FestoonStage($input: [StagedUploadInput!]!) {
+  mutation GlintfoxStage($input: [StagedUploadInput!]!) {
     stagedUploadsCreate(input: $input) {
       stagedTargets { url resourceUrl parameters { name value } }
       userErrors { field message }
@@ -14,12 +14,12 @@ const STAGE = `#graphql
   }`;
 
 const CREATE = `#graphql
-  mutation FestoonFile($files: [FileCreateInput!]!) {
+  mutation GlintfoxFile($files: [FileCreateInput!]!) {
     fileCreate(files: $files) { files { id fileStatus } userErrors { field message } }
   }`;
 
 const READ = `#graphql
-  query FestoonFileUrl($id: ID!) { node(id: $id) { ... on MediaImage { fileStatus image { url } } } }`;
+  query GlintfoxFileUrl($id: ID!) { node(id: $id) { ... on MediaImage { fileStatus image { url } } } }`;
 
 const ALLOWED = /^image\/(png|webp|gif|svg\+xml|jpeg)$/;
 
@@ -42,7 +42,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
 
   if (body.step === "create") {
     const created = await gql<{ fileCreate: { files: { id: string }[]; userErrors: { message: string }[] } }>(admin, CREATE, {
-      files: [{ originalSource: body.resourceUrl, contentType: "IMAGE", alt: "Festoon decoration" }],
+      files: [{ originalSource: body.resourceUrl, contentType: "IMAGE", alt: "Glintfox decoration" }],
     });
     const id = created.fileCreate.files[0]?.id;
     if (!id) return Response.json({ error: created.fileCreate.userErrors.map((e) => e.message).join("; ") || "Upload failed" }, { status: 400 });

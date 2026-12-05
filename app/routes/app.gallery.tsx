@@ -15,7 +15,7 @@ import {
   type Collection,
   type Occasion,
   type Style,
-} from "@festoon/core";
+} from "@glintfox/core";
 import { authenticate } from "../shopify.server";
 import { loadShop, updateConfig } from "../lib/shop.server";
 import { getBilling } from "../lib/billing.server";

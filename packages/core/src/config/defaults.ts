@@ -1,6 +1,6 @@
 import { OCCASION_META } from "../occasions";
 import { defaultCopy, occasionLabel, styleLabel } from "../i18n/text";
-import type { Devices, FestoonConfig, Occasion, Pack, PackElements, Style } from "../types";
+import type { Devices, GlintfoxConfig, Occasion, Pack, PackElements, Style } from "../types";
 
 export const BOTH: Devices = { desktop: true, mobile: true };
 
@@ -68,7 +68,7 @@ export function createPack(occasion: Occasion, style: Style, id?: string, lang?:
   };
 }
 
-export function defaultConfig(): FestoonConfig {
+export function defaultConfig(): GlintfoxConfig {
   return {
     v: 1,
     enabled: false,

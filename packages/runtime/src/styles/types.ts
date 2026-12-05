@@ -1,4 +1,4 @@
-import type { CornersEl, HeaderEl, HeaderKind, HeroEl, ParticleShape, Style } from "@festoon/core";
+import type { CornersEl, HeaderEl, HeaderKind, HeroEl, ParticleShape, Style } from "@glintfox/core";
 import type { Mounted, SceneCtx } from "../elements/types";
 import type { HeaderOpts } from "../art/pieces";
 import type { Prim } from "../art/prims";

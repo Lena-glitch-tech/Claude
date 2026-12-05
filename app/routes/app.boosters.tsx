@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import type { ActionFunctionArgs, LoaderFunctionArgs } from "@remix-run/node";
 import { useFetcher, useLoaderData } from "@remix-run/react";
 import { Banner, BlockStack, Button, Card, Checkbox, InlineGrid, InlineStack, Layout, List, Page, Select, Text, TextField } from "@shopify/polaris";
-import { BOOST_LIMITS, can, defaultBoost, newTestId, parseBoost, type Boosters, type PlanIssue, type UpliftResult } from "@festoon/core";
+import { BOOST_LIMITS, can, defaultBoost, newTestId, parseBoost, type Boosters, type PlanIssue, type UpliftResult } from "@glintfox/core";
 import { authenticate } from "../shopify.server";
 import { loadShop, updateConfig } from "../lib/shop.server";
 import { getBilling } from "../lib/billing.server";
@@ -18,7 +18,7 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
     loadShop(session.shop),
     getBilling(admin),
     gql<{ shop: { currencyCode: string } }>(admin, `#graphql
-      query FestoonCurrency { shop { currencyCode } }`).catch(() => ({ shop: { currencyCode: "USD" } })),
+      query GlintfoxCurrency { shop { currencyCode } }`).catch(() => ({ shop: { currencyCode: "USD" } })),
   ]);
   const boost = config.boost ?? defaultBoost();
   return {

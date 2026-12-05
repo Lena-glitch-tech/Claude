@@ -1,0 +1,18 @@
+{%- comment -%}
+  Marks the section it is added to as the "hero" for Glintfox's hero frame,
+  for themes where auto-detection picks the wrong element. Renders nothing visible.
+{%- endcomment -%}
+<div data-glintfox-hero hidden {{ block.shopify_attributes }}></div>
+
+{% schema %}
+{
+  "name": "t:hero.name",
+  "target": "section",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:hero.content"
+    }
+  ]
+}
+{% endschema %}

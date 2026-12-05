@@ -1,7 +1,7 @@
 /**
  * Motif registry. On the storefront each style chunk carries its own copy of
  * this module and is fed the art chunk for the current occasion
- * (festoon-art-<occasion>.js) through `kit.addArt`. The admin registers the
+ * (glintfox-art-<occasion>.js) through `kit.addArt`. The admin registers the
  * whole library once (art/motifs.ts).
  */
 import type { Prim } from "./prims";

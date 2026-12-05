@@ -3,7 +3,7 @@
  * Used by the storefront (root = document.body) and by the admin previews
  * (root = a container, `contained: true`).
  */
-import { onDevice, type A11ySettings, type Pack, type PerfMode } from "@festoon/core";
+import { onDevice, type A11ySettings, type Pack, type PerfMode } from "@glintfox/core";
 import { injectCss } from "./css";
 import { mountBadges } from "./elements/badges";
 import { mountControls } from "./elements/controls";
@@ -15,9 +15,9 @@ import { collectSafeBoxes, isOverlayOpen, type Box } from "./safezones";
 import type { StyleKit } from "./styles/types";
 
 export const HEADER_SELECTORS =
-  "[data-fe-header],sticky-header,.header-wrapper,header.header,.site-header,#shopify-section-header,.shopify-section-group-header-group:last-of-type,header[role='banner'],header";
+  "[data-gf-header],sticky-header,.header-wrapper,header.header,.site-header,#shopify-section-header,.shopify-section-group-header-group:last-of-type,header[role='banner'],header";
 export const HERO_SELECTORS =
-  "[data-fe-hero],.banner,slideshow-component,.slideshow,.image-banner,.hero,[class*='hero'],[id*='image_banner'],[id*='slideshow']";
+  "[data-gf-hero],.banner,slideshow-component,.slideshow,.image-banner,.hero,[class*='hero'],[id*='image_banner'],[id*='slideshow']";
 /** Extra boxes protected in text-safe mode. */
 /** Text that particles must never cover (WCAG AA contrast is only guaranteed where nothing is drawn). */
 export const TEXT_SELECTORS = "h1,h2,h3,h4,p,li>a,label,.price,.banner__heading,.banner__text,.product__title,.card__heading,.caption,button,.button";
@@ -43,7 +43,7 @@ export interface SceneOptions {
   onEvent?: (name: "degraded" | "mounted", detail?: unknown) => void;
 }
 
-const PAUSE_KEY = "festoon:paused";
+const PAUSE_KEY = "glintfox:paused";
 
 function safeStorage(): Storage | null {
   try {
@@ -86,13 +86,13 @@ export class Scene {
 
     const mk = (cls: string) => {
       const n = doc.createElement("div");
-      n.className = `${cls} fe-root fe-s-${o.pack.style}${this.staticMode ? " fe-static" : ""}${this.paused ? " fe-paused" : ""}`;
-      n.setAttribute("aria-hidden", cls === "fe-ui" ? "false" : "true");
+      n.className = `${cls} gf-root gf-s-${o.pack.style}${this.staticMode ? " gf-static" : ""}${this.paused ? " gf-paused" : ""}`;
+      n.setAttribute("aria-hidden", cls === "gf-ui" ? "false" : "true");
       return n;
     };
-    const fx = mk("fe-fx");
-    const pg = mk("fe-pg");
-    const ui = mk("fe-ui");
+    const fx = mk("gf-fx");
+    const pg = mk("gf-pg");
+    const ui = mk("gf-ui");
     ui.removeAttribute("aria-hidden");
 
     this.ctx = {
@@ -136,12 +136,12 @@ export class Scene {
       }
       return null;
     }
-    const marker = scope.querySelector<HTMLElement>("[data-festoon-hero]");
+    const marker = scope.querySelector<HTMLElement>("[data-glintfox-hero]");
     if (marker) return (marker.closest(".shopify-section") as HTMLElement) ?? marker.parentElement;
     const vw = this.ctx.width();
     const limit = this.ctx.height() * 1.5;
     for (const n of Array.from(scope.querySelectorAll<HTMLElement>(HERO_SELECTORS))) {
-      if (n.closest(".fe-root")) continue;
+      if (n.closest(".gf-root")) continue;
       const r = n.getBoundingClientRect();
       if (r.height > 150 && r.width > vw * 0.5 && r.top + (this.o.contained ? 0 : scrollY) < limit) return n;
     }
@@ -155,7 +155,7 @@ export class Scene {
     const show = (e: { on: boolean; devices: { desktop: boolean; mobile: boolean } }) => e.on && onDevice(e.devices, ctx.mobile);
     injectCss(doc);
     if (o.contained) {
-      root.classList.add("fe-in");
+      root.classList.add("gf-in");
       if (getComputedStyle(root).position === "static") root.style.position = "relative";
     }
     root.append(fx, pg, ui);
@@ -198,7 +198,7 @@ export class Scene {
     const kit = o.kit;
     const jobs: (() => Mounted)[] = [];
     if (kit) {
-      injectCss(doc, `festoon-css-${kit.id}`, kit.css);
+      injectCss(doc, `glintfox-css-${kit.id}`, kit.css);
       if (show(el$.header)) jobs.push(() => kit.mount.header(ctx, el$.header));
       if (show(el$.corners)) jobs.push(() => kit.mount.corners(ctx, el$.corners));
       if (show(el$.hero)) jobs.push(() => kit.mount.hero(ctx, el$.hero));
@@ -268,8 +268,8 @@ export class Scene {
       const open = isOverlayOpen(doc);
       if (open === this.overlay) return;
       this.overlay = open;
-      fx.classList.toggle("fe-hide", open);
-      pg.classList.toggle("fe-hide", open);
+      fx.classList.toggle("gf-hide", open);
+      pg.classList.toggle("gf-hide", open);
       this.syncRunning();
     };
     const mo = new MutationObserver(() => {
@@ -304,7 +304,7 @@ export class Scene {
   setPaused(p: boolean): void {
     this.paused = p;
     this.ctx.storage?.setItem(PAUSE_KEY, p ? "1" : "0");
-    for (const layer of [this.ctx.fx, this.ctx.pg, this.ctx.ui]) layer.classList.toggle("fe-paused", p);
+    for (const layer of [this.ctx.fx, this.ctx.pg, this.ctx.ui]) layer.classList.toggle("gf-paused", p);
     for (const part of this.parts) part.setPaused?.(p);
     this.syncRunning();
   }

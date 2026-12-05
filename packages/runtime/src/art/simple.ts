@@ -1,5 +1,5 @@
 /**
- * Original motif library: every shape here was drawn for Festoon from
+ * Original motif library: every shape here was drawn for Glintfox from
  * geometric primitives in a 100×100 box. Paint numbers are palette indices
  * (0 primary, 1 secondary, 2 accent, 3 light); strings are fixed colors.
  */

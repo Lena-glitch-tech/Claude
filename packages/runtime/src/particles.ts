@@ -4,7 +4,7 @@
  * Measured FPS sheds particles on slow devices and finally stops the
  * effect (the static decor stays) instead of janking the page.
  */
-import { luminance, type ParticleShape } from "@festoon/core";
+import { luminance, type ParticleShape } from "@glintfox/core";
 import type { Box } from "./safezones";
 import type { StyleKit } from "./styles/types";
 

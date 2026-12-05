@@ -1,4 +1,4 @@
-import { contrast, darken, lighten, vintage, type Style } from "@festoon/core";
+import { contrast, darken, lighten, vintage, type Style } from "@glintfox/core";
 import { corner, frame, header, heroFrame } from "../art/pieces";
 import { PARTICLE_PRIMS } from "../art/particles";
 import { addArt, ART, getMotif } from "../art/registry";
@@ -28,7 +28,7 @@ export interface SvgCtx {
 
 export interface Treatment {
   id: Style;
-  /** CSS for .fe-s-<id> ribbons/badges/bar. */
+  /** CSS for .gf-s-<id> ribbons/badges/bar. */
   css?: string;
   /** Renders texture-only primitives (e.g. the bokeh backdrop); others skip them. */
   textured?: boolean;

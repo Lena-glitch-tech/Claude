@@ -1,0 +1,52 @@
+{
+  "embed": {
+    "name": "Decorações Glintfox",
+    "enabled": {
+      "label": "Mostrar decorações",
+      "info": "Interruptor principal. Escolha pacotes, agendamento e posicionamento na app Glintfox."
+    }
+  },
+  "countdown": {
+    "name": "Barra de contagem decrescente Glintfox",
+    "message": {
+      "label": "Mensagem",
+      "default": "Promoção de festas: 20% em tudo"
+    },
+    "ends_at": {
+      "label": "Termina em",
+      "info": "Data e hora ISO com fuso horário, p. ex. 2026-12-24T23:59:00+00:00. Deixe vazio para não ter contagem."
+    },
+    "code": {
+      "label": "Código de desconto"
+    },
+    "link": {
+      "label": "Link"
+    },
+    "link_label": {
+      "label": "Texto do link",
+      "default": "Comprar agora"
+    },
+    "text": {
+      "info": "Mantenha um contraste de pelo menos 4,5:1 com o fundo."
+    }
+  },
+  "common": {
+    "background": "Fundo",
+    "text": "Texto"
+  },
+  "badge": {
+    "name": "Selo Glintfox",
+    "mode": {
+      "label": "Mostrar",
+      "discount": "Desconto a partir do preço de comparação",
+      "custom": "Etiqueta personalizada"
+    },
+    "label": {
+      "default": "Escolha das festas"
+    }
+  },
+  "hero": {
+    "name": "Moldura de destaque Glintfox",
+    "content": "A Glintfox desenha a sua moldura festiva à volta desta secção enquanto estiver ativo um pacote com a moldura de destaque."
+  }
+}

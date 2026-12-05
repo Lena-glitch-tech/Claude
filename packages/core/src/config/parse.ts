@@ -19,7 +19,7 @@ import {
   LEGACY_STYLES,
   type Corner,
   type Devices,
-  type FestoonConfig,
+  type GlintfoxConfig,
   type Pack,
   type PageType,
   type ScheduleEntry,
@@ -41,16 +41,16 @@ export interface ParseDefaults {
    */
   ids?: { occasions: readonly string[]; styles: readonly string[] };
   /** Booster parser (admin). The storefront core leaves `boost` out to stay small. */
-  boost?(raw: unknown): FestoonConfig["boost"];
+  boost?(raw: unknown): GlintfoxConfig["boost"];
 }
 
 const ID = /^[a-z][a-z-]{1,23}$/;
 
 /**
- * The storefront build defines __FESTOON_LEAN__, which drops the warning
+ * The storefront build defines __GLINTFOX_LEAN__, which drops the warning
  * texts below (the shopper never sees them; the admin does).
  */
-declare const __FESTOON_LEAN__: boolean | undefined;
+declare const __GLINTFOX_LEAN__: boolean | undefined;
 
 export const GENERIC: ParseDefaults = {
   elements: baseElements,
@@ -152,12 +152,12 @@ export function parsePack(input: unknown, warn: Warn = () => {}, defaults: Parse
   if (!isObj(input)) return null;
   const known = defaults.ids;
   const occasion = (known ? oneOf(input.occasion, known.occasions, "christmas") : typeof input.occasion === "string" && ID.test(input.occasion) ? input.occasion : "christmas") as Occasion;
-  if (input.occasion !== occasion) (typeof __FESTOON_LEAN__ != "undefined" && __FESTOON_LEAN__) || warn(`pack: unknown occasion "${String(input.occasion)}", using ${occasion}`);
+  if (input.occasion !== occasion) (typeof __GLINTFOX_LEAN__ != "undefined" && __GLINTFOX_LEAN__) || warn(`pack: unknown occasion "${String(input.occasion)}", using ${occasion}`);
   const rawStyle = LEGACY_STYLES[input.style as string] ?? input.style;
   const style = (known ? oneOf(rawStyle, known.styles, "flat") : typeof rawStyle === "string" && ID.test(rawStyle) ? rawStyle : "flat") as Style;
   const id = str(input.id, "", 64).replace(/[^\w-]/g, "");
   if (!id) {
-    (typeof __FESTOON_LEAN__ != "undefined" && __FESTOON_LEAN__) || warn("pack: missing id, dropped");
+    (typeof __GLINTFOX_LEAN__ != "undefined" && __GLINTFOX_LEAN__) || warn("pack: missing id, dropped");
     return null;
   }
   const d = defaults.elements(occasion);
@@ -261,17 +261,17 @@ export function parseScheduleEntry(input: unknown, packIds: Set<string>, warn: W
   const id = str(input.id, "", 64);
   const packId = str(input.packId, "", 64);
   if (!id || !packIds.has(packId)) {
-    (typeof __FESTOON_LEAN__ != "undefined" && __FESTOON_LEAN__) || warn(`schedule: entry "${id}" references unknown pack "${packId}", dropped`);
+    (typeof __GLINTFOX_LEAN__ != "undefined" && __GLINTFOX_LEAN__) || warn(`schedule: entry "${id}" references unknown pack "${packId}", dropped`);
     return null;
   }
   const start = typeof input.start === "string" && WALL.test(input.start) ? input.start : "";
   const end = typeof input.end === "string" && WALL.test(input.end) ? input.end : "";
   if (!start || !end || end <= start) {
-    (typeof __FESTOON_LEAN__ != "undefined" && __FESTOON_LEAN__) || warn(`schedule: entry "${id}" has an invalid date range, dropped`);
+    (typeof __GLINTFOX_LEAN__ != "undefined" && __GLINTFOX_LEAN__) || warn(`schedule: entry "${id}" has an invalid date range, dropped`);
     return null;
   }
   const tz = isValidTimeZone(input.tz) ? input.tz : "UTC";
-  if (tz !== input.tz) (typeof __FESTOON_LEAN__ != "undefined" && __FESTOON_LEAN__) || warn(`schedule: entry "${id}" has an invalid timezone, using UTC`);
+  if (tz !== input.tz) (typeof __GLINTFOX_LEAN__ != "undefined" && __GLINTFOX_LEAN__) || warn(`schedule: entry "${id}" has an invalid timezone, using UTC`);
   const countries = Array.isArray(input.countries)
     ? [...new Set(input.countries.filter((x): x is string => typeof x === "string" && /^[A-Za-z]{2}$/.test(x)).map((x) => x.toUpperCase()))]
     : [];
@@ -287,23 +287,23 @@ export function parseScheduleEntry(input: unknown, packIds: Set<string>, warn: W
   };
 }
 
-export function parseConfig(input: unknown, warnings?: string[], defaults: ParseDefaults = GENERIC): FestoonConfig {
+export function parseConfig(input: unknown, warnings?: string[], defaults: ParseDefaults = GENERIC): GlintfoxConfig {
   const warn: Warn = (m) => warnings?.push(m);
   let raw = input;
   if (typeof raw === "string") {
     try {
       raw = JSON.parse(raw);
     } catch {
-      (typeof __FESTOON_LEAN__ != "undefined" && __FESTOON_LEAN__) || warn("config: not valid JSON, decorations disabled");
+      (typeof __GLINTFOX_LEAN__ != "undefined" && __GLINTFOX_LEAN__) || warn("config: not valid JSON, decorations disabled");
       return defaultConfig();
     }
   }
   const def = defaultConfig();
   if (!isObj(raw)) {
-    (typeof __FESTOON_LEAN__ != "undefined" && __FESTOON_LEAN__) || warn("config: missing, decorations disabled");
+    (typeof __GLINTFOX_LEAN__ != "undefined" && __GLINTFOX_LEAN__) || warn("config: missing, decorations disabled");
     return def;
   }
-  if (raw.v !== 1) (typeof __FESTOON_LEAN__ != "undefined" && __FESTOON_LEAN__) || warn(`config: unknown version ${String(raw.v)}, parsed as v1`);
+  if (raw.v !== 1) (typeof __GLINTFOX_LEAN__ != "undefined" && __GLINTFOX_LEAN__) || warn(`config: unknown version ${String(raw.v)}, parsed as v1`);
 
   const packs: Pack[] = [];
   const seen = new Set<string>();
@@ -321,7 +321,7 @@ export function parseConfig(input: unknown, warnings?: string[], defaults: Parse
   }
   const a = asObj(raw.a11y);
   const activePackId = typeof raw.activePackId === "string" && seen.has(raw.activePackId) ? raw.activePackId : null;
-  if (raw.activePackId && !activePackId) (typeof __FESTOON_LEAN__ != "undefined" && __FESTOON_LEAN__) || warn("config: active pack not found");
+  if (raw.activePackId && !activePackId) (typeof __GLINTFOX_LEAN__ != "undefined" && __GLINTFOX_LEAN__) || warn("config: active pack not found");
 
   return {
     v: 1,

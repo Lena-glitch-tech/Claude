@@ -2,7 +2,7 @@
  * Collections: how merchants browse and schedule decorations. Each collection
  * groups the occasions that share a look and a season, e.g. Winter Holidays
  * covers Christmas, Hanukkah and New Year. The storefront downloads the
- * ornament art one collection at a time (festoon-art-<collection>.js).
+ * ornament art one collection at a time (glintfox-art-<collection>.js).
  */
 import type { Occasion } from "./types";
 

@@ -1,0 +1,52 @@
+{
+  "embed": {
+    "name": "Décorations Glintfox",
+    "enabled": {
+      "label": "Afficher les décorations",
+      "info": "Interrupteur général. Choisissez les packs, le calendrier et l'emplacement dans l'application Glintfox."
+    }
+  },
+  "countdown": {
+    "name": "Barre de compte à rebours Glintfox",
+    "message": {
+      "label": "Message",
+      "default": "Soldes des fêtes – 20 % sur tout"
+    },
+    "ends_at": {
+      "label": "Se termine le",
+      "info": "Date et heure ISO avec fuseau horaire, par ex. 2026-12-24T23:59:00+01:00. Laissez vide pour ne pas afficher de compte à rebours."
+    },
+    "code": {
+      "label": "Code de réduction"
+    },
+    "link": {
+      "label": "Lien"
+    },
+    "link_label": {
+      "label": "Texte du lien",
+      "default": "Acheter"
+    },
+    "text": {
+      "info": "Gardez un contraste d'au moins 4,5:1 avec l'arrière-plan."
+    }
+  },
+  "common": {
+    "background": "Arrière-plan",
+    "text": "Texte"
+  },
+  "badge": {
+    "name": "Badge Glintfox",
+    "mode": {
+      "label": "Afficher",
+      "discount": "Réduction calculée sur le prix barré",
+      "custom": "Libellé personnalisé"
+    },
+    "label": {
+      "default": "Coup de cœur des fêtes"
+    }
+  },
+  "hero": {
+    "name": "Cadre héros Glintfox",
+    "content": "Glintfox dessine son cadre festif autour de cette section tant qu'un pack avec le cadre héros est actif."
+  }
+}

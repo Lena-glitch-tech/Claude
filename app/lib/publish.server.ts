@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { can, compileForStorefront, livePackIds, planIssues, withDefaultTranslations, type FestoonConfig, type PlanIssue } from "@festoon/core";
+import { can, compileForStorefront, livePackIds, planIssues, withDefaultTranslations, type GlintfoxConfig, type PlanIssue } from "@glintfox/core";
 import prisma from "../db.server";
 import { assertNoUserErrors, gql, type AdminGraphql } from "./admin.server";
 import { resolveBadgeItems } from "./badges.server";
@@ -9,10 +9,10 @@ import { loadShop, saveConfig } from "./shop.server";
 import { forgetRunningTest } from "./uplift.server";
 import { getShopLanguages } from "./theme.server";
 
-export const METAFIELD = { namespace: "festoon", key: "config" } as const;
+export const METAFIELD = { namespace: "glintfox", key: "config" } as const;
 
 const SET_METAFIELD = `#graphql
-  mutation FestoonPublish($metafields: [MetafieldsSetInput!]!) {
+  mutation GlintfoxPublish($metafields: [MetafieldsSetInput!]!) {
     metafieldsSet(metafields: $metafields) { metafields { id } userErrors { field message } }
   }`;
 
@@ -42,16 +42,16 @@ export async function publish(admin: AdminGraphql, shop: string, now = Date.now(
       try {
         pack.elements.badges.items = await resolveBadgeItems(admin, pack.elements.badges);
       } catch (e) {
-        console.warn("[festoon] badge resolution failed; keeping previous items", e);
+        console.warn("[glintfox] badge resolution failed; keeping previous items", e);
       }
     }
   }
-  const draft: FestoonConfig = { ...config, plan: billing.plan, planExpiresAt: billing.expiresAt };
+  const draft: GlintfoxConfig = { ...config, plan: billing.plan, planExpiresAt: billing.expiresAt };
   await saveConfig(shop, draft);
 
   // Default ribbon and badge texts travel in every language the store sells in.
   const langs = await getShopLanguages(admin);
-  const localized: FestoonConfig = langs.length > 1 ? { ...draft, packs: draft.packs.map((p) => (live.has(p.id) ? withDefaultTranslations(p, langs) : p)) } : draft;
+  const localized: GlintfoxConfig = langs.length > 1 ? { ...draft, packs: draft.packs.map((p) => (live.has(p.id) ? withDefaultTranslations(p, langs) : p)) } : draft;
   const snapshot = compileForStorefront(localized, { plan: billing.plan, planExpiresAt: billing.expiresAt, now });
   const value = JSON.stringify(snapshot);
   const hash = createHash("sha256").update(value).digest("hex");
@@ -71,7 +71,7 @@ export async function publish(admin: AdminGraphql, shop: string, now = Date.now(
   try {
     pixel = await syncPixel(admin, can.uplift(billing.plan) && !!draft.enabled && !!draft.boost?.uplift.on && !!draft.boost.uplift.id);
   } catch (e) {
-    console.warn("[festoon] web pixel sync failed", e);
+    console.warn("[glintfox] web pixel sync failed", e);
     pixel = "error";
   }
   forgetRunningTest(shop);

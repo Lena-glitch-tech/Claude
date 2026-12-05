@@ -57,7 +57,7 @@ export function defaultCopy(o: Occasion, style: Style, lang?: string | null): { 
 
 /**
  * Adds default translations for `langs` to a pack's ribbon and badge text
- * when that text is still one of Festoon's defaults (in any language).
+ * when that text is still one of Glintfox's defaults (in any language).
  * Text the merchant wrote stays as it is unless they translated it
  * themselves; their own translations always win.
  */

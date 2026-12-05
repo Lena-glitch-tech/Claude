@@ -19,7 +19,7 @@ export function LegalLayout({ nav, current, draft, children }: { nav: { id: stri
     <main className="lg">
       <style>{CSS}</style>
       <nav aria-label="Legal documents">
-        <Link to="/legal" aria-current={current ? undefined : "page"}>Festoon legal</Link>
+        <Link to="/legal" aria-current={current ? undefined : "page"}>Glintfox legal</Link>
         {nav.map((d) => (
           <Link key={d.id} to={`/legal/${d.id}`} aria-current={d.id === current ? "page" : undefined}>{d.title}</Link>
         ))}

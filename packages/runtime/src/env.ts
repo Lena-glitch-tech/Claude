@@ -1,4 +1,4 @@
-import type { PerfMode } from "@festoon/core";
+import type { PerfMode } from "@glintfox/core";
 
 export type Tier = "low" | "mid" | "high";
 

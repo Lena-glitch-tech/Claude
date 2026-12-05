@@ -32,7 +32,7 @@ model Session {
 /// One row per installed shop: the merchant's draft config and publish state.
 model Shop {
   shop          String    @id
-  /// FestoonConfig JSON (draft; the storefront reads the published metafield)
+  /// GlintfoxConfig JSON (draft; the storefront reads the published metafield)
   config        String
   timezone      String    @default("UTC")
   publishedAt   DateTime?

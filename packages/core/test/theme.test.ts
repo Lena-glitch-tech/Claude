@@ -15,7 +15,7 @@ const dawnLike = banner + JSON.stringify({
       "scheme-5": { settings: { background: "#C4302B", text: "#FFFFFF", button: "#FFFFFF" } },
     },
     blocks: {
-      "123": { type: "shopify://apps/festoon/blocks/festoon-embed/9b2c4b1e-aaaa", disabled: false, settings: {} },
+      "123": { type: "shopify://apps/glintfox/blocks/glintfox-embed/9b2c4b1e-aaaa", disabled: false, settings: {} },
       "456": { type: "shopify://apps/other/blocks/chat/1111", disabled: false },
     },
   },
@@ -55,7 +55,7 @@ describe("theme settings", () => {
 
   it("builds the theme editor deep link", () => {
     expect(embedDeepLink("demo.myshopify.com", "abc123")).toBe(
-      "https://admin.shopify.com/store/demo/themes/current/editor?context=apps&activateAppId=abc123/festoon-embed",
+      "https://admin.shopify.com/store/demo/themes/current/editor?context=apps&activateAppId=abc123/glintfox-embed",
     );
   });
 

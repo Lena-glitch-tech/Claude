@@ -1,7 +1,0 @@
-.festoon-cbar{display:flex;flex-wrap:wrap;gap:.4rem 1rem;align-items:center;justify-content:center;padding:.6rem 1rem;background:var(--fe-bg);color:var(--fe-fg);font-weight:600;text-align:center}
-.festoon-cbar a{color:inherit;text-decoration:underline}
-.festoon-cbar__cd{font-variant-numeric:tabular-nums;white-space:nowrap}
-.festoon-cbar__code{font:inherit;color:inherit;background:transparent;border:1.5px dashed currentColor;border-radius:6px;padding:.15rem .6rem;cursor:pointer;letter-spacing:.04em}
-.festoon-cbar__code:focus-visible,.festoon-cbar a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
-.festoon-badge{display:inline-block;padding:.25rem .7rem;border-radius:999px;background:var(--fe-bg);color:var(--fe-fg);font-weight:700;font-size:.85em;line-height:1.2}
-.festoon-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

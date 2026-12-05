@@ -1,0 +1,44 @@
+{%- comment -%}
+  In-flow announcement bar with an accessible countdown and discount code.
+  Unlike the floating promo bar of the app embed, this sits in the page flow
+  wherever the merchant places it (e.g. at the top of the header group).
+{%- endcomment -%}
+{%- liquid
+  assign ends = block.settings.ends_at | strip
+  assign bg = block.settings.background
+  assign fg = block.settings.text
+-%}
+<div class="glintfox-cbar" style="--gf-bg: {{ bg }}; --gf-fg: {{ fg }};" role="region" aria-label="{{ 'glintfox.ui.promo' | t | escape }}" {{ block.shopify_attributes }}>
+  <span class="glintfox-cbar__text">{{ block.settings.message | escape }}</span>
+  {%- if ends != blank -%}
+    <span class="glintfox-cbar__cd" data-glintfox-countdown="{{ ends | escape }}" data-ended="{{ 'glintfox.countdown.ended' | t | escape }}" data-ends-in="{{ 'glintfox.ui.ends' | t | escape }}" data-soon="{{ 'glintfox.ui.soon' | t | escape }}" data-lang="{{ request.locale.iso_code }}">
+      <span aria-hidden="true"></span>
+      <span class="glintfox-sr" role="timer" aria-atomic="true"></span>
+    </span>
+  {%- endif -%}
+  {%- if block.settings.code != blank -%}
+    <button type="button" class="glintfox-cbar__code" data-glintfox-copy="{{ block.settings.code | escape }}" data-copied="{{ 'glintfox.ui.copied' | t | escape }}" data-copied-sr="{{ 'glintfox.ui.copied_sr' | t | escape }}" aria-label="{{ 'glintfox.ui.copy' | t | replace: '{code}', block.settings.code | escape }}">{{ block.settings.code | escape }}</button>
+    <span class="glintfox-sr" role="status"></span>
+  {%- endif -%}
+  {%- if block.settings.link != blank -%}
+    <a class="glintfox-cbar__link" href="{{ block.settings.link }}">{{ block.settings.link_label | escape }}</a>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:countdown.name",
+  "target": "section",
+  "stylesheet": "glintfox-blocks.css",
+  "javascript": "glintfox-countdown.js",
+  "settings": [
+    { "type": "text", "id": "message", "label": "t:countdown.message.label", "default": "t:countdown.message.default" },
+    { "type": "text", "id": "ends_at", "label": "t:countdown.ends_at.label", "info": "t:countdown.ends_at.info" },
+    { "type": "text", "id": "code", "label": "t:countdown.code.label" },
+    { "type": "url", "id": "link", "label": "t:countdown.link.label" },
+    { "type": "text", "id": "link_label", "label": "t:countdown.link_label.label", "default": "t:countdown.link_label.default" },
+    { "type": "color", "id": "background", "label": "t:common.background", "default": "#b3202a" },
+    { "type": "color", "id": "text", "label": "t:common.text", "default": "#ffffff", "info": "t:countdown.text.info" }
+  ]
+}
+{% endschema %}

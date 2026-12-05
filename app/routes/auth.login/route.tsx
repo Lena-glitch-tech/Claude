@@ -4,7 +4,7 @@ import { Form, useActionData, useLoaderData } from "@remix-run/react";
 import { AppProvider as PolarisAppProvider, Button, Card, FormLayout, Page, Text, TextField } from "@shopify/polaris";
 import polarisStyles from "@shopify/polaris/build/esm/styles.css?url";
 import { LoginErrorType } from "@shopify/shopify-app-remix/server";
-import { langFromAcceptLanguage } from "@festoon/core";
+import { langFromAcceptLanguage } from "@glintfox/core";
 import { login } from "../../shopify.server";
 import { messagesFor, polarisFor } from "../../i18n/lang.server";
 import type { Messages } from "../../i18n/en";

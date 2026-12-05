@@ -18,7 +18,7 @@ import { defaultCopy, withDefaultTranslations } from "./i18n/text";
 import { LANGS } from "./i18n/langs";
 import { safeLink } from "./config/parse";
 export { SOUTHERN_COUNTRIES, applySouth } from "./south";
-import type { AdventDoor, Boosters, Deadline, FestoonConfig, HeaderKind, Occasion, Pack, ParticleShape, SouthPatch } from "./types";
+import type { AdventDoor, Boosters, Deadline, GlintfoxConfig, HeaderKind, Occasion, Pack, ParticleShape, SouthPatch } from "./types";
 
 export const BOOST_LIMITS = { doors: 31, deadlines: 20, text: 120, code: 40 } as const;
 
@@ -163,7 +163,7 @@ export function southPatch(pack: Pack): SouthPatch | null {
 }
 
 /** Southern patches for the published packs. */
-export function southPatches(cfg: Pick<FestoonConfig, "packs" | "boost">): Record<string, SouthPatch> | undefined {
+export function southPatches(cfg: Pick<GlintfoxConfig, "packs" | "boost">): Record<string, SouthPatch> | undefined {
   if (!cfg.boost?.south) return undefined;
   let out: Record<string, SouthPatch> | undefined;
   for (const p of cfg.packs) {

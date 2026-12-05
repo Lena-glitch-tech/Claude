@@ -1,0 +1,52 @@
+{
+  "embed": {
+    "name": "Glintfox-dekorationer",
+    "enabled": {
+      "label": "Visa dekorationer",
+      "info": "Huvudbrytare. Välj paket, schema och placering i Glintfox-appen."
+    }
+  },
+  "countdown": {
+    "name": "Glintfox-nedräkningsfält",
+    "message": {
+      "label": "Meddelande",
+      "default": "Julrea – 20 % på allt"
+    },
+    "ends_at": {
+      "label": "Slutar",
+      "info": "ISO-datum och tid med tidszon, t.ex. 2026-12-24T23:59:00+01:00. Lämna tomt för ingen nedräkning."
+    },
+    "code": {
+      "label": "Rabattkod"
+    },
+    "link": {
+      "label": "Länk"
+    },
+    "link_label": {
+      "label": "Länktext",
+      "default": "Handla nu"
+    },
+    "text": {
+      "info": "Håll ett kontrastförhållande på minst 4,5:1 mot bakgrunden."
+    }
+  },
+  "common": {
+    "background": "Bakgrund",
+    "text": "Text"
+  },
+  "badge": {
+    "name": "Glintfox-märke",
+    "mode": {
+      "label": "Visa",
+      "discount": "Rabatt från jämförpriset",
+      "custom": "Egen etikett"
+    },
+    "label": {
+      "default": "Helgfavorit"
+    }
+  },
+  "hero": {
+    "name": "Glintfox-hjälteram",
+    "content": "Glintfox ritar en festlig ram runt den här sektionen medan ett paket med hjälteramen är aktivt."
+  }
+}

@@ -1,11 +1,11 @@
 /**
- * Storefront entry (festoon.js). Loaded with `defer` by the app embed and
+ * Storefront entry (glintfox.js). Loaded with `defer` by the app embed and
  * does nothing until the page has loaded and the browser is idle.
  *
- * Reads <script type="application/json" id="festoon-data">{cfg, ctx}</script>
- * written by blocks/festoon-embed.liquid: no network request for config.
+ * Reads <script type="application/json" id="glintfox-data">{cfg, ctx}</script>
+ * written by blocks/glintfox-embed.liquid: no network request for config.
  */
-import { enforcePlan, localizePack, matchesPage, parseConfig, planAt, PLANS, resolveActivePack, type Pack, type SouthPatch } from "@festoon/core";
+import { enforcePlan, localizePack, matchesPage, parseConfig, planAt, PLANS, resolveActivePack, type Pack, type SouthPatch } from "@glintfox/core";
 import { setUi, UI, type UiKey } from "./i18n";
 import type { BoostOpts } from "./boost";
 import { whenIdle } from "./env";
@@ -19,7 +19,7 @@ interface EmbedData {
     /** request.path */ p: string;
     /** localization.country.iso_code */ c: string;
     /** request.design_mode */ d?: boolean;
-    /** URL of festoon.js; style and art chunks sit next to it. */ b?: string;
+    /** URL of glintfox.js; style and art chunks sit next to it. */ b?: string;
     /** texture → image URL */ x?: Record<string, string>;
     /** request.locale.iso_code */ l?: string;
     /** UI strings from the theme extension's locale files (shopper's language). */ i?: Partial<Record<UiKey, string>>;
@@ -28,14 +28,14 @@ interface EmbedData {
 
 type Art = StyleKit extends { addArt(m: infer M): void } ? M : never;
 
-interface FestoonApi {
+interface GlintfoxApi {
   styles: Record<string, StyleKit>;
   art: Record<string, Art>;
   registerStyle(kit: StyleKit): void;
   registerArt(occasion: string, motifs: Art): void;
-  /** Set by festoon-boost.js. */
+  /** Set by glintfox-boost.js. */
   boost?: (o: BoostOpts) => { destroy(): void } | null;
-  /** Southern-hemisphere variant of a pack, or the pack itself (festoon-boost.js). */
+  /** Southern-hemisphere variant of a pack, or the pack itself (glintfox-boost.js). */
   south?: (pack: Pack, patch: SouthPatch | undefined, country: string) => Pack;
   group?: (u: { on?: boolean; holdout?: number; id?: string }, store: Storage | null) => Promise<string | null>;
   boosted?: { destroy(): void } | null;
@@ -46,7 +46,7 @@ interface FestoonApi {
   version: string;
 }
 
-const w = window as unknown as { Festoon?: FestoonApi; __festoonStyles?: StyleKit[]; __festoonArt?: [string, Art][] };
+const w = window as unknown as { Glintfox?: GlintfoxApi; __glintfoxStyles?: StyleKit[]; __glintfoxArt?: [string, Art][] };
 const waiters: Record<string, () => void> = {};
 
 /** The parts of the raw snapshot the core reads without parsing all boosters. */
@@ -68,10 +68,10 @@ function storage(): Storage | null {
   }
 }
 
-const api: FestoonApi = (w.Festoon = {
-  boost: w.Festoon?.boost,
-  styles: w.Festoon?.styles ?? {},
-  art: w.Festoon?.art ?? {},
+const api: GlintfoxApi = (w.Glintfox = {
+  boost: w.Glintfox?.boost,
+  styles: w.Glintfox?.styles ?? {},
+  art: w.Glintfox?.art ?? {},
   registerStyle(kit) {
     api.styles[kit.id] = kit;
     waiters[kit.id]?.();
@@ -89,8 +89,8 @@ const api: FestoonApi = (w.Festoon = {
   },
   version: "__VERSION__",
 });
-for (const k of w.__festoonStyles ?? []) api.registerStyle(k);
-for (const [o, m] of w.__festoonArt ?? []) api.registerArt(o, m);
+for (const k of w.__glintfoxStyles ?? []) api.registerStyle(k);
+for (const [o, m] of w.__glintfoxArt ?? []) api.registerArt(o, m);
 
 /** Loads a chunk once; resolves when it registers itself (or fails / times out). */
 function load(key: string, url: string | undefined, ready: () => unknown): Promise<void> {
@@ -108,7 +108,7 @@ function load(key: string, url: string | undefined, ready: () => unknown): Promi
 }
 
 function boot(): void {
-  const node = document.getElementById("festoon-data");
+  const node = document.getElementById("glintfox-data");
   if (!node) return;
   let data: EmbedData;
   try {
@@ -117,7 +117,7 @@ function boot(): void {
     return;
   }
   const q = new URLSearchParams(location.search);
-  if (q.get("festoon") === "off") return;
+  if (q.get("glintfox") === "off") return;
 
   const now = Date.now();
   let cfg = parseConfig(data.cfg);
@@ -128,7 +128,7 @@ function boot(): void {
   const ctx = data.ctx;
   const raw = (data.cfg ?? {}) as RawCfg;
   const ent = PLANS[cfg.plan];
-  const preview = q.get("festoon_preview");
+  const preview = q.get("glintfox_preview");
   let pack: Pack | undefined = preview ? cfg.packs.find((p) => p.id === preview) : undefined;
   let until: number | undefined;
   if (!pack) {
@@ -142,10 +142,10 @@ function boot(): void {
   if (!pack && !boosters) return;
   setUi(ctx.l, ctx.i);
 
-  // Chunks sit next to festoon.js: festoon-style-<style>.js and festoon-art-<occasion>.js.
-  const url = (file: string) => ctx.b && ctx.b.replace(/festoon\.js(?=[?#]|$)/, file);
+  // Chunks sit next to glintfox.js: glintfox-style-<style>.js and glintfox-art-<occasion>.js.
+  const url = (file: string) => ctx.b && ctx.b.replace(/glintfox\.js(?=[?#]|$)/, file);
   const store = storage();
-  const boostJs = url("festoon-boost.js");
+  const boostJs = url("glintfox-boost.js");
 
   whenIdle(async () => {
     // The impact test is skipped in the theme editor and in previews.
@@ -164,8 +164,8 @@ function boot(): void {
       const arts = [chosen.occasion];
       if (chosen.elements.header.kind === "stockings") arts.push("christmas");
       await Promise.all([
-        load(style, url(`festoon-style-${style}.js`), () => api.styles[style]),
-        ...arts.map((o) => load("a:" + o, url(`festoon-art-${o}.js`), () => api.art[o])),
+        load(style, url(`glintfox-style-${style}.js`), () => api.styles[style]),
+        ...arts.map((o) => load("a:" + o, url(`glintfox-art-${o}.js`), () => api.art[o])),
       ]);
       const kit = api.styles[style] ?? null;
       if (kit) for (const o of arts) if (api.art[o]) kit.addArt(api.art[o]);

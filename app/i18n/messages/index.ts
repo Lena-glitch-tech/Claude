@@ -1,4 +1,4 @@
-import type { Lang } from "@festoon/core";
+import type { Lang } from "@glintfox/core";
 import { en, type Messages } from "../en";
 import { cs } from "./cs";
 import { da } from "./da";

@@ -1,9 +1,9 @@
-import { computeBillingState, type BillingState } from "@festoon/core";
+import { computeBillingState, type BillingState } from "@glintfox/core";
 import { gql, type AdminGraphql } from "./admin.server";
 import { isTestBilling } from "../shopify.server";
 
 const BILLING_QUERY = `#graphql
-  query FestoonBilling {
+  query GlintfoxBilling {
     currentAppInstallation {
       id
       activeSubscriptions { id name status test currentPeriodEnd }
@@ -26,7 +26,7 @@ export interface BillingInfo extends BillingState {
   subscriptionId?: string;
 }
 
-/** Fetches charges from Shopify and derives the plan (pure logic in @festoon/core). */
+/** Fetches charges from Shopify and derives the plan (pure logic in @glintfox/core). */
 export async function getBilling(admin: AdminGraphql, now = Date.now()): Promise<BillingInfo> {
   const data = await gql<BillingQuery>(admin, BILLING_QUERY);
   const inst = data.currentAppInstallation;

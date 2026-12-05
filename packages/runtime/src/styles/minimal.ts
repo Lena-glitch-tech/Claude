@@ -1,4 +1,4 @@
-import { contrast } from "@festoon/core";
+import { contrast } from "@glintfox/core";
 import { color, makeKit, pathEl } from "./base";
 import type { Prim } from "../art/prims";
 
@@ -18,7 +18,7 @@ function lineColor(p: Prim, pal: string[]): string | null {
 /** Minimal: single-weight line art in two colors, lots of white space. */
 export default makeKit({
   id: "minimal",
-  css: `.fe-s-minimal.fe-bd,.fe-s-minimal.fe-bar,.fe-rb.fe-s-minimal>div{box-shadow:none;border-radius:2px;font-weight:500;letter-spacing:.06em}.fe-s-minimal.fe-bar{box-shadow:0 1px 0 rgba(0,0,0,.08)}`,
+  css: `.gf-s-minimal.gf-bd,.gf-s-minimal.gf-bar,.gf-rb.gf-s-minimal>div{box-shadow:none;border-radius:2px;font-weight:500;letter-spacing:.06em}.gf-s-minimal.gf-bar{box-shadow:0 1px 0 rgba(0,0,0,.08)}`,
   snowVariant: 0,
   defs: () => "",
   prim(p, pal) {

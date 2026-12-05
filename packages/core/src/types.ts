@@ -1,8 +1,8 @@
 /**
- * Festoon configuration model.
+ * Glintfox configuration model.
  *
  * The same shape is stored in the app database (draft) and published to the
- * AppInstallation app-data metafield `festoon.config` (storefront snapshot).
+ * AppInstallation app-data metafield `glintfox.config` (storefront snapshot).
  * Keep it compact: every byte is inlined into every storefront page.
  */
 
@@ -236,7 +236,7 @@ export interface SouthPatch {
   rt?: Record<string, string>;
 }
 
-export interface FestoonConfig {
+export interface GlintfoxConfig {
   v: 1;
   /** Master toggle. */
   enabled: boolean;

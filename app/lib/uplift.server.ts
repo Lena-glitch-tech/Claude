@@ -1,4 +1,4 @@
-import { parseDraft, upliftStats, type UpliftResult } from "@festoon/core";
+import { parseDraft, upliftStats, type UpliftResult } from "@glintfox/core";
 import prisma from "../db.server";
 
 /** Aggregate rows are kept for 13 months, then deleted. */

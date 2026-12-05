@@ -42,8 +42,8 @@ describe("legal documents", () => {
   it("the storage disclosure lists every key the storefront writes", () => {
     const md = readFileSync(join(dir, "storage.md"), "utf8");
     const src = ["scene.ts", "elements/ribbon.ts", "boost.ts"].map((f) => readFileSync(join(__dirname, "../../../packages/runtime/src", f), "utf8")).join("\n");
-    const pixel = readFileSync(join(__dirname, "../../../extensions/festoon-pixel/src/index.js"), "utf8");
-    const keys = [...(src + pixel).matchAll(/["`](festoon[:_][a-z_]+)[:`"$]/g)].map((m) => m[1]);
+    const pixel = readFileSync(join(__dirname, "../../../extensions/glintfox-pixel/src/index.js"), "utf8");
+    const keys = [...(src + pixel).matchAll(/["`](glintfox[:_][a-z_]+)[:`"$]/g)].map((m) => m[1]);
     expect(keys.length).toBeGreaterThan(5);
     for (const k of new Set(keys)) expect(md, k).toContain(k);
   });

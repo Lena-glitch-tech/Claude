@@ -5,7 +5,7 @@
  */
 import { enforcePlan, livePackIds } from "../plans/plans";
 import { wallToUtc } from "../schedule/tz";
-import type { FestoonConfig, PlanId } from "../types";
+import type { GlintfoxConfig, PlanId } from "../types";
 import { parseDraft as parseConfig } from "./draft";
 import { anyBoostShown, southPatches } from "../boost";
 
@@ -13,9 +13,9 @@ import { anyBoostShown, southPatches } from "../boost";
 export const MAX_SNAPSHOT_BYTES = 64 * 1024;
 
 export function compileForStorefront(
-  draft: FestoonConfig,
+  draft: GlintfoxConfig,
   opts: { plan: PlanId; planExpiresAt: number; now: number },
-): FestoonConfig {
+): GlintfoxConfig {
   const parsed = parseConfig({ ...draft, plan: opts.plan, planExpiresAt: opts.planExpiresAt });
   const enforced = enforcePlan(parsed, opts.plan);
 
@@ -38,7 +38,7 @@ export function compileForStorefront(
   // Boosters travel only when one shows or the impact test runs: the storefront
   // then loads the booster chunk whenever `boost` is present.
   const { boost, ...rest } = enforced;
-  const out: FestoonConfig = {
+  const out: GlintfoxConfig = {
     ...rest,
     planExpiresAt: opts.planExpiresAt,
     schedule,
@@ -50,7 +50,7 @@ export function compileForStorefront(
 }
 
 /** Drops badge items (largest lists first) until the snapshot fits. */
-function trimToSize(cfg: FestoonConfig): FestoonConfig {
+function trimToSize(cfg: GlintfoxConfig): GlintfoxConfig {
   const size = () => new TextEncoder().encode(JSON.stringify(cfg)).length;
   while (size() > MAX_SNAPSHOT_BYTES) {
     const biggest = [...cfg.packs].sort(

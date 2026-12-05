@@ -1,5 +1,5 @@
 /**
- * festoon-boost.js: store-wide boosters, loaded only when one is on.
+ * glintfox-boost.js: store-wide boosters, loaded only when one is on.
  *
  * Everything here is optional sugar on top of the decorations, so it follows
  * the same rules: no layout shift (fixed layer), never covers sticky
@@ -7,7 +7,7 @@
  * pause / reduced motion, and nothing moves for more than 5 seconds without
  * the shopper choosing it (WCAG 2.2.2). Text is always set with textContent.
  */
-import { adventToday, anyBoostShown, applySouth, deadlineFor, parseBoost, readableOn, SOUTHERN_COUNTRIES, type Boosters, type Pack, type SouthPatch } from "@festoon/core";
+import { adventToday, anyBoostShown, applySouth, deadlineFor, parseBoost, readableOn, SOUTHERN_COUNTRIES, type Boosters, type Pack, type SouthPatch } from "@glintfox/core";
 import { collectSafeBoxes, intersects, isOverlayOpen } from "./safezones";
 
 export interface BoostOpts {
@@ -48,38 +48,38 @@ export const EN: Record<string, string> = {
 };
 
 const CSS = `
-.fe-dock{position:fixed;right:12px;bottom:12px;z-index:1000;display:flex;flex-direction:column-reverse;align-items:flex-end;gap:8px;pointer-events:none;font-family:inherit;max-width:calc(100vw - 24px)}
-.fe-dock>*{pointer-events:auto}
-@media (max-width:749px){.fe-dock{bottom:64px}}
-.fe-pill{position:relative;display:flex;align-items:center;gap:8px;flex-wrap:wrap;max-width:340px;padding:8px 14px;border-radius:16px;font-size:13px;line-height:1.3;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.18);border:0;text-align:left}
-.fe-pill.fe-dx{padding-right:34px}
-button.fe-pill{cursor:pointer;font:inherit;font-size:13px;font-weight:600}
-.fe-pill .fe-x{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:24px;height:24px;border:0;background:transparent;color:inherit;font-size:17px;line-height:1;cursor:pointer}
-.fe-bulbs{display:flex;gap:5px}
-.fe-bulbs i{width:9px;height:12px;border-radius:50% 50% 45% 45%;background:rgba(255,255,255,.35);box-shadow:inset 0 0 0 1px rgba(0,0,0,.15);transition:background .4s,box-shadow .4s}
-.fe-bulbs i.fe-on{background:var(--fe-lit);box-shadow:0 0 6px 1px var(--fe-lit)}
-.fe-anim .fe-done .fe-bulbs i{animation:fe-blink 1.2s ease-in-out 3 alternate}
-.fe-anim .fe-done .fe-bulbs i:nth-child(2n){animation-delay:.6s}
-@keyframes fe-blink{to{opacity:.45}}
-.fe-codebtn{border:1.5px dashed currentColor;background:transparent;color:inherit;border-radius:6px;padding:2px 8px;font:inherit;font-weight:700;letter-spacing:.04em;cursor:pointer}
-.fe-gift{position:fixed;left:0;top:0;z-index:1001;width:52px;height:52px;padding:0;border:0;background:transparent;cursor:pointer;filter:drop-shadow(0 4px 8px rgba(0,0,0,.25))}
-.fe-gift svg{width:100%;height:100%;display:block}
-.fe-adv{max-width:min(560px,calc(100vw - 24px));width:100%;padding:0;border:0;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.35);color:#111;background:#fff;font-family:inherit}
-.fe-adv::backdrop{background:rgba(0,0,0,.45)}
-.fe-adv[open]:not([data-native]){position:fixed;inset:50% auto auto 50%;transform:translate(-50%,-50%);z-index:1002}
-.fe-adv>div{padding:20px;border-top:6px solid var(--fe-p)}
-.fe-adv h2{margin:0 36px 14px 0;font-size:20px;line-height:1.2}
-.fe-adv .fe-x{position:absolute;right:12px;top:16px;width:32px;height:32px;border:0;background:transparent;font-size:22px;cursor:pointer;color:#111}
-.fe-adv ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:8px}
-.fe-adv ol button{width:100%;aspect-ratio:1;border-radius:10px;border:2px solid var(--fe-p);background:var(--fe-p);color:var(--fe-pf);font:inherit;font-size:18px;font-weight:700;cursor:pointer}
-.fe-adv ol button[aria-disabled=true]{opacity:.35;cursor:not-allowed}
-.fe-adv ol button.fe-open{background:transparent;color:#111}
-.fe-adv ol button.fe-today{outline:3px solid var(--fe-a);outline-offset:2px}
-.fe-adv [role=status]{margin-top:14px;min-height:1px;font-size:15px;line-height:1.4}
-.fe-adv [role=status] p{margin:0 0 8px}
-.fe-adv [role=status] a{color:inherit}
-.fe-dock :focus-visible,.fe-gift:focus-visible,.fe-adv :focus-visible{outline:2px solid #005bd3;outline-offset:2px}
-.fe-hide{opacity:0!important;visibility:hidden}
+.gf-dock{position:fixed;right:12px;bottom:12px;z-index:1000;display:flex;flex-direction:column-reverse;align-items:flex-end;gap:8px;pointer-events:none;font-family:inherit;max-width:calc(100vw - 24px)}
+.gf-dock>*{pointer-events:auto}
+@media (max-width:749px){.gf-dock{bottom:64px}}
+.gf-pill{position:relative;display:flex;align-items:center;gap:8px;flex-wrap:wrap;max-width:340px;padding:8px 14px;border-radius:16px;font-size:13px;line-height:1.3;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.18);border:0;text-align:left}
+.gf-pill.gf-dx{padding-right:34px}
+button.gf-pill{cursor:pointer;font:inherit;font-size:13px;font-weight:600}
+.gf-pill .gf-x{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:24px;height:24px;border:0;background:transparent;color:inherit;font-size:17px;line-height:1;cursor:pointer}
+.gf-bulbs{display:flex;gap:5px}
+.gf-bulbs i{width:9px;height:12px;border-radius:50% 50% 45% 45%;background:rgba(255,255,255,.35);box-shadow:inset 0 0 0 1px rgba(0,0,0,.15);transition:background .4s,box-shadow .4s}
+.gf-bulbs i.gf-on{background:var(--gf-lit);box-shadow:0 0 6px 1px var(--gf-lit)}
+.gf-anim .gf-done .gf-bulbs i{animation:gf-blink 1.2s ease-in-out 3 alternate}
+.gf-anim .gf-done .gf-bulbs i:nth-child(2n){animation-delay:.6s}
+@keyframes gf-blink{to{opacity:.45}}
+.gf-codebtn{border:1.5px dashed currentColor;background:transparent;color:inherit;border-radius:6px;padding:2px 8px;font:inherit;font-weight:700;letter-spacing:.04em;cursor:pointer}
+.gf-gift{position:fixed;left:0;top:0;z-index:1001;width:52px;height:52px;padding:0;border:0;background:transparent;cursor:pointer;filter:drop-shadow(0 4px 8px rgba(0,0,0,.25))}
+.gf-gift svg{width:100%;height:100%;display:block}
+.gf-adv{max-width:min(560px,calc(100vw - 24px));width:100%;padding:0;border:0;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.35);color:#111;background:#fff;font-family:inherit}
+.gf-adv::backdrop{background:rgba(0,0,0,.45)}
+.gf-adv[open]:not([data-native]){position:fixed;inset:50% auto auto 50%;transform:translate(-50%,-50%);z-index:1002}
+.gf-adv>div{padding:20px;border-top:6px solid var(--gf-p)}
+.gf-adv h2{margin:0 36px 14px 0;font-size:20px;line-height:1.2}
+.gf-adv .gf-x{position:absolute;right:12px;top:16px;width:32px;height:32px;border:0;background:transparent;font-size:22px;cursor:pointer;color:#111}
+.gf-adv ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:8px}
+.gf-adv ol button{width:100%;aspect-ratio:1;border-radius:10px;border:2px solid var(--gf-p);background:var(--gf-p);color:var(--gf-pf);font:inherit;font-size:18px;font-weight:700;cursor:pointer}
+.gf-adv ol button[aria-disabled=true]{opacity:.35;cursor:not-allowed}
+.gf-adv ol button.gf-open{background:transparent;color:#111}
+.gf-adv ol button.gf-today{outline:3px solid var(--gf-a);outline-offset:2px}
+.gf-adv [role=status]{margin-top:14px;min-height:1px;font-size:15px;line-height:1.4}
+.gf-adv [role=status] p{margin:0 0 8px}
+.gf-adv [role=status] a{color:inherit}
+.gf-dock :focus-visible,.gf-gift:focus-visible,.gf-adv :focus-visible{outline:2px solid #005bd3;outline-offset:2px}
+.gf-hide{opacity:0!important;visibility:hidden}
 `;
 
 const GIFT = (a: string, b: string) =>
@@ -94,8 +94,8 @@ interface ShopifyConsent {
 export const southFor = (pack: Pack, patch: SouthPatch | undefined, country: string): Pack =>
   (SOUTHERN_COUNTRIES as readonly string[]).includes(country) ? applySouth(pack, patch) : pack;
 
-/** localStorage key holding "<test id>:<group>" for the impact test (read by the Festoon web pixel). */
-export const AB_KEY = "festoon_ab";
+/** localStorage key holding "<test id>:<group>" for the impact test (read by the Glintfox web pixel). */
+export const AB_KEY = "glintfox_ab";
 
 /** Shopify's consent API: may this shopper take part in an analytics test? Unknown means no. */
 function analyticsAllowed(): Promise<boolean> {
@@ -156,30 +156,30 @@ export function mountBoost(o: BoostOpts): { destroy(): void } | null {
     }
   };
 
-  if (!doc.getElementById("festoon-css-boost")) {
+  if (!doc.getElementById("glintfox-css-boost")) {
     const st = doc.createElement("style");
-    st.id = "festoon-css-boost";
+    st.id = "glintfox-css-boost";
     st.textContent = CSS.replace(/\n/g, "");
     doc.head.appendChild(st);
   }
   const dock = doc.createElement("div");
-  dock.className = "fe-dock fe-root";
-  dock.style.setProperty("--fe-lit", lit);
+  dock.className = "gf-dock gf-root";
+  dock.style.setProperty("--gf-lit", lit);
   doc.body.appendChild(dock);
 
   const pill = (cls = "", tag: "div" | "button" = "div") => {
     const n = doc.createElement(tag);
-    n.className = `fe-pill ${cls}`;
+    n.className = `gf-pill ${cls}`;
     n.style.background = p0;
     n.style.color = fg;
     dock.appendChild(n);
     return n;
   };
   const closeBtn = (host: HTMLElement, onClose: () => void) => {
-    host.classList.add("fe-dx");
+    host.classList.add("gf-dx");
     const x = doc.createElement("button");
     x.type = "button";
-    x.className = "fe-x";
+    x.className = "gf-x";
     x.setAttribute("aria-label", t.dismiss);
     x.textContent = "×";
     x.addEventListener("click", () => {
@@ -191,11 +191,11 @@ export function mountBoost(o: BoostOpts): { destroy(): void } | null {
   const codeBtn = (host: HTMLElement, code: string) => {
     const btn = doc.createElement("button");
     btn.type = "button";
-    btn.className = "fe-codebtn";
+    btn.className = "gf-codebtn";
     btn.textContent = code;
     btn.setAttribute("aria-label", fill(t.copy, { code }));
     const status = doc.createElement("span");
-    status.className = "fe-sr";
+    status.className = "gf-sr";
     status.setAttribute("role", "status");
     status.style.cssText = "position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)";
     btn.addEventListener("click", async () => {
@@ -220,8 +220,8 @@ export function mountBoost(o: BoostOpts): { destroy(): void } | null {
     const r = dock.getBoundingClientRect();
     const hit = collectSafeBoxes(doc).filter((x) => intersects({ x: r.left, y: r.top, w: r.width, h: r.height }, x));
     if (hit.length) dock.style.bottom = `${Math.max(12, innerHeight - Math.min(...hit.map((x) => x.y)) + 8)}px`;
-    dock.classList.toggle("fe-hide", isOverlayOpen(doc));
-    dock.classList.toggle("fe-anim", o.animate());
+    dock.classList.toggle("gf-hide", isOverlayOpen(doc));
+    dock.classList.toggle("gf-anim", o.animate());
   };
   let placeQueued = false;
   const queuePlace = () => {
@@ -236,7 +236,7 @@ export function mountBoost(o: BoostOpts): { destroy(): void } | null {
   addEventListener("scroll", queuePlace, { passive: true });
   const mo = new MutationObserver(queuePlace);
   mo.observe(doc.documentElement, { attributes: true, subtree: true, attributeFilter: ["class", "open", "aria-hidden"] });
-  const tick = setInterval(() => dock.classList.toggle("fe-anim", o.animate()), 1000);
+  const tick = setInterval(() => dock.classList.toggle("gf-anim", o.animate()), 1000);
   cleanups.push(() => {
     removeEventListener("resize", queuePlace);
     removeEventListener("scroll", queuePlace);
@@ -246,7 +246,7 @@ export function mountBoost(o: BoostOpts): { destroy(): void } | null {
 
   // Delivery deadline.
   const dl = deadlineFor(b.deadlines, o.country, o.tz, o.now());
-  const dlKey = dl && `festoon:dl:${dl.date}`;
+  const dlKey = dl && `glintfox:dl:${dl.date}`;
   if (dl && store?.getItem(dlKey!) !== "1") {
     const n = pill();
     const span = doc.createElement("span");
@@ -257,10 +257,10 @@ export function mountBoost(o: BoostOpts): { destroy(): void } | null {
 
   // Free-shipping lights.
   if (b.freeShip.on) {
-    const n = pill("fe-fs");
+    const n = pill("gf-fs");
     n.setAttribute("role", "status");
     const bulbs = doc.createElement("span");
-    bulbs.className = "fe-bulbs";
+    bulbs.className = "gf-bulbs";
     bulbs.setAttribute("aria-hidden", "true");
     for (let i = 0; i < 8; i++) bulbs.appendChild(doc.createElement("i"));
     const label = doc.createElement("span");
@@ -284,8 +284,8 @@ export function mountBoost(o: BoostOpts): { destroy(): void } | null {
         const left = Math.max(0, goal - cart.total_price);
         const share = goal ? Math.min(1, cart.total_price / goal) : 1;
         const text = !cart.item_count ? fill(t.fsFrom, { amount: money(goal, cart.currency) }) : left ? fill(t.fsAway, { amount: money(left, cart.currency) }) : t.fsDone;
-        bulbs.querySelectorAll("i").forEach((x, i) => x.classList.toggle("fe-on", i < Math.floor(share * 8)));
-        n.classList.toggle("fe-done", !left && !!cart.item_count);
+        bulbs.querySelectorAll("i").forEach((x, i) => x.classList.toggle("gf-on", i < Math.floor(share * 8)));
+        n.classList.toggle("gf-done", !left && !!cart.item_count);
         if (text !== last) label.textContent = last = text;
         n.hidden = false;
         queuePlace();
@@ -321,7 +321,7 @@ export function mountBoost(o: BoostOpts): { destroy(): void } | null {
   const today = adventToday(b.advent, o.tz, o.now());
   if (today >= 0) {
     const title = b.advent.title || t.adventTitle;
-    const openKey = `festoon:advent:${b.advent.start}`;
+    const openKey = `glintfox:advent:${b.advent.start}`;
     const opened = new Set((store?.getItem(openKey) ?? "").split(",").filter(Boolean));
     const launcher = pill("", "button") as HTMLButtonElement;
     launcher.type = "button";
@@ -330,18 +330,18 @@ export function mountBoost(o: BoostOpts): { destroy(): void } | null {
     launcher.append(`${title} · ${fill(t.adventDay, { day: String(today + 1) })}`);
 
     const dlg = doc.createElement("dialog");
-    dlg.className = "fe-adv fe-root";
-    dlg.setAttribute("aria-labelledby", "fe-adv-h");
-    dlg.style.setProperty("--fe-p", p0);
-    dlg.style.setProperty("--fe-pf", fg);
-    dlg.style.setProperty("--fe-a", lit);
+    dlg.className = "gf-adv gf-root";
+    dlg.setAttribute("aria-labelledby", "gf-adv-h");
+    dlg.style.setProperty("--gf-p", p0);
+    dlg.style.setProperty("--gf-pf", fg);
+    dlg.style.setProperty("--gf-a", lit);
     const box = doc.createElement("div");
     const h = doc.createElement("h2");
-    h.id = "fe-adv-h";
+    h.id = "gf-adv-h";
     h.textContent = title;
     const x = doc.createElement("button");
     x.type = "button";
-    x.className = "fe-x";
+    x.className = "gf-x";
     x.setAttribute("aria-label", t.close);
     x.textContent = "×";
     const ol = doc.createElement("ol");
@@ -386,12 +386,12 @@ export function mountBoost(o: BoostOpts): { destroy(): void } | null {
         btn.setAttribute("aria-label", `${fill(t.adventDay, { day: String(i + 1) })}. ${fill(t.adventLocked, { date: dateFmt(day) })}`);
       } else {
         btn.setAttribute("aria-label", fill(t.adventDay, { day: String(i + 1) }));
-        if (i === today) btn.classList.add("fe-today");
-        if (opened.has(String(i))) btn.classList.add("fe-open");
+        if (i === today) btn.classList.add("gf-today");
+        if (opened.has(String(i))) btn.classList.add("gf-open");
         btn.addEventListener("click", () => {
           opened.add(String(i));
           store?.setItem(openKey, [...opened].join(","));
-          btn.classList.add("fe-open");
+          btn.classList.add("gf-open");
           show(i);
         });
       }
@@ -409,14 +409,14 @@ export function mountBoost(o: BoostOpts): { destroy(): void } | null {
     launcher.addEventListener("click", () => {
       if (native) dlg.showModal();
       else dlg.setAttribute("open", "");
-      (ol.querySelector<HTMLButtonElement>(".fe-today") ?? x).focus();
+      (ol.querySelector<HTMLButtonElement>(".gf-today") ?? x).focus();
     });
     cleanups.push(() => dlg.remove());
   }
 
   // Catch-a-deal.
   if (b.catch.on) {
-    const key = `festoon:caught:${b.catch.code}`;
+    const key = `glintfox:caught:${b.catch.code}`;
     const showCode = (focus: boolean) => {
       const n = pill();
       const span = doc.createElement("span");
@@ -441,7 +441,7 @@ export function mountBoost(o: BoostOpts): { destroy(): void } | null {
         if (gift || spawns++ > 1) return;
         gift = doc.createElement("button");
         gift.type = "button";
-        gift.className = "fe-gift fe-root";
+        gift.className = "gf-gift gf-root";
         gift.innerHTML = GIFT(p0, lit);
         gift.setAttribute("aria-label", t.catchLabel);
         gift.addEventListener("click", () => {

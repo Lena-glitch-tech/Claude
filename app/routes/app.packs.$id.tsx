@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import type { ActionFunctionArgs, LoaderFunctionArgs } from "@remix-run/node";
 import { useFetcher, useLoaderData } from "@remix-run/react";
 import { Banner, BlockStack, Card, Checkbox, InlineStack, Layout, Page, Select, Text, TextField, Tabs } from "@shopify/polaris";
-import { can, OCCASION_META, OCCASIONS, PAGE_TYPES, parsePack, planIssues, STYLES, OCCASION_DEFAULTS, type Pack, type PageType, type PlanIssue } from "@festoon/core";
+import { can, OCCASION_META, OCCASIONS, PAGE_TYPES, parsePack, planIssues, STYLES, OCCASION_DEFAULTS, type Pack, type PageType, type PlanIssue } from "@glintfox/core";
 import { authenticate } from "../shopify.server";
 import { loadShop, updateConfig } from "../lib/shop.server";
 import { getBilling } from "../lib/billing.server";
@@ -76,7 +76,7 @@ export default function Editor() {
       primaryAction={{ content: data.isActive ? tr("common.save") : tr("pack.saveLive"), loading: fetcher.state !== "idle", disabled: !dirty && data.isActive, onAction: () => save(!data.isActive) }}
       secondaryActions={[
         { content: tr("common.save"), disabled: !dirty, onAction: () => save(false) },
-        { content: tr("common.viewOnStore"), url: `https://${data.shop}/?festoon_preview=${pack.id}`, target: "_blank" },
+        { content: tr("common.viewOnStore"), url: `https://${data.shop}/?glintfox_preview=${pack.id}`, target: "_blank" },
         { content: tr("common.delete"), destructive: true, onAction: () => confirm(tr("pack.deleteConfirm")) && fetcher.submit({ intent: "delete" }, { method: "post", encType: "application/json" }) },
       ]}
     >

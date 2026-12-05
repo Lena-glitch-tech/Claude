@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type DragEvent } from "react";
 import { Banner, BlockStack, Button, ButtonGroup, InlineStack, Select, Spinner, Text } from "@shopify/polaris";
-import type { A11ySettings, Corner, Pack } from "@festoon/core";
+import type { A11ySettings, Corner, Pack } from "@glintfox/core";
 import { useI18n, type MsgKey } from "../i18n";
 
 type Chip = "header" | "corner" | "hero" | "ribbon" | "bar";
@@ -141,8 +141,8 @@ export function PlacementEditor({ pack, onChange, a11y, poweredBy }: PlacementEd
   useEffect(() => {
     const onMsg = (e: MessageEvent) => {
       if (e.source !== frame.current?.contentWindow) return;
-      if (e.data?.type === "festoon:ready") setReady(true);
-      if (e.data?.type === "festoon:geometry") setGeo(e.data as Geometry);
+      if (e.data?.type === "glintfox:ready") setReady(true);
+      if (e.data?.type === "glintfox:geometry") setGeo(e.data as Geometry);
     };
     addEventListener("message", onMsg);
     return () => removeEventListener("message", onMsg);
@@ -150,7 +150,7 @@ export function PlacementEditor({ pack, onChange, a11y, poweredBy }: PlacementEd
 
   const render = useCallback(() => {
     frame.current?.contentWindow?.postMessage(
-      { type: "festoon:render", pack, a11y, poweredBy, textures: { pine: `${location.origin}/festoon/festoon-pine.png`, bokeh: `${location.origin}/festoon/festoon-bokeh.png` } },
+      { type: "glintfox:render", pack, a11y, poweredBy, textures: { pine: `${location.origin}/glintfox/glintfox-pine.png`, bokeh: `${location.origin}/glintfox/glintfox-bokeh.png` } },
       "*",
     );
   }, [pack, a11y, poweredBy]);

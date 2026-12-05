@@ -1,9 +1,9 @@
-import { defaultConfig, parseDraft, type FestoonConfig } from "@festoon/core";
+import { defaultConfig, parseDraft, type GlintfoxConfig } from "@glintfox/core";
 import prisma from "../db.server";
 
 export interface ShopRecord {
   shop: string;
-  config: FestoonConfig;
+  config: GlintfoxConfig;
   timezone: string;
   publishedAt: Date | null;
   publishedHash: string | null;
@@ -25,7 +25,7 @@ export async function loadShop(shop: string): Promise<ShopRecord> {
 }
 
 /** Normalises and stores the draft. Returns what was stored plus any warnings. */
-export async function saveConfig(shop: string, input: unknown): Promise<{ config: FestoonConfig; warnings: string[] }> {
+export async function saveConfig(shop: string, input: unknown): Promise<{ config: GlintfoxConfig; warnings: string[] }> {
   const warnings: string[] = [];
   const config = parseDraft(input, warnings);
   await prisma.shop.upsert({
@@ -37,7 +37,7 @@ export async function saveConfig(shop: string, input: unknown): Promise<{ config
 }
 
 /** Applies `fn` to the current draft and saves it. */
-export async function updateConfig(shop: string, fn: (cfg: FestoonConfig) => void | FestoonConfig): Promise<FestoonConfig> {
+export async function updateConfig(shop: string, fn: (cfg: GlintfoxConfig) => void | GlintfoxConfig): Promise<GlintfoxConfig> {
   const { config } = await loadShop(shop);
   const next = fn(config) ?? config;
   return (await saveConfig(shop, next)).config;

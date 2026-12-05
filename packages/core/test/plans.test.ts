@@ -10,13 +10,13 @@ import {
   planAt,
   planViolations,
   seasonPassExpiry,
-  type FestoonConfig,
+  type GlintfoxConfig,
 } from "../src";
 
 const DAY = 864e5;
 const now = Date.parse("2026-12-03T00:00:00Z");
 
-function paidConfig(): FestoonConfig {
+function paidConfig(): GlintfoxConfig {
   const cfg = defaultConfig();
   cfg.enabled = true;
   cfg.poweredBy = false;

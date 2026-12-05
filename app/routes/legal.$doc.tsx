@@ -7,11 +7,11 @@ import { LegalLayout } from "../components/LegalLayout";
 export const loader = ({ params }: LoaderFunctionArgs) => {
   const doc = legalDoc(params.doc ?? "");
   if (!doc) throw new Response("Not found", { status: 404 });
-  if (doc.missing.length) console.warn(`[festoon] legal/${doc.id}: set ${doc.missing.join(", ")}`);
+  if (doc.missing.length) console.warn(`[glintfox] legal/${doc.id}: set ${doc.missing.join(", ")}`);
   return { ...doc, nav: Object.entries(LEGAL_DOCS).map(([id, d]) => ({ id, title: d.title })) };
 };
 
-export const meta: MetaFunction<typeof loader> = ({ data }) => [{ title: data ? `${data.title} · Festoon` : "Festoon" }, { name: "robots", content: "index,follow" }];
+export const meta: MetaFunction<typeof loader> = ({ data }) => [{ title: data ? `${data.title} · Glintfox` : "Glintfox" }, { name: "robots", content: "index,follow" }];
 
 export const headers: HeadersFunction = () => ({ "Cache-Control": "public, max-age=600" });
 

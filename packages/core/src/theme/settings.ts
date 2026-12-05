@@ -87,11 +87,11 @@ export function suggestPalette(settingsDataText: string): PaletteSuggestion | nu
 }
 
 /**
- * Whether the Festoon app embed is switched on in the theme. The theme editor
+ * Whether the Glintfox app embed is switched on in the theme. The theme editor
  * stores app embeds under `current.blocks` with a type like
- * "shopify://apps/<app>/blocks/festoon-embed/<uuid>".
+ * "shopify://apps/<app>/blocks/glintfox-embed/<uuid>".
  */
-export function isEmbedEnabled(settingsDataText: string, blockHandle = "festoon-embed"): boolean {
+export function isEmbedEnabled(settingsDataText: string, blockHandle = "glintfox-embed"): boolean {
   const data = parseSettingsData(settingsDataText);
   if (!data) return false;
   const blocks = (currentSettings(data).blocks ?? {}) as Record<string, { type?: string; disabled?: boolean }>;
@@ -100,8 +100,8 @@ export function isEmbedEnabled(settingsDataText: string, blockHandle = "festoon-
   );
 }
 
-/** Theme editor deep link that opens App embeds with Festoon pre-selected. */
-export function embedDeepLink(shop: string, apiKey: string, blockHandle = "festoon-embed"): string {
+/** Theme editor deep link that opens App embeds with Glintfox pre-selected. */
+export function embedDeepLink(shop: string, apiKey: string, blockHandle = "glintfox-embed"): string {
   const store = shop.replace(/\.myshopify\.com$/, "");
   return `https://admin.shopify.com/store/${store}/themes/current/editor?context=apps&activateAppId=${apiKey}/${blockHandle}`;
 }

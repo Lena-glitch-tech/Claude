@@ -1,5 +1,5 @@
 import { BlockStack, Card, Text, TextField } from "@shopify/polaris";
-import { withDefaultTranslations, type Pack } from "@festoon/core";
+import { withDefaultTranslations, type Pack } from "@glintfox/core";
 import { useI18n } from "../i18n";
 
 /** "pt-BR" → "pt", "de" → "de": the key the storefront looks up first after the full tag. */
@@ -7,7 +7,7 @@ const key = (tag: string) => tag.toLowerCase().split("-")[0];
 
 /**
  * Per-language ribbon and badge text for stores that sell in several
- * languages. Empty fields fall back to Festoon's automatic translation (for
+ * languages. Empty fields fall back to Glintfox's automatic translation (for
  * default texts) or to the main text.
  */
 export function TranslationsCard({ pack, languages, onChange }: { pack: Pack; languages: string[]; onChange(p: Pack): void }) {

@@ -1,5 +1,5 @@
 import { OCCASION_META } from "../occasions";
-import { OCCASIONS, STYLES, type FestoonConfig } from "../types";
+import { OCCASIONS, STYLES, type GlintfoxConfig } from "../types";
 import { defaultElements } from "./defaults";
 import { parseConfig, type ParseDefaults } from "./parse";
 import { parseBoost } from "../boost";
@@ -13,4 +13,4 @@ export const OCCASION_DEFAULTS: ParseDefaults = {
 };
 
 /** parseConfig with occasion-aware defaults: use for admin drafts. */
-export const parseDraft = (input: unknown, warnings?: string[]): FestoonConfig => parseConfig(input, warnings, OCCASION_DEFAULTS);
+export const parseDraft = (input: unknown, warnings?: string[]): GlintfoxConfig => parseConfig(input, warnings, OCCASION_DEFAULTS);

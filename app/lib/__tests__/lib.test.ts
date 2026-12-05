@@ -27,7 +27,7 @@ describe("badges", () => {
 });
 
 describe("storefront snapshot", () => {
-  const bridge = "https://app.example/festoon/festoon-preview.js";
+  const bridge = "https://app.example/glintfox/glintfox-preview.js";
   it("strips scripts, handlers and CSP, and injects base + bridge", () => {
     const html = `<html><head><meta http-equiv="Content-Security-Policy" content="x"><base href="/x"><script>alert(1)</script></head><body onload="evil()"><img src=a.png onerror='x()'><script type="module" src="/t.js"></script ></body></html>`;
     const out = sanitizeStorefrontHtml(html, "https://shop.example/", bridge);

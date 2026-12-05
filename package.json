@@ -1,12 +1,12 @@
 {
-  "name": "festoon",
+  "name": "glintfox",
   "private": true,
   "version": "0.1.0",
   "type": "module",
   "description": "Seasonal, holiday and sale-event storefront decorations for Shopify, rendered only through a theme app extension.",
   "workspaces": [
     "packages/*",
-    "extensions/festoon-pixel"
+    "extensions/glintfox-pixel"
   ],
   "scripts": {
     "build": "npm run build:runtime && remix vite:build",

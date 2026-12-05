@@ -50,11 +50,11 @@ export function countdown(doc: Document, endsAt: string, now: () => number, onEn
   const end = Date.parse(endsAt);
   if (!Number.isFinite(end) || end <= now()) return null;
   const node = doc.createElement("span");
-  node.className = "fe-cd";
+  node.className = "gf-cd";
   const vis = doc.createElement("span");
   vis.setAttribute("aria-hidden", "true");
   const sr = doc.createElement("span");
-  sr.className = "fe-sr";
+  sr.className = "gf-sr";
   sr.setAttribute("role", "timer");
   sr.setAttribute("aria-atomic", "true");
   node.append(vis, sr);

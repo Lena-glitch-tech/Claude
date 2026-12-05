@@ -6,7 +6,7 @@ const ALL = "particles,header,corners,hero,ribbon,badges";
 declare global {
   interface Window {
     __cls: number;
-    Festoon: { scene: { field?: { running: boolean; count: number }; staticMode: boolean; refresh(): void } | null };
+    Glintfox: { scene: { field?: { running: boolean; count: number }; staticMode: boolean; refresh(): void } | null };
   }
 }
 
@@ -20,7 +20,7 @@ async function open(page: Page, path: string, errors: string[] = []) {
     }).observe({ type: "layout-shift", buffered: true });
   });
   await page.goto(path);
-  await page.waitForSelector(".fe-fx", { state: "attached" });
+  await page.waitForSelector(".gf-fx", { state: "attached" });
   await page.waitForTimeout(600);
 }
 
@@ -43,9 +43,9 @@ for (const theme of THEMES) {
       const errors: string[] = [];
       await open(page, `/${theme}.html?pack=christmas-luxe&els=${ALL}`, errors);
       expect(errors).toEqual([]);
-      await expect(page.locator(".fe-fx canvas")).toHaveCount(1);
+      await expect(page.locator(".gf-fx canvas")).toHaveCount(1);
       // Decor layers never take pointer events.
-      const pe = await page.evaluate(() => [...document.querySelectorAll(".fe-fx, .fe-pg")].map((n) => getComputedStyle(n).pointerEvents));
+      const pe = await page.evaluate(() => [...document.querySelectorAll(".gf-fx, .gf-pg")].map((n) => getComputedStyle(n).pointerEvents));
       expect(pe.every((v) => v === "none")).toBe(true);
       for (const sel of [".header__icon--cart", ".header__menu-item", "button[name=add]", ".shopify-payment-button__button"]) {
         expect((await clickable(page, sel)).every(Boolean), `${sel} is covered`).toBe(true);
@@ -68,9 +68,9 @@ test("cart icon stays clickable with every style", async ({ page }) => {
 test("prefers-reduced-motion renders still decor with no animation loop", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await open(page, `/dawn-index.html?pack=christmas-flat&els=${ALL}&mobile-all`);
-  const s = await page.evaluate(() => ({ static: window.Festoon.scene?.staticMode, running: window.Festoon.scene?.field?.running ?? false }));
+  const s = await page.evaluate(() => ({ static: window.Glintfox.scene?.staticMode, running: window.Glintfox.scene?.field?.running ?? false }));
   expect(s).toEqual({ static: true, running: false });
-  await expect(page.locator(".fe-hd")).toBeVisible();
+  await expect(page.locator(".gf-hd")).toBeVisible();
 });
 
 test("pause control stops animation and persists", async ({ page }) => {
@@ -78,9 +78,9 @@ test("pause control stops animation and persists", async ({ page }) => {
   const pause = page.getByRole("button", { name: "Pause decorations" });
   await expect(pause).toBeVisible();
   await pause.click();
-  expect(await page.evaluate(() => window.Festoon.scene?.field?.running)).toBe(false);
+  expect(await page.evaluate(() => window.Glintfox.scene?.field?.running)).toBe(false);
   await page.reload();
-  await page.waitForSelector(".fe-fx", { state: "attached" });
+  await page.waitForSelector(".gf-fx", { state: "attached" });
   await expect(page.getByRole("button", { name: "Play decorations" })).toHaveAttribute("aria-pressed", "true");
 });
 
@@ -90,11 +90,11 @@ test("decor hides while the cart drawer is open", async ({ page }) => {
     document.querySelector("cart-drawer")!.classList.add("active");
     document.body.classList.add("overflow-hidden");
   });
-  await expect(page.locator(".fe-fx")).toHaveClass(/fe-hide/);
-  expect(await page.evaluate(() => window.Festoon.scene?.field?.running)).toBe(false);
+  await expect(page.locator(".gf-fx")).toHaveClass(/gf-hide/);
+  expect(await page.evaluate(() => window.Glintfox.scene?.field?.running)).toBe(false);
   expect(await clickable(page, "#checkout")).toEqual([true]);
   await page.locator(".drawer__close").click();
-  await expect(page.locator(".fe-fx")).not.toHaveClass(/fe-hide/);
+  await expect(page.locator(".gf-fx")).not.toHaveClass(/gf-hide/);
 });
 
 test("countdown is announced as a timer and the code can be copied", async ({ page, context, browserName }) => {
@@ -119,10 +119,10 @@ test("shoppers see controls, promo text and the countdown in their language", as
   await expect(page.getByRole("button", { name: "Rabattcode HOLIDAY20 kopieren" })).toBeVisible();
 });
 
-test("?festoon=off disables everything", async ({ page }) => {
-  await page.goto(`/dawn-index.html?pack=christmas-luxe&els=${ALL}&festoon=off`);
+test("?glintfox=off disables everything", async ({ page }) => {
+  await page.goto(`/dawn-index.html?pack=christmas-luxe&els=${ALL}&glintfox=off`);
   await page.waitForTimeout(800);
-  await expect(page.locator(".fe-fx")).toHaveCount(0);
+  await expect(page.locator(".gf-fx")).toHaveCount(0);
 });
 
 test("decor never lowers text contrast below AA", async ({ page }) => {
@@ -131,7 +131,7 @@ test("decor never lowers text contrast below AA", async ({ page }) => {
   await open(page, `/dawn-index.html?pack=christmas-flat&els=particles`);
   await page.waitForTimeout(1500);
   const alpha = await page.evaluate(() => {
-    const c = document.querySelector<HTMLCanvasElement>(".fe-fx canvas")!;
+    const c = document.querySelector<HTMLCanvasElement>(".gf-fx canvas")!;
     const g = c.getContext("2d")!;
     const k = c.width / c.getBoundingClientRect().width;
     let max = 0;

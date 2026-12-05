@@ -1,0 +1,52 @@
+{
+  "embed": {
+    "name": "Glintfox-dekorationer",
+    "enabled": {
+      "label": "Vis dekorationer",
+      "info": "Hovedafbryder. Vælg pakker, tidsplan og placering i Glintfox-appen."
+    }
+  },
+  "countdown": {
+    "name": "Glintfox-nedtællingsbjælke",
+    "message": {
+      "label": "Besked",
+      "default": "Juleudsalg – 20 % på alt"
+    },
+    "ends_at": {
+      "label": "Slutter",
+      "info": "ISO-dato og -tidspunkt med tidszone, f.eks. 2026-12-24T23:59:00+01:00. Lad feltet være tomt for ingen nedtælling."
+    },
+    "code": {
+      "label": "Rabatkode"
+    },
+    "link": {
+      "label": "Link"
+    },
+    "link_label": {
+      "label": "Linktekst",
+      "default": "Køb nu"
+    },
+    "text": {
+      "info": "Hold et kontrastforhold på mindst 4,5:1 til baggrunden."
+    }
+  },
+  "common": {
+    "background": "Baggrund",
+    "text": "Tekst"
+  },
+  "badge": {
+    "name": "Glintfox-mærkat",
+    "mode": {
+      "label": "Vis",
+      "discount": "Rabat ud fra sammenligningsprisen",
+      "custom": "Egen etiket"
+    },
+    "label": {
+      "default": "Højtidsfavorit"
+    }
+  },
+  "hero": {
+    "name": "Glintfox-heroramme",
+    "content": "Glintfox tegner en festlig ramme om denne sektion, mens en pakke med herorammen er aktiv."
+  }
+}

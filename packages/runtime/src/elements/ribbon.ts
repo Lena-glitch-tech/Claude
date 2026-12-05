@@ -1,4 +1,4 @@
-import { readableOn, type RibbonEl } from "@festoon/core";
+import { readableOn, type RibbonEl } from "@glintfox/core";
 import { intersects } from "../safezones";
 import { countdown, type Countdown } from "./countdown";
 import { el, type Mounted, type SceneCtx, at } from "./types";
@@ -12,13 +12,13 @@ import { tx, UI } from "../i18n";
 export function mountRibbon(s: SceneCtx, cfg: RibbonEl): Mounted {
   const bg = s.pack.palette[0];
   const fg = readableOn(bg);
-  const styleCls = `fe-s-${s.pack.style}`;
+  const styleCls = `gf-s-${s.pack.style}`;
   let cd: Countdown | null = null;
-  const key = `festoon:bar:${s.pack.id}`;
+  const key = `glintfox:bar:${s.pack.id}`;
 
   if (cfg.kind === "bar") {
     if (s.storage?.getItem(key) === "1") return { update() {}, destroy() {} };
-    const bar = el(s.doc, "div", `fe-bar ${styleCls}`, s.ui);
+    const bar = el(s.doc, "div", `gf-bar ${styleCls}`, s.ui);
     bar.setAttribute("role", "region");
     bar.setAttribute("aria-label", UI.promo);
     bar.style.background = bg;
@@ -30,11 +30,11 @@ export function mountRibbon(s: SceneCtx, cfg: RibbonEl): Mounted {
       if (cd) bar.appendChild(cd.node);
     }
     if (cfg.code) {
-      const btn = el(s.doc, "button", "fe-code", bar);
+      const btn = el(s.doc, "button", "gf-code", bar);
       btn.type = "button";
       btn.textContent = cfg.code;
       btn.setAttribute("aria-label", tx("copy", cfg.code));
-      const status = el(s.doc, "span", "fe-sr", bar);
+      const status = el(s.doc, "span", "gf-sr", bar);
       status.setAttribute("role", "status");
       btn.addEventListener("click", async () => {
         let ok = false;
@@ -62,7 +62,7 @@ export function mountRibbon(s: SceneCtx, cfg: RibbonEl): Mounted {
       a.href = cfg.link;
       a.textContent = UI.shop;
     }
-    const close = el(s.doc, "button", "fe-x", bar);
+    const close = el(s.doc, "button", "gf-x", bar);
     close.type = "button";
     close.setAttribute("aria-label", UI.dismiss);
     close.textContent = "×";
@@ -90,7 +90,7 @@ export function mountRibbon(s: SceneCtx, cfg: RibbonEl): Mounted {
   }
 
   // Corner ribbon under the header, on the left or right.
-  const host = el(s.doc, "div", `fe-rb ${styleCls}${cfg.corner === "tr" ? " fe-r" : ""}`, s.pg);
+  const host = el(s.doc, "div", `gf-rb ${styleCls}${cfg.corner === "tr" ? " gf-r" : ""}`, s.pg);
   const band = el(s.doc, "div", "", host);
   band.style.background = bg;
   band.style.color = fg;

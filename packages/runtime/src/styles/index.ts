@@ -1,4 +1,4 @@
-import type { Style } from "@festoon/core";
+import type { Style } from "@glintfox/core";
 import { MOTIFS } from "../art/motifs";
 import { addArt } from "../art/registry";
 import cartoon from "./cartoon";

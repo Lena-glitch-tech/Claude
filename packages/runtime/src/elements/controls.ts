@@ -22,7 +22,7 @@ export interface ControlsOpts {
 export function fixedTopAt(doc: Document, x: number, y: number): number | null {
   let top: number | null = null;
   for (const n of doc.elementsFromPoint?.(x, y) ?? []) {
-    if ((n as HTMLElement).closest?.(".fe-root") || n === doc.body || n === doc.documentElement) continue;
+    if ((n as HTMLElement).closest?.(".gf-root") || n === doc.body || n === doc.documentElement) continue;
     for (let e: Element | null = n; e && e !== doc.body; e = e.parentElement) {
       const pos = getComputedStyle(e).position;
       if (pos === "fixed" || pos === "sticky") {
@@ -37,10 +37,10 @@ export function fixedTopAt(doc: Document, x: number, y: number): number | null {
 
 /** Bottom-left control cluster: pause/play (WCAG 2.2.2), opt-in sound, "Powered by". */
 export function mountControls(s: SceneCtx, o: ControlsOpts): { destroy(): void; update(): void } {
-  const wrap = el(s.doc, "div", "fe-ctl", s.ui);
+  const wrap = el(s.doc, "div", "gf-ctl", s.ui);
   let chimes: Chimes | null = null;
   if (o.pause) {
-    const b = el(s.doc, "button", "fe-btn", wrap);
+    const b = el(s.doc, "button", "gf-btn", wrap);
     b.type = "button";
     let paused = o.paused;
     const sync = () => {
@@ -57,7 +57,7 @@ export function mountControls(s: SceneCtx, o: ControlsOpts): { destroy(): void; 
     });
   }
   if (o.sound.on) {
-    const b = el(s.doc, "button", "fe-btn", wrap);
+    const b = el(s.doc, "button", "gf-btn", wrap);
     b.type = "button";
     b.innerHTML = NOTE;
     b.setAttribute("aria-pressed", "false");
@@ -74,8 +74,8 @@ export function mountControls(s: SceneCtx, o: ControlsOpts): { destroy(): void; 
   // promotion (Shopify App Store requirement 5.1.4 limits app branding on the
   // storefront to standard attribution).
   if (o.poweredBy) {
-    const a = el(s.doc, "span", "fe-credit", wrap);
-    a.textContent = "✦ Festoon";
+    const a = el(s.doc, "span", "gf-credit", wrap);
+    a.textContent = "✦ Glintfox";
     a.setAttribute("aria-hidden", "true");
   }
   if (!wrap.childElementCount) wrap.remove();

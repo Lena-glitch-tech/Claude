@@ -29,7 +29,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
       await pruneUplift();
     }
   } catch (e) {
-    console.warn("[festoon] uplift hit not recorded", (e as Error).message);
+    console.warn("[glintfox] uplift hit not recorded", (e as Error).message);
   }
   return new Response(null, { status: 204, headers: CORS });
 };

@@ -1,7 +1,7 @@
 /**
  * Storefront snapshot for the placement editor. Shopify storefronts refuse to
  * be framed by other origins, so we fetch the public HTML server-side, strip
- * the theme's scripts (and any live Festoon embed), and hand it to the admin
+ * the theme's scripts (and any live Glintfox embed), and hand it to the admin
  * which renders it with `srcDoc` in a sandboxed iframe. Password-protected
  * stores fall back to a built-in demo storefront.
  */
@@ -28,7 +28,7 @@ export async function storefrontSnapshot(shopDomain: string, path: string, bridg
   const safePath = path.startsWith("/") && !path.startsWith("//") ? path : "/";
   const url = `https://${shopDomain}${safePath}`;
   try {
-    const res = await fetcher(url, { headers: { "user-agent": "Festoon-Preview/1.0", accept: "text/html" }, redirect: "follow", signal: AbortSignal.timeout(8000) });
+    const res = await fetcher(url, { headers: { "user-agent": "Glintfox-Preview/1.0", accept: "text/html" }, redirect: "follow", signal: AbortSignal.timeout(8000) });
     const finalPath = new URL(res.url || url).pathname;
     if (finalPath.startsWith("/password")) return { html: mock(bridgeSrc), mock: true, reason: "password" };
     if (!res.ok) return { html: mock(bridgeSrc), mock: true, reason: "error" };

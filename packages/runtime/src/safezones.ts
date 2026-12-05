@@ -24,7 +24,7 @@ export const SAFE_SELECTORS = [
   ".site-header__icons",
   ".site-nav",
   ".localization-form",
-  "[data-festoon-safe]",
+  "[data-glintfox-safe]",
 ].join(",");
 
 /** Elements that mean a drawer or modal is open; decor hides while any is rendered. */
@@ -64,7 +64,7 @@ export function collectSafeBoxes(root: ParentNode = document, extra = "", limit 
   const nodes = root.querySelectorAll<HTMLElement>(extra ? `${SAFE_SELECTORS},${extra}` : SAFE_SELECTORS);
   for (let i = 0; i < nodes.length && out.length < limit; i++) {
     const n = nodes[i];
-    if (n.closest(".fe-root")) continue;
+    if (n.closest(".gf-root")) continue;
     const r = n.getBoundingClientRect();
     if (r.width < 2 || r.height < 2 || r.bottom < -vh || r.top > vh * 2) continue;
     out.push({ x: r.left - PAD, y: r.top - PAD, w: r.width + PAD * 2, h: r.height + PAD * 2 });
@@ -83,7 +83,7 @@ export function isOverlayOpen(doc: Document = document): boolean {
   const list = doc.querySelectorAll<HTMLElement>(OVERLAY_SELECTORS);
   for (let i = 0; i < list.length; i++) {
     const el = list[i];
-    if (el.closest(".fe-root")) continue;
+    if (el.closest(".gf-root")) continue;
     if (el === doc.body || el === doc.documentElement || el.getClientRects().length) return true;
   }
   return false;

@@ -1,0 +1,52 @@
+{
+  "embed": {
+    "name": "Dekorace Glintfox",
+    "enabled": {
+      "label": "Zobrazit dekorace",
+      "info": "Hlavní vypínač. Balíčky, plán a umístění vyberete v aplikaci Glintfox."
+    }
+  },
+  "countdown": {
+    "name": "Lišta odpočtu Glintfox",
+    "message": {
+      "label": "Zpráva",
+      "default": "Sváteční výprodej – 20 % na vše"
+    },
+    "ends_at": {
+      "label": "Končí",
+      "info": "Datum a čas ve formátu ISO s časovým pásmem, např. 2026-12-24T23:59:00+01:00. Ponechte prázdné, pokud odpočet nechcete."
+    },
+    "code": {
+      "label": "Slevový kód"
+    },
+    "link": {
+      "label": "Odkaz"
+    },
+    "link_label": {
+      "label": "Text odkazu",
+      "default": "Nakupovat"
+    },
+    "text": {
+      "info": "Udržujte kontrastní poměr vůči pozadí alespoň 4,5:1."
+    }
+  },
+  "common": {
+    "background": "Pozadí",
+    "text": "Text"
+  },
+  "badge": {
+    "name": "Štítek Glintfox",
+    "mode": {
+      "label": "Zobrazit",
+      "discount": "Sleva z porovnávací ceny",
+      "custom": "Vlastní štítek"
+    },
+    "label": {
+      "default": "Sváteční tip"
+    }
+  },
+  "hero": {
+    "name": "Rámeček banneru Glintfox",
+    "content": "Glintfox kreslí kolem této sekce sváteční rámeček, dokud je aktivní balíček s rámečkem banneru."
+  }
+}

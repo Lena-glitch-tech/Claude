@@ -1,4 +1,4 @@
-import type { FestoonConfig, Pack, ScheduleEntry } from "../types";
+import type { GlintfoxConfig, Pack, ScheduleEntry } from "../types";
 import { formatWall, parseWall, wallToUtc } from "./tz";
 
 export interface Window {
@@ -60,7 +60,7 @@ export interface Resolution {
  * Decides which pack (if any) a shopper should see right now.
  * An active schedule entry always beats the manually chosen pack.
  */
-export function resolveActivePack(config: FestoonConfig, now: number, country = ""): Resolution | null {
+export function resolveActivePack(config: GlintfoxConfig, now: number, country = ""): Resolution | null {
   if (!config.enabled) return null;
   const byId = new Map(config.packs.map((p) => [p.id, p]));
   const active = config.schedule

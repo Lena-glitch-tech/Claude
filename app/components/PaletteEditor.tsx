@@ -1,5 +1,5 @@
 import { BlockStack, Button, InlineStack, Text } from "@shopify/polaris";
-import { contrast, normalizeHex } from "@festoon/core";
+import { contrast, normalizeHex } from "@glintfox/core";
 
 const LABELS: MsgKey[] = ["palette.primary", "palette.secondary", "palette.accent", "palette.light", "palette.extra"];
 

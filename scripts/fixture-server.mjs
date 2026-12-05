@@ -1,9 +1,9 @@
 // Local storefront fixture server for e2e tests, Lighthouse and visual review.
-// Serves tests/fixtures/themes/*.html with the Festoon app embed injected
-// exactly as blocks/festoon-embed.liquid would render it.
+// Serves tests/fixtures/themes/*.html with the Glintfox app embed injected
+// exactly as blocks/glintfox-embed.liquid would render it.
 //
 //   node scripts/fixture-server.mjs [port]
-//   http://localhost:4173/dawn-index.html                       no Festoon (baseline)
+//   http://localhost:4173/dawn-index.html                       no Glintfox (baseline)
 //   http://localhost:4173/dawn-index.html?pack=christmas-classic  default Christmas pack
 //   ...&els=particles,header,corners,hero,ribbon,badges         choose elements
 //   ...&motion=static  &perf=saver  &country=IN  &cfg=<base64 JSON config>
@@ -15,7 +15,7 @@ import { dirname, extname, join, normalize } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const repo = join(dirname(fileURLToPath(import.meta.url)), "..");
-const cacheDir = join(repo, "node_modules/.cache/festoon");
+const cacheDir = join(repo, "node_modules/.cache/glintfox");
 mkdirSync(cacheDir, { recursive: true });
 const coreFile = join(cacheDir, "core.mjs");
 await build({ entryPoints: [join(repo, "packages/core/src/index.ts")], bundle: true, format: "esm", platform: "neutral", outfile: coreFile, logLevel: "silent" });
@@ -65,9 +65,9 @@ function fixtureBoost(on) {
 /** The storefront strings Liquid's `| t` would put in ctx.i for this language. */
 function uiStrings(lang) {
   const base = lang.split("-")[0];
-  const file = [lang, base].map((l) => join(repo, `extensions/festoon-theme/locales/${l}.json`)).find((f) => existsSync(f));
+  const file = [lang, base].map((l) => join(repo, `extensions/glintfox-theme/locales/${l}.json`)).find((f) => existsSync(f));
   if (!file) return {};
-  const ui = JSON.parse(readFileSync(file, "utf8")).festoon.ui;
+  const ui = JSON.parse(readFileSync(file, "utf8")).glintfox.ui;
   return Object.fromEntries(Object.entries(ui).map(([k, v]) => [k.replace(/_(\w)/g, (_, c) => c.toUpperCase()), v]));
 }
 
@@ -81,9 +81,9 @@ function embed(q, file) {
       p: template === "product" ? "/products/wool-scarf" : "/",
       c: q.get("country") || "US",
       d: false,
-      b: "/assets/festoon.js",
+      b: "/assets/glintfox.js",
       ...(q.get("lang") ? { l: q.get("lang"), i: uiStrings(q.get("lang")) } : {}),
-      x: { pine: "/assets/festoon-pine.png", bokeh: "/assets/festoon-bokeh.png" },
+      x: { pine: "/assets/glintfox-pine.png", bokeh: "/assets/glintfox-bokeh.png" },
     },
   };
   // Mirrors Shopify's json filter: escape "<" so the payload cannot close the script tag.
@@ -91,8 +91,8 @@ function embed(q, file) {
   const cart = q.get("cart") ? `<script>document.cookie="fixture_cart=${Number(q.get("cart")) || 0};path=/"</script>` : "";
   const json = JSON.stringify(data).replace(/</g, "\\u003c");
   // Same idle loader as the Liquid embed.
-  const loader = `(function(){function l(){var s=document.createElement("script");s.src="/assets/festoon.js";s.async=true;document.head.appendChild(s)}function i(){"requestIdleCallback"in window?requestIdleCallback(l,{timeout:3000}):setTimeout(l,200)}document.readyState==="complete"?i():addEventListener("load",i,{once:true})})()`;
-  return `${cart}<script type="application/json" id="festoon-data">${json}</script><script>${loader}</script>`;
+  const loader = `(function(){function l(){var s=document.createElement("script");s.src="/assets/glintfox.js";s.async=true;document.head.appendChild(s)}function i(){"requestIdleCallback"in window?requestIdleCallback(l,{timeout:3000}):setTimeout(l,200)}document.readyState==="complete"?i():addEventListener("load",i,{once:true})})()`;
+  return `${cart}<script type="application/json" id="glintfox-data">${json}</script><script>${loader}</script>`;
 }
 
 export function start(port = 4173) {
@@ -105,16 +105,16 @@ export function start(port = 4173) {
       return;
     }
     let file;
-    if (url.pathname.startsWith("/assets/")) file = join(repo, "extensions/festoon-theme", normalize(url.pathname));
+    if (url.pathname.startsWith("/assets/")) file = join(repo, "extensions/glintfox-theme", normalize(url.pathname));
     else if (url.pathname.startsWith("/fixtures/")) file = join(repo, "tests", normalize(url.pathname));
-    else if (url.pathname.startsWith("/festoon/")) file = join(repo, "public", normalize(url.pathname));
+    else if (url.pathname.startsWith("/glintfox/")) file = join(repo, "public", normalize(url.pathname));
     else file = join(repo, "tests/fixtures/themes", normalize(url.pathname === "/" ? "/dawn-index.html" : url.pathname));
     if (!file.startsWith(repo) || !existsSync(file)) {
       res.writeHead(404).end("not found");
       return;
     }
     let body = readFileSync(file);
-    if (extname(file) === ".html") body = Buffer.from(body.toString().replace("<!--FESTOON-->", embed(url.searchParams, file)));
+    if (extname(file) === ".html") body = Buffer.from(body.toString().replace("<!--GLINTFOX-->", embed(url.searchParams, file)));
     res.writeHead(200, { "content-type": TYPES[extname(file)] ?? "application/octet-stream", "cache-control": "no-cache" });
     res.end(body);
   });

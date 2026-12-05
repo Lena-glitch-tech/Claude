@@ -1,0 +1,76 @@
+{%- comment -%}
+  Glintfox app embed. Everything Glintfox shows on the storefront comes from
+  here: switch the embed off (or uninstall the app) and it is all gone.
+  Config is read from the app-owned metafield, so there is no extra request.
+{%- endcomment -%}
+{%- liquid
+  assign glintfox_cfg = app.metafields.glintfox.config
+  assign glintfox_country = localization.country.iso_code | default: ''
+-%}
+{%- if block.settings.enabled and glintfox_cfg != blank -%}
+  <script type="application/json" id="glintfox-data">
+    {
+      "cfg": {{ glintfox_cfg.value | json }},
+      "ctx": {
+        "t": {{ template.name | json }},
+        "p": {{ request.path | json }},
+        "c": {{ glintfox_country | json }},
+        "d": {{ request.design_mode | json }},
+        "b": {{ 'glintfox.js' | asset_url | json }},
+        "l": {{ request.locale.iso_code | json }},
+        "i": {
+          "pause": {{ 'glintfox.ui.pause' | t | json }},
+          "play": {{ 'glintfox.ui.play' | t | json }},
+          "sound": {{ 'glintfox.ui.sound' | t | json }},
+          "stop": {{ 'glintfox.ui.stop' | t | json }},
+          "promo": {{ 'glintfox.ui.promo' | t | json }},
+          "copy": {{ 'glintfox.ui.copy' | t | json }},
+          "copied": {{ 'glintfox.ui.copied' | t | json }},
+          "copiedSr": {{ 'glintfox.ui.copied_sr' | t | json }},
+          "shop": {{ 'glintfox.ui.shop' | t | json }},
+          "dismiss": {{ 'glintfox.ui.dismiss' | t | json }},
+          "ends": {{ 'glintfox.ui.ends' | t | json }},
+          "soon": {{ 'glintfox.ui.soon' | t | json }},
+          "fsAway": {{ 'glintfox.ui.fs_away' | t | json }},
+          "fsDone": {{ 'glintfox.ui.fs_done' | t | json }},
+          "fsFrom": {{ 'glintfox.ui.fs_from' | t | json }},
+          "catchLabel": {{ 'glintfox.ui.catch_label' | t | json }},
+          "catchFound": {{ 'glintfox.ui.catch_found' | t | json }},
+          "catchCode": {{ 'glintfox.ui.catch_code' | t | json }},
+          "adventTitle": {{ 'glintfox.ui.advent_title' | t | json }},
+          "adventDay": {{ 'glintfox.ui.advent_day' | t | json }},
+          "adventLocked": {{ 'glintfox.ui.advent_locked' | t | json }},
+          "adventPast": {{ 'glintfox.ui.advent_past' | t | json }},
+          "close": {{ 'glintfox.ui.close' | t | json }},
+          "deadline": {{ 'glintfox.ui.deadline' | t | json }}
+        },
+        "x": {
+          "pine": {{ 'glintfox-pine.png' | asset_url | json }},
+          "bokeh": {{ 'glintfox-bokeh.png' | asset_url | json }}
+        }
+      }
+    }
+  </script>
+  {%- comment -%}
+    Load on idle: the runtime is injected after the page's load event, so the
+    parser never discovers it and it never competes with theme CSS, fonts or
+    the LCP image.
+  {%- endcomment -%}
+  <script>(function(){function l(){var s=document.createElement("script");s.src={{ 'glintfox.js' | asset_url | json }};s.async=true;document.head.appendChild(s)}function i(){"requestIdleCallback"in window?requestIdleCallback(l,{timeout:3000}):setTimeout(l,200)}document.readyState==="complete"?i():addEventListener("load",i,{once:true})})()</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:embed.name",
+  "target": "body",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enabled",
+      "label": "t:embed.enabled.label",
+      "default": true,
+      "info": "t:embed.enabled.info"
+    }
+  ]
+}
+{% endschema %}

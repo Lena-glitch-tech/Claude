@@ -3,13 +3,13 @@
  * merchant's storefront). Renders the pack it is sent and reports where the
  * header and hero are, so the admin can draw drop zones over them.
  */
-import type { A11ySettings, Pack } from "@festoon/core";
+import type { A11ySettings, Pack } from "@glintfox/core";
 import { throttle } from "./env";
 import { Scene } from "./scene";
 import { KITS } from "./styles";
 
 interface RenderMsg {
-  type: "festoon:render";
+  type: "glintfox:render";
   pack: Pack;
   a11y: A11ySettings;
   poweredBy: boolean;
@@ -27,7 +27,7 @@ const rect = (el: Element | null | undefined) => {
 function report() {
   parent.postMessage(
     {
-      type: "festoon:geometry",
+      type: "glintfox:geometry",
       header: rect(scene?.ctx.find("header")),
       hero: rect(scene?.ctx.find("hero")),
       w: innerWidth,
@@ -38,7 +38,7 @@ function report() {
 }
 
 addEventListener("message", (e: MessageEvent<RenderMsg>) => {
-  if (e.source !== parent || e.data?.type !== "festoon:render") return;
+  if (e.source !== parent || e.data?.type !== "glintfox:render") return;
   const { pack, a11y, poweredBy, textures } = e.data;
   scene?.destroy();
   const kit = KITS[pack.style];
@@ -54,4 +54,4 @@ addEventListener("click", (e) => {
   if ((e.target as Element).closest?.("a,form button,[type=submit]")) e.preventDefault();
 }, true);
 addEventListener("submit", (e) => e.preventDefault(), true);
-parent.postMessage({ type: "festoon:ready" }, "*");
+parent.postMessage({ type: "glintfox:ready" }, "*");

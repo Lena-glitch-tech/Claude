@@ -5,7 +5,7 @@ const ink = (pal: string[]) => darken(pal[0], 0.72);
 /** Doodle: hand-drawn feel — offset fills, inky wobbly outlines. */
 export default makeKit({
   id: "doodle",
-  css: `.fe-s-doodle.fe-bd,.fe-s-doodle.fe-bar{border:2px solid currentColor;border-radius:14px 10px 16px 9px;rotate:-2deg;box-shadow:3px 3px 0 rgba(0,0,0,.25)}.fe-s-doodle.fe-bar{rotate:-1deg}`,
+  css: `.gf-s-doodle.gf-bd,.gf-s-doodle.gf-bar{border:2px solid currentColor;border-radius:14px 10px 16px 9px;rotate:-2deg;box-shadow:3px 3px 0 rgba(0,0,0,.25)}.gf-s-doodle.gf-bar{rotate:-1deg}`,
   snowVariant: 0,
   defs: (_pal, uid) =>
     `<filter id="${uid}w" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter>`,

@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { BlockStack, Button, InlineStack, Text } from "@shopify/polaris";
-import { entryWindow, wallToUtc, type Pack, type ScheduleEntry } from "@festoon/core";
+import { entryWindow, wallToUtc, type Pack, type ScheduleEntry } from "@glintfox/core";
 import { useI18n } from "../i18n";
 
 /** Month grid showing which pack runs on which day, in the shop's timezone. */

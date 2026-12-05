@@ -1,8 +1,8 @@
 # Run `shopify app config link` to connect this to your app in the Partner
 # Dashboard; it fills in client_id and the URLs.
 client_id = "REPLACE_WITH_CLIENT_ID"
-name = "Festoon"
-handle = "festoon"
+name = "Glintfox"
+handle = "glintfox"
 application_url = "https://example.com"
 embedded = true
 

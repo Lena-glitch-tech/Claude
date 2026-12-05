@@ -3,7 +3,7 @@ import { canvasPlain, clipped, color, isArea, makeKit, pathEl, K } from "./base"
 /** Paper Cut / Craft: each shape is a cut-out layer with its own soft shadow and stitched edges. */
 export default makeKit({
   id: "papercut",
-  css: `.fe-s-papercut.fe-bd,.fe-s-papercut.fe-bar,.fe-rb.fe-s-papercut>div{border-radius:4px;box-shadow:0 1px 0 rgba(0,0,0,.1),0 4px 8px rgba(0,0,0,.18);outline:1.5px dashed rgba(255,255,255,.75);outline-offset:-5px}`,
+  css: `.gf-s-papercut.gf-bd,.gf-s-papercut.gf-bar,.gf-rb.gf-s-papercut>div{border-radius:4px;box-shadow:0 1px 0 rgba(0,0,0,.1),0 4px 8px rgba(0,0,0,.18);outline:1.5px dashed rgba(255,255,255,.75);outline-offset:-5px}`,
   snowVariant: 0,
   defs: (_pal, uid) => `<filter id="${uid}s" x="-15%" y="-15%" width="140%" height="145%"><feDropShadow dx=".6" dy="1.4" stdDeviation=".9" flood-color="#3a2a1a" flood-opacity=".38"/></filter>`,
   prim(p, pal, uid, ctx) {

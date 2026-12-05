@@ -20,7 +20,7 @@ import {
   upcomingOccurrences,
   utcToWall,
   wallToUtc,
-  type FestoonConfig,
+  type GlintfoxConfig,
   type ScheduleEntry,
 } from "../src";
 
@@ -30,7 +30,7 @@ function entry(p: Partial<ScheduleEntry>): ScheduleEntry {
   return { id: "e", packId: "christmas-flat", start: "2026-12-01T00:00", end: "2026-12-27T00:00", tz: "UTC", countries: [], repeat: "none", priority: 0, ...p };
 }
 
-function config(schedule: ScheduleEntry[], activePackId: string | null = null): FestoonConfig {
+function config(schedule: ScheduleEntry[], activePackId: string | null = null): GlintfoxConfig {
   return {
     ...defaultConfig(),
     enabled: true,

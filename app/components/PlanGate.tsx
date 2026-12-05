@@ -1,5 +1,5 @@
 import { Badge, Banner } from "@shopify/polaris";
-import type { PackElements, PlanId, PlanIssue, Style } from "@festoon/core";
+import type { PackElements, PlanId, PlanIssue, Style } from "@glintfox/core";
 import { useI18n, type MsgKey } from "../i18n";
 
 const PLAN_KEYS: Record<PlanId, MsgKey> = { free: "plans.free", season: "plans.season", pro: "plans.pro" };

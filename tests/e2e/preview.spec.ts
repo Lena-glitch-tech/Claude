@@ -10,8 +10,8 @@ import { createPack } from "../../packages/core/src/index";
 test("placement preview renders a pack in a sandboxed snapshot and reports geometry", async ({ page, baseURL }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  const theme = readFileSync("tests/fixtures/themes/dawn-index.html", "utf8").replace("<!--FESTOON-->", "");
-  const snapshot = theme.replace("<head>", `<head><base href="${baseURL}/"><script src="${baseURL}/festoon/festoon-preview.js" defer></script>`);
+  const theme = readFileSync("tests/fixtures/themes/dawn-index.html", "utf8").replace("<!--GLINTFOX-->", "");
+  const snapshot = theme.replace("<head>", `<head><base href="${baseURL}/"><script src="${baseURL}/glintfox/glintfox-preview.js" defer></script>`);
   await page.setContent(`<!doctype html><body style="margin:0"><iframe id="f" sandbox="allow-scripts" style="width:1280px;height:800px;border:0"></iframe></body>`);
   const pack = createPack("halloween", "retro");
   await page.evaluate(
@@ -20,8 +20,8 @@ test("placement preview renders a pack in a sandboxed snapshot and reports geome
         const f = document.getElementById("f") as HTMLIFrameElement;
         (window as unknown as { geo: unknown[] }).geo = [];
         addEventListener("message", (e) => {
-          if (e.data?.type === "festoon:ready") f.contentWindow!.postMessage({ type: "festoon:render", pack, a11y: { pauseControl: true, textSafe: true, motion: "respect" }, poweredBy: false, textures: {} }, "*");
-          if (e.data?.type === "festoon:geometry") {
+          if (e.data?.type === "glintfox:ready") f.contentWindow!.postMessage({ type: "glintfox:render", pack, a11y: { pauseControl: true, textSafe: true, motion: "respect" }, poweredBy: false, textures: {} }, "*");
+          if (e.data?.type === "glintfox:geometry") {
             (window as unknown as { geo: unknown[] }).geo.push(e.data);
             resolve();
           }
@@ -35,7 +35,7 @@ test("placement preview renders a pack in a sandboxed snapshot and reports geome
   expect(geo.header?.h).toBeGreaterThan(40);
   expect(geo.hero?.h).toBeGreaterThan(150);
   const frame = page.frameLocator("#f");
-  await expect(frame.locator(".fe-fx canvas")).toHaveCount(1);
-  await expect(frame.locator(".fe-hd svg")).toHaveCount(1);
+  await expect(frame.locator(".gf-fx canvas")).toHaveCount(1);
+  await expect(frame.locator(".gf-hd svg")).toHaveCount(1);
   expect(errors).toEqual([]);
 });

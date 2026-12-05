@@ -1,9 +1,9 @@
-// Lighthouse before/after: what does Festoon cost a storefront?
+// Lighthouse before/after: what does Glintfox cost a storefront?
 //
 //   npm run lighthouse                         local fixtures (Dawn-like), mobile, median of 5
 //   npm run lighthouse -- --runs 9 --desktop
 //   npm run lighthouse -- --url https://your-store.myshopify.com/
-//       Real store: "before" is ?festoon=off (the embed bails out immediately),
+//       Real store: "before" is ?glintfox=off (the embed bails out immediately),
 //       "after" is the store as shoppers see it with the app embed on.
 //
 // Writes reports/lighthouse.md and reports/lighthouse.json. Fails (exit 1)
@@ -36,11 +36,11 @@ const ALL = "particles,header,corners,hero,ribbon,badges";
 const withParam = (url, q) => url + (url.includes("?") ? "&" : "?") + q;
 const scenarios = REAL
   ? [
-      { name: "before (festoon=off)", url: withParam(REAL, "festoon=off"), baseline: true },
+      { name: "before (glintfox=off)", url: withParam(REAL, "glintfox=off"), baseline: true },
       { name: "after (live)", url: REAL },
     ]
   : [
-      { name: "baseline: no Festoon", url: `http://localhost:${PORT}/dawn-index.html`, baseline: true },
+      { name: "baseline: no Glintfox", url: `http://localhost:${PORT}/dawn-index.html`, baseline: true },
       { name: "Christmas · Luxe · all elements", url: `http://localhost:${PORT}/dawn-index.html?pack=christmas-luxe&els=${ALL}` },
       { name: "Christmas · Classic · all elements", url: `http://localhost:${PORT}/dawn-index.html?pack=christmas-classic&els=${ALL}` },
       { name: "Christmas · Flat · particles+header+corners", url: `http://localhost:${PORT}/dawn-index.html?pack=christmas-flat&els=particles,header,corners` },
@@ -103,7 +103,7 @@ try {
 const base = results.find((r) => r.baseline);
 const fmt = (ms) => `${Math.round(ms)} ms`;
 const lines = [
-  `# Lighthouse: Festoon before / after`,
+  `# Lighthouse: Glintfox before / after`,
   ``,
   `${REAL ? `Store: ${new URL(REAL).host}` : "Local Dawn-like fixture (tests/fixtures), served by scripts/fixture-server.mjs"} · ${DESKTOP ? "desktop" : "mobile (simulated Moto G Power, slow 4G)"} preset · ${THROTTLING} throttling · median of ${RUNS} runs · Lighthouse ${(await import("lighthouse/package.json", { with: { type: "json" } })).default.version} · ${new Date().toISOString().slice(0, 10)}`,
   ``,

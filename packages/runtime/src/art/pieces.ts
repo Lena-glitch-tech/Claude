@@ -3,7 +3,7 @@
  * corner sprays, viewport frame and hero frame. Styles only decide how the
  * resulting primitives look.
  */
-import type { HeaderKind } from "@festoon/core";
+import type { HeaderKind } from "@glintfox/core";
 import { ringSeg } from "./draw";
 import { getMotif } from "./registry";
 import { circ, place, poly, rect, rng, star, type Prim } from "./prims";
@@ -61,7 +61,7 @@ export function header(kind: HeaderKind, W: number, H: number, motifs: string[],
       [0.14, 0.38, 0.62, 0.86].forEach((t, j) => {
         const [x, y] = sw.at(t);
         const paint = (i * 4 + j) % 3;
-        const tw = o.twinkle ? "fe-tw" : "";
+        const tw = o.twinkle ? "gf-tw" : "";
         const delay = `animation-delay:-${(rand() * 2.4).toFixed(2)}s`;
         out.push({ d: rect(x - 2.5 * k, y, 5 * k, 5 * k, 1), f: "#3a3a3a" });
         out.push({ d: `M${r1(x)} ${r1(y + 4 * k)}C${r1(x + 7 * k)} ${r1(y + 10 * k)} ${r1(x + 5 * k)} ${r1(y + 20 * k)} ${r1(x)} ${r1(y + 21 * k)}C${r1(x - 5 * k)} ${r1(y + 20 * k)} ${r1(x - 7 * k)} ${r1(y + 10 * k)} ${r1(x)} ${r1(y + 4 * k)}Z`, f: paint, glow: true, c: tw, st: delay });

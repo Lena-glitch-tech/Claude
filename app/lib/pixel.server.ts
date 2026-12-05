@@ -1,22 +1,22 @@
 import { assertNoUserErrors, gql, type AdminGraphql } from "./admin.server";
 
 /**
- * The impact-test web pixel (extensions/festoon-pixel). It exists only while a
+ * The impact-test web pixel (extensions/glintfox-pixel). It exists only while a
  * Pro shop runs an impact test; otherwise it is deleted, so no pixel code runs
  * on the shop's storefront or checkout.
  */
 const READ = `#graphql
-  query FestoonPixel { webPixel { id settings } }`;
+  query GlintfoxPixel { webPixel { id settings } }`;
 const CREATE = `#graphql
-  mutation FestoonPixelCreate($webPixel: WebPixelInput!) {
+  mutation GlintfoxPixelCreate($webPixel: WebPixelInput!) {
     webPixelCreate(webPixel: $webPixel) { webPixel { id } userErrors { field message } }
   }`;
 const UPDATE = `#graphql
-  mutation FestoonPixelUpdate($id: ID!, $webPixel: WebPixelInput!) {
+  mutation GlintfoxPixelUpdate($id: ID!, $webPixel: WebPixelInput!) {
     webPixelUpdate(id: $id, webPixel: $webPixel) { webPixel { id } userErrors { field message } }
   }`;
 const DELETE = `#graphql
-  mutation FestoonPixelDelete($id: ID!) {
+  mutation GlintfoxPixelDelete($id: ID!) {
     webPixelDelete(id: $id) { deletedWebPixelId userErrors { field message } }
   }`;
 

@@ -1,11 +1,11 @@
-import { OCCASION_MOTIFS, type HeaderEl } from "@festoon/core";
+import { OCCASION_MOTIFS, type HeaderEl } from "@glintfox/core";
 
 import { blockedRanges } from "../safezones";
 import { el, px, type Mounted, type SceneCtx } from "./types";
 
 /** Garland / string lights / bunting / icicles hanging from the page top or the header's bottom edge. */
 export function mountHeader(s: SceneCtx, cfg: HeaderEl): Mounted {
-  const host = el(s.doc, "div", "fe-hd", s.pg);
+  const host = el(s.doc, "div", "gf-hd", s.pg);
   const motifs = OCCASION_MOTIFS[s.pack.occasion];
   let lastKey = "";
 

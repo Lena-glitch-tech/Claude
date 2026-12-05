@@ -7,48 +7,48 @@ test("free-shipping lights count up to the threshold", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto(page0("ship", "&cart=3000"));
-  const fs = page.locator(".fe-fs");
+  const fs = page.locator(".gf-fs");
   await expect(fs).toContainText("away from free shipping");
   await expect(fs).toContainText("$20.00");
   await expect(fs).toHaveAttribute("role", "status");
   // 30 of 50 → 4 of 8 bulbs lit.
-  await expect(page.locator(".fe-bulbs .fe-on")).toHaveCount(4);
+  await expect(page.locator(".gf-bulbs .gf-on")).toHaveCount(4);
   expect(errors).toEqual([]);
 });
 
 test("free shipping reached", async ({ page }) => {
   await page.goto(page0("ship", "&cart=6000"));
-  await expect(page.locator(".fe-fs")).toContainText("unlocked free shipping");
+  await expect(page.locator(".gf-fs")).toContainText("unlocked free shipping");
 });
 
 test("delivery deadline picks the shopper's country and can be dismissed for good", async ({ page }) => {
   await page.goto(page0("deadline", "&country=US"));
-  const pill = page.locator(".fe-dock .fe-pill", { hasText: "Order by" });
+  const pill = page.locator(".gf-dock .gf-pill", { hasText: "Order by" });
   await expect(pill).toHaveCount(1);
   const usDate = await pill.textContent();
   await page.goto(page0("deadline", "&country=FR"));
   // France has no own entry, so it gets the all-countries one (an earlier date).
   await expect(pill).not.toHaveText(usDate!);
-  await pill.locator(".fe-x").click();
+  await pill.locator(".gf-x").click();
   await expect(pill).toHaveCount(0);
   await page.reload();
   await page.waitForTimeout(1500);
-  await expect(page.locator(".fe-dock .fe-pill", { hasText: "Order by" })).toHaveCount(0);
+  await expect(page.locator(".gf-dock .gf-pill", { hasText: "Order by" })).toHaveCount(0);
 });
 
 test("advent calendar: today's door shows its code, future doors stay shut", async ({ page }) => {
   await page.goto(page0("advent"));
-  const launcher = page.locator(".fe-dock button.fe-pill");
+  const launcher = page.locator(".gf-dock button.gf-pill");
   await expect(launcher).toContainText("Day 3");
   await launcher.click();
-  const dlg = page.locator("dialog.fe-adv");
+  const dlg = page.locator("dialog.gf-adv");
   await expect(dlg).toBeVisible();
-  await expect(dlg.locator(".fe-today")).toBeFocused();
-  await dlg.locator(".fe-today").click();
-  await expect(dlg.locator(".fe-codebtn")).toHaveText("DOOR3");
+  await expect(dlg.locator(".gf-today")).toBeFocused();
+  await dlg.locator(".gf-today").click();
+  await expect(dlg.locator(".gf-codebtn")).toHaveText("DOOR3");
   await dlg.getByRole("button", { name: "Day 1", exact: true }).click();
   await expect(dlg).toContainText("This day's code has ended");
-  await expect(dlg.locator(".fe-codebtn")).toHaveCount(0);
+  await expect(dlg.locator(".gf-codebtn")).toHaveCount(0);
   await expect(dlg.getByRole("button", { name: /^Day 4\. Opens on/ })).toHaveAttribute("aria-disabled", "true");
   await page.keyboard.press("Escape");
   await expect(dlg).toBeHidden();
@@ -59,53 +59,53 @@ test("catch-a-deal: the gift falls, parks, and reveals the same code to everyone
   await page.clock.install();
   await page.goto(page0("catch"));
   await page.clock.runFor(4000);
-  await expect(page.locator(".fe-dock")).toHaveCount(1);
+  await expect(page.locator(".gf-dock")).toHaveCount(1);
   await page.clock.runFor(20000);
   const gift = page.getByRole("button", { name: /gift is falling/ });
   await expect(gift).toBeVisible();
   await gift.click();
-  await expect(page.locator(".fe-codebtn")).toHaveText("CAUGHT10");
-  await expect(page.locator(".fe-codebtn")).toBeFocused();
+  await expect(page.locator(".gf-codebtn")).toHaveText("CAUGHT10");
+  await expect(page.locator(".gf-codebtn")).toBeFocused();
   await page.reload();
   await page.clock.runFor(4000);
-  await expect(page.locator(".fe-codebtn")).toHaveText("CAUGHT10");
+  await expect(page.locator(".gf-codebtn")).toHaveText("CAUGHT10");
 });
 
 test("southern shoppers get summer instead of snow", async ({ page }) => {
   await page.goto(page0("south", "&country=AU"));
-  await page.waitForFunction(() => !!(window as unknown as { Festoon?: { scene?: unknown } }).Festoon?.scene);
-  const shape = await page.evaluate(() => (window as unknown as { Festoon: { scene: { o: { pack: { elements: { particles: { shape: string } } } } } } }).Festoon.scene.o.pack.elements.particles.shape);
+  await page.waitForFunction(() => !!(window as unknown as { Glintfox?: { scene?: unknown } }).Glintfox?.scene);
+  const shape = await page.evaluate(() => (window as unknown as { Glintfox: { scene: { o: { pack: { elements: { particles: { shape: string } } } } } } }).Glintfox.scene.o.pack.elements.particles.shape);
   expect(shape).toBe("stars");
   await page.goto(page0("south", "&country=US"));
-  await page.waitForFunction(() => !!(window as unknown as { Festoon?: { scene?: unknown } }).Festoon?.scene);
-  expect(await page.evaluate(() => (window as unknown as { Festoon: { scene: { o: { pack: { elements: { particles: { shape: string } } } } } } }).Festoon.scene.o.pack.elements.particles.shape)).toBe("snow");
+  await page.waitForFunction(() => !!(window as unknown as { Glintfox?: { scene?: unknown } }).Glintfox?.scene);
+  expect(await page.evaluate(() => (window as unknown as { Glintfox: { scene: { o: { pack: { elements: { particles: { shape: string } } } } } } }).Glintfox.scene.o.pack.elements.particles.shape)).toBe("snow");
 });
 
 test("impact test only runs with analytics consent", async ({ page }) => {
   // No Shopify consent API on the page → unknown consent → no test, decorations show.
   await page.goto(page0("test"));
-  await page.waitForSelector(".fe-fx", { state: "attached" });
-  expect(await page.evaluate(() => localStorage.getItem("festoon_ab"))).toBeNull();
+  await page.waitForSelector(".gf-fx", { state: "attached" });
+  expect(await page.evaluate(() => localStorage.getItem("glintfox_ab"))).toBeNull();
 
   // Consent given: the shopper is put in a group and keeps it.
   await page.addInitScript(() => {
     (window as unknown as { Shopify: unknown }).Shopify = { customerPrivacy: { analyticsProcessingAllowed: () => true } };
   });
   await page.goto(page0("test"));
-  await page.waitForFunction(() => !!localStorage.getItem("festoon_ab"));
-  const v = await page.evaluate(() => localStorage.getItem("festoon_ab"));
+  await page.waitForFunction(() => !!localStorage.getItem("glintfox_ab"));
+  const v = await page.evaluate(() => localStorage.getItem("glintfox_ab"));
   expect(v).toMatch(/^fixture:(h|d)$/);
   await page.waitForTimeout(1500);
-  expect(await page.locator(".fe-fx").count()).toBe(v!.endsWith(":h") ? 0 : 1);
+  expect(await page.locator(".gf-fx").count()).toBe(v!.endsWith(":h") ? 0 : 1);
 
   // Consent withdrawn: the group is forgotten.
   await page.evaluate(() => document.dispatchEvent(new CustomEvent("visitorConsentCollected", { detail: { analyticsAllowed: false } })));
-  expect(await page.evaluate(() => localStorage.getItem("festoon_ab"))).toBeNull();
+  expect(await page.evaluate(() => localStorage.getItem("glintfox_ab"))).toBeNull();
 });
 
 test("the dock stays out of the way of the cart and checkout buttons", async ({ page }) => {
   await page.goto(`/dawn-product.html?pack=christmas-classic&els=particles&boost=ship,deadline,advent&cart=1000`);
-  await expect(page.locator(".fe-fs")).toBeVisible();
+  await expect(page.locator(".gf-fs")).toBeVisible();
   for (const sel of [".header__icon--cart", "button[name=add]"]) {
     const ok = await page.evaluate((s) => {
       const n = document.querySelector<HTMLElement>(s)!;

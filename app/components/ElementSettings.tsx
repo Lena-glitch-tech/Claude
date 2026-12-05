@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { BlockStack, Card, Checkbox, ChoiceList, Collapsible, InlineStack, RangeSlider, Select, Text, TextField, Button } from "@shopify/polaris";
-import { can, CORNERS, HEADER_KINDS, PARTICLE_SHAPES, type Devices, type Pack, type PackElements, type PlanId } from "@festoon/core";
+import { can, CORNERS, HEADER_KINDS, PARTICLE_SHAPES, type Devices, type Pack, type PackElements, type PlanId } from "@glintfox/core";
 import { useState } from "react";
 import { ImageUpload } from "./ImageUpload";
 import { LockBadge } from "./PlanGate";

@@ -1,11 +1,11 @@
 import { useEffect, useRef } from "react";
-import type { Pack } from "@festoon/core";
-import { Scene } from "@festoon/runtime";
-import { KITS } from "@festoon/runtime/styles";
+import type { Pack } from "@glintfox/core";
+import { Scene } from "@glintfox/runtime";
+import { KITS } from "@glintfox/runtime/styles";
 import { DEMO_HANDLES, miniStoreHtml } from "./miniStore";
 
 for (const kit of Object.values(KITS)) {
-  kit.textures = { pine: "/festoon/festoon-pine.png", bokeh: "/festoon/festoon-bokeh.png" };
+  kit.textures = { pine: "/glintfox/glintfox-pine.png", bokeh: "/glintfox/glintfox-bokeh.png" };
 }
 
 /** Badge items for the demo products, so badges show in previews. */

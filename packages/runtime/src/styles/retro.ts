@@ -3,7 +3,7 @@ import { canvasPlain, color, darken, isArea, makeKit, pathEl, vintage, K } from 
 /** Retro: faded ’50s–’80s inks, halftone dots, an offset print shadow and film grain. */
 export default makeKit({
   id: "retro",
-  css: `.fe-s-retro.fe-bd,.fe-s-retro.fe-bar,.fe-rb.fe-s-retro>div{font-family:'Cooper Black','Cooper Std','Rockwell','Bookman Old Style',Georgia,serif;font-weight:700;box-shadow:4px 4px 0 rgba(60,40,20,.45);border-radius:4px;letter-spacing:.04em;background-image:radial-gradient(rgba(0,0,0,.12) 1px,transparent 1.2px);background-size:5px 5px}.fe-s-retro.fe-bar{border-radius:999px}`,
+  css: `.gf-s-retro.gf-bd,.gf-s-retro.gf-bar,.gf-rb.gf-s-retro>div{font-family:'Cooper Black','Cooper Std','Rockwell','Bookman Old Style',Georgia,serif;font-weight:700;box-shadow:4px 4px 0 rgba(60,40,20,.45);border-radius:4px;letter-spacing:.04em;background-image:radial-gradient(rgba(0,0,0,.12) 1px,transparent 1.2px);background-size:5px 5px}.gf-s-retro.gf-bar{border-radius:999px}`,
   snowVariant: 0,
   palette: (pal) => pal.map(vintage),
   defs: (_pal, uid) =>
