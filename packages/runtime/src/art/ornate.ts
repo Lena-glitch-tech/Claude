@@ -601,32 +601,7 @@ function crescent(): Prim[] {
   ];
 }
 
-/** Detailed versions replace the simple ones; new ids extend the library. */
-export const ORNATE: Record<string, Prim[]> = {
-  holly: holly(),
-  bauble: bauble(),
-  star: starOrnate(),
-  snowflake: snowflakeOrnate(),
-  pine: pine(),
-  poinsettia: poinsettia(),
-  bell: bell(),
-  candyCane: candyCane(),
-  pinecone: pinecone(),
-  pumpkin: pumpkin(),
-  bat: bat(),
-  web: web(),
-  moon: moon(),
-  leaf: leaf(),
-  blossom: blossom(),
-  heart: heart(),
-  rose: rose(),
-  lantern: lantern(),
-  rangoli: rangoli(),
-  diya: diya(),
-  firework: firework(),
-  gift: gift(),
-  crescent: crescent(),
-};
+
 
 
 // ——— Frost, icicles and stockings ———
@@ -820,14 +795,10 @@ function stockingDots(): Prim[] {
   ];
 }
 
-Object.assign(ORNATE, {
-  snowStellar: snowStellar(),
-  snowFern: snowFern(),
-  snowPlate: snowPlate(),
-  snowArrow: snowArrow(),
-  frostBauble: frostBauble(),
-  icicles: icicleCluster(),
-  stocking: stockingStripes(),
-  stockingKnit: stockingKnit(),
-  stockingDots: stockingDots(),
-});
+// Motif ids → factories. Each art chunk imports only the ones its occasion uses.
+export {
+  holly, bauble, starOrnate as star, snowflakeOrnate as snowflake, pine, poinsettia, bell, candyCane, pinecone,
+  pumpkin, bat, web, moon, leaf, blossom, heart, rose, lantern, rangoli, diya, firework, gift, crescent,
+  snowStellar, snowFern, snowPlate, snowArrow, frostBauble, icicleCluster as icicles,
+  stockingStripes as stocking, stockingKnit, stockingDots,
+};

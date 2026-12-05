@@ -44,11 +44,16 @@ export async function getThemeInfo(admin: AdminGraphql): Promise<ThemeInfo> {
 }
 
 export async function getShopTimezone(admin: AdminGraphql): Promise<string> {
+  return (await getShopLocale(admin)).tz;
+}
+
+/** The shop's timezone and country (its billing address): picks local Mother's and Father's Day dates. */
+export async function getShopLocale(admin: AdminGraphql): Promise<{ tz: string; country: string }> {
   try {
-    const data = await gql<{ shop: { ianaTimezone: string } }>(admin, `#graphql
-      query FestoonShopTz { shop { ianaTimezone } }`);
-    return data.shop.ianaTimezone || "UTC";
+    const data = await gql<{ shop: { ianaTimezone: string; billingAddress?: { countryCodeV2?: string } | null } }>(admin, `#graphql
+      query FestoonShopLocale { shop { ianaTimezone billingAddress { countryCodeV2 } } }`);
+    return { tz: data.shop.ianaTimezone || "UTC", country: data.shop.billingAddress?.countryCodeV2 ?? "" };
   } catch {
-    return "UTC";
+    return { tz: "UTC", country: "" };
   }
 }

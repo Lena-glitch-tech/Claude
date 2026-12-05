@@ -1,4 +1,4 @@
-// Generates the Realistic style's WebP textures procedurally (original art,
+// Generates the Classic style's PNG textures procedurally (original art,
 // no photos or third-party assets): a pine garland tile and a bokeh strip.
 //   npm run generate:textures
 import sharp from "sharp";

@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { createPack, type Pack } from "@festoon/core";
+import { createPack, HEADER_KINDS, OCCASION_MOTIFS, type Pack } from "@festoon/core";
 import { describe, expect, it } from "vitest";
 import { detectTier, formatShort, formatSpoken, isOverlayOpen, Scene, split } from "../src";
 import { place, rotatePath, star } from "../src/art/prims";
@@ -48,7 +48,7 @@ describe("art", () => {
   });
   it("every style renders every header kind to well-formed SVG", () => {
     for (const kit of Object.values(KITS)) {
-      for (const kind of ["garland", "lights", "bunting", "icicles"] as const) {
+      for (const kind of HEADER_KINDS) {
         const svg = kit.svg(kit.header(kind, 400, 50, ["holly", "bauble"]), ["#b3202a", "#1f6b3a", "#e6c068", "#ffffff"], { w: 400, h: 50 });
         const doc = new DOMParser().parseFromString(svg, "image/svg+xml");
         expect(doc.querySelector("parsererror"), `${kit.id}/${kind}`).toBeNull();
@@ -110,5 +110,35 @@ describe("Scene (static mode)", () => {
     document.body.classList.add("overflow-hidden");
     expect(isOverlayOpen()).toBe(true);
     document.body.classList.remove("overflow-hidden");
+  });
+});
+
+describe("ornament library", () => {
+  it("draws every motif an occasion asks for", async () => {
+    const { MOTIFS } = await import("../src/art/motifs");
+    for (const [occasion, ids] of Object.entries(OCCASION_MOTIFS)) {
+      for (const id of ids) expect(MOTIFS[id]?.length, `${occasion}: ${id}`).toBeGreaterThan(0);
+    }
+  });
+
+  it("every motif is well-formed SVG path data in its 100×100 box", async () => {
+    const { MOTIFS } = await import("../src/art/motifs");
+    for (const [id, prims] of Object.entries(MOTIFS)) {
+      for (const p of prims) {
+        expect(p.d, id).toMatch(/^M/);
+        expect(p.d, id).not.toMatch(/NaN|undefined/);
+      }
+    }
+  });
+
+  it("Kawaii and Cartoon add faces; other styles leave motifs alone", () => {
+    expect(KITS.kawaii.motif("heart").length).toBeGreaterThan(KITS.flat.motif("heart").length);
+    expect(KITS.cartoon.motif("apple").length).toBeGreaterThan(KITS.flat.motif("apple").length);
+    // Motifs that already have a face are not given a second one.
+    expect(KITS.kawaii.motif("ghost").length).toBe(KITS.flat.motif("ghost").length);
+  });
+
+  it("an unknown motif draws nothing instead of failing", () => {
+    expect(() => KITS.flat.svg(KITS.flat.motif("no-such-motif"), ["#000000", "#ffffff"], { w: 10, h: 10 })).not.toThrow();
   });
 });

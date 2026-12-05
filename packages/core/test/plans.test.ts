@@ -20,15 +20,15 @@ function paidConfig(): FestoonConfig {
   const cfg = defaultConfig();
   cfg.enabled = true;
   cfg.poweredBy = false;
-  const xmas = createPack("christmas", "realistic");
+  const xmas = createPack("christmas", "classic");
   xmas.elements.ribbon.on = true;
   xmas.elements.cursor.on = true;
   xmas.elements.particles.shape = "custom";
   xmas.elements.particles.image = "https://cdn.shopify.com/s/files/flake.png";
-  cfg.packs = [xmas, createPack("new-year", "classy"), createPack("diwali", "doodle")];
-  cfg.activePackId = "christmas-realistic";
+  cfg.packs = [xmas, createPack("new-year", "luxe"), createPack("diwali", "doodle")];
+  cfg.activePackId = "christmas-classic";
   cfg.schedule = [
-    { id: "ny", packId: "new-year-classy", start: "2026-12-27T00:00", end: "2027-01-03T00:00", tz: "local", countries: [], repeat: "none", priority: 10 },
+    { id: "ny", packId: "new-year-luxe", start: "2026-12-27T00:00", end: "2027-01-03T00:00", tz: "local", countries: [], repeat: "none", priority: 10 },
     { id: "dw", packId: "diwali-doodle", start: "2027-10-22T00:00", end: "2027-11-01T00:00", tz: "UTC", countries: ["IN"], repeat: "none", priority: 10 },
   ];
   return cfg;
@@ -37,7 +37,7 @@ function paidConfig(): FestoonConfig {
 describe("entitlements", () => {
   it("free plan is limited to flat + doodle and three elements", () => {
     expect(can.useStyle("free", "flat")).toBe(true);
-    expect(can.useStyle("free", "realistic")).toBe(false);
+    expect(can.useStyle("free", "classic")).toBe(false);
     expect(can.useElement("free", "particles")).toBe(true);
     expect(can.useElement("free", "ribbon")).toBe(false);
     expect(can.schedule("free")).toBe(false);
@@ -45,7 +45,7 @@ describe("entitlements", () => {
   });
 
   it("season pass unlocks styles and scheduling but not geo; pro unlocks everything", () => {
-    expect(can.useStyle("season", "realistic")).toBe(true);
+    expect(can.useStyle("season", "classic")).toBe(true);
     expect(can.schedule("season")).toBe(true);
     expect(can.geo("season")).toBe(false);
     expect(can.geo("pro")).toBe(true);
@@ -57,20 +57,20 @@ describe("enforcePlan", () => {
     const out = enforcePlan(paidConfig(), "free");
     expect(out.schedule).toEqual([]);
     expect(out.poweredBy).toBe(true);
-    const xmas = out.packs.find((p) => p.id === "christmas-realistic")!;
+    const xmas = out.packs.find((p) => p.id === "christmas-classic")!;
     expect(xmas.style).toBe("flat");
     expect(xmas.elements.ribbon.on).toBe(false);
     expect(xmas.elements.cursor.on).toBe(false);
     expect(xmas.elements.particles.shape).toBe("snow");
     expect(xmas.elements.particles.image).toBe("");
-    expect(out.activePackId).toBe("christmas-realistic");
+    expect(out.activePackId).toBe("christmas-classic");
   });
 
   it("season pass drops geo-targeted entries but keeps the rest", () => {
     const out = enforcePlan(paidConfig(), "season");
     expect(out.schedule.map((e) => e.id)).toEqual(["ny"]);
     expect(out.poweredBy).toBe(false);
-    expect(out.packs[0].style).toBe("realistic");
+    expect(out.packs[0].style).toBe("classic");
   });
 
   it("pro keeps everything", () => {
@@ -90,7 +90,7 @@ describe("enforcePlan", () => {
     const v = planViolations(paidConfig(), "free");
     expect(v.join("\n")).toMatch(/live pack/);
     expect(v.join("\n")).toMatch(/Scheduling/);
-    expect(v.join("\n")).toMatch(/realistic/);
+    expect(v.join("\n")).toMatch(/classic/);
     expect(v.join("\n")).toMatch(/Powered by/);
     expect(planViolations(paidConfig(), "pro")).toEqual([]);
   });

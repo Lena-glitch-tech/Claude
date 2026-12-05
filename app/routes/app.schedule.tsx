@@ -5,14 +5,16 @@ import { Badge, Banner, BlockStack, Button, Card, Checkbox, ChoiceList, FormLayo
 import {
   buildYearQueue,
   can,
+  COLLECTION_META,
+  COLLECTIONS,
   createPack,
   DATED_OCCASIONS,
   findOverlaps,
-  OCCASION_META,
   parseScheduleEntry,
   STYLE_META,
   STYLES,
   upcomingOccurrences,
+  type Collection,
   type Occasion,
   type ScheduleEntry,
   type Style,
@@ -20,13 +22,13 @@ import {
 import { authenticate } from "../shopify.server";
 import { loadShop, setTimezone, updateConfig } from "../lib/shop.server";
 import { getBilling } from "../lib/billing.server";
-import { getShopTimezone } from "../lib/theme.server";
+import { getShopLocale } from "../lib/theme.server";
 import { publish } from "../lib/publish.server";
 import { ScheduleCalendar } from "../components/ScheduleCalendar";
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
   const { admin, session } = await authenticate.admin(request);
-  const [{ config, timezone }, billing, tz] = await Promise.all([loadShop(session.shop), getBilling(admin), getShopTimezone(admin)]);
+  const [{ config, timezone }, billing, { tz, country }] = await Promise.all([loadShop(session.shop), getBilling(admin), getShopLocale(admin)]);
   if (tz !== timezone || config.tz !== tz) {
     await setTimezone(session.shop, tz);
     await updateConfig(session.shop, (c) => {
@@ -36,6 +38,7 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
   const now = Date.now();
   return {
     config: { ...config, tz },
+    country,
     plan: billing.plan,
     upcoming: upcomingOccurrences(config.schedule, now, 100).map((o) => ({ id: o.entry.id, start: o.start, end: o.end })),
     overlaps: findOverlaps(config.schedule, now).map(([a, b]) => [a.id, b.id]),
@@ -59,12 +62,16 @@ export const action = async ({ request }: ActionFunctionArgs) => {
       c.schedule = c.schedule.filter((e) => e.id !== body.id);
     } else if (body.intent === "queue") {
       const style = (STYLES.includes(body.style) ? body.style : "flat") as Style;
-      const occasions = (body.occasions as Occasion[]).filter((o) => DATED_OCCASIONS.includes(o));
+      const picked = ((body.collections ?? []) as Collection[]).filter((k) => COLLECTIONS.includes(k));
+      const occasions = [...new Set([...picked.flatMap((k) => COLLECTION_META[k].queue), ...((body.occasions ?? []) as Occasion[])])].filter((o) => DATED_OCCASIONS.includes(o));
+      const code = (v: unknown) => (typeof v === "string" && /^[A-Za-z]{2}$/.test(v.trim()) ? v.trim().toUpperCase() : "");
+      const country = code(body.country);
+      const markets = can.geo(billing.plan) && Array.isArray(body.markets) ? body.markets.map(code).filter(Boolean) : [];
       for (const o of occasions) {
         const id = `${o}-${style}`;
         if (!c.packs.some((p) => p.id === id)) c.packs.push(createPack(o, style, id));
       }
-      const queued = buildYearQueue({ now: Date.now(), tz: c.tz, occasions, packFor: (o) => `${o}-${style}`, idPrefix: `q${Date.now().toString(36)}` });
+      const queued = buildYearQueue({ now: Date.now(), tz: c.tz, occasions, country, markets, packFor: (o) => `${o}-${style}`, idPrefix: `q${Date.now().toString(36)}` });
       // Replace earlier auto-queued entries for the same occasions.
       const packs = new Set(queued.map((e) => e.packId));
       c.schedule = [...c.schedule.filter((e) => !(e.id.startsWith("q") && packs.has(e.packId))), ...queued];
@@ -85,13 +92,15 @@ function blankEntry(packId: string, tz: string): ScheduleEntry {
 }
 
 export default function Schedule() {
-  const { config, plan, upcoming, overlaps } = useLoaderData<typeof loader>();
+  const { config, plan, upcoming, overlaps, country } = useLoaderData<typeof loader>();
   const fetcher = useFetcher<{ ok: boolean; error?: string; violations?: string[] }>();
   const [tab, setTab] = useState(0);
   const [editing, setEditing] = useState<ScheduleEntry | null>(null);
   const [queueOpen, setQueueOpen] = useState(false);
-  const [queueStyle, setQueueStyle] = useState<Style>(plan === "free" ? "flat" : "classy");
-  const [queueOccasions, setQueueOccasions] = useState<string[]>(["halloween", "black-friday", "cyber-monday", "christmas", "new-year", "valentines", "easter"]);
+  const [queueStyle, setQueueStyle] = useState<Style>(plan === "free" ? "flat" : "classic");
+  const [queueCollections, setQueueCollections] = useState<string[]>(["winter-holidays", "valentines", "spring-easter", "mothers-day", "fathers-day", "summer", "halloween-autumn", "sale"]);
+  const [queueCountry, setQueueCountry] = useState(country);
+  const [queueMarkets, setQueueMarkets] = useState("");
   const allowed = can.schedule(plan);
   const packName = (id: string) => config.packs.find((p) => p.id === id)?.name ?? id;
   const entryById = new Map(config.schedule.map((e) => [e.id, e]));
@@ -216,14 +225,44 @@ export default function Schedule() {
           open
           onClose={() => setQueueOpen(false)}
           title="Queue the next 12 months"
-          primaryAction={{ content: `Queue ${queueOccasions.length} occasions`, disabled: !queueOccasions.length, onAction: () => { submit({ intent: "queue", style: queueStyle, occasions: queueOccasions }); setQueueOpen(false); } }}
+          primaryAction={{
+            content: `Queue ${queueCollections.length} collection${queueCollections.length === 1 ? "" : "s"}`,
+            disabled: !queueCollections.length,
+            onAction: () => {
+              submit({ intent: "queue", style: queueStyle, collections: queueCollections, country: queueCountry, markets: queueMarkets.split(/[\s,]+/).filter(Boolean) });
+              setQueueOpen(false);
+            },
+          }}
           secondaryActions={[{ content: "Cancel", onAction: () => setQueueOpen(false) }]}
         >
           <Modal.Section>
             <BlockStack gap="400">
-              <Select label="Style for all packs" options={STYLES.map((s) => ({ label: STYLE_META[s].label, value: s, disabled: !can.useStyle(plan, s) }))} value={queueStyle} onChange={(v) => setQueueStyle(v as Style)} />
-              <ChoiceList allowMultiple title="Occasions" choices={DATED_OCCASIONS.map((o) => ({ label: OCCASION_META[o].label, value: o }))} selected={queueOccasions} onChange={setQueueOccasions} />
-              <Text as="p" tone="subdued">Sales and holidays get a higher priority than seasons, so Black Friday interrupts Autumn and Christmas beats Winter. Islamic and Hindu holiday dates are approximate — check them for your region.</Text>
+              <Select label="Style for all packs" options={STYLES.map((s) => ({ label: `${STYLE_META[s].label}${can.useStyle(plan, s) ? "" : " (paid)"}`, value: s, disabled: !can.useStyle(plan, s) }))} value={queueStyle} onChange={(v) => setQueueStyle(v as Style)} helpText={STYLE_META[queueStyle].description} />
+              <ChoiceList
+                allowMultiple
+                title="Collections"
+                choices={COLLECTIONS.filter((k) => COLLECTION_META[k].queue.some((o) => DATED_OCCASIONS.includes(o))).map((k) => ({ label: COLLECTION_META[k].label, value: k, helpText: COLLECTION_META[k].when }))}
+                selected={queueCollections}
+                onChange={setQueueCollections}
+              />
+              <TextField
+                label="Your main country"
+                value={queueCountry}
+                onChange={(v) => setQueueCountry(v.toUpperCase().slice(0, 2))}
+                autoComplete="off"
+                placeholder="e.g. US"
+                helpText={`Mother's Day and Father's Day fall on different dates around the world: this picks the local date (e.g. GB: Mother's Day in March; ES and IT: Father's Day on March 19).`}
+              />
+              <TextField
+                label="Also date these markets separately"
+                value={queueMarkets}
+                onChange={setQueueMarkets}
+                autoComplete="off"
+                placeholder="e.g. GB, ES, DE"
+                disabled={!can.geo(plan)}
+                helpText={can.geo(plan) ? "Each country then gets Mother's Day and Father's Day on its own date, shown only to shoppers there. Other countries see none." : "Per-country dates need Pro (geo-targeting)."}
+              />
+              <Text as="p" tone="subdued">Holidays interrupt seasons (Easter over Spring, the 4th of July over Summer) and sales interrupt everything. The Red, White &amp; Blue collection is queued around all five US holidays. Islamic, Hindu and Jewish holiday dates come from tables and can be a day off for your region.</Text>
             </BlockStack>
           </Modal.Section>
         </Modal>

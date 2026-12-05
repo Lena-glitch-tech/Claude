@@ -1,4 +1,4 @@
-import { STYLES, type FestoonConfig, type PackElements, type PlanId, type Style } from "../types";
+import { type FestoonConfig, type PackElements, type PlanId, type Style } from "../types";
 
 /** Billing plan names as registered with the Shopify Billing API. */
 export const BILLING = {
@@ -18,7 +18,8 @@ export type ElementKey = keyof PackElements;
 export interface Entitlements {
   id: PlanId;
   label: string;
-  styles: readonly Style[];
+  /** Styles the plan may use; null = every style. */
+  styles: readonly Style[] | null;
   /** Distinct packs that may be live (manual + scheduled). */
   maxLivePacks: number;
   elements: readonly ElementKey[];
@@ -34,7 +35,7 @@ export const PLANS: Record<PlanId, Entitlements> = {
   free: {
     id: "free",
     label: "Free",
-    styles: ["flat", "doodle"],
+    styles: ["flat", "doodle", "minimal"],
     maxLivePacks: 1,
     elements: ["particles", "header", "corners"],
     scheduling: false,
@@ -45,7 +46,7 @@ export const PLANS: Record<PlanId, Entitlements> = {
   season: {
     id: "season",
     label: "Season Pass",
-    styles: STYLES,
+    styles: null,
     maxLivePacks: 10,
     elements: ALL_ELEMENTS,
     scheduling: true,
@@ -56,7 +57,7 @@ export const PLANS: Record<PlanId, Entitlements> = {
   pro: {
     id: "pro",
     label: "Pro",
-    styles: STYLES,
+    styles: null,
     maxLivePacks: 50,
     elements: ALL_ELEMENTS,
     scheduling: true,
@@ -66,8 +67,10 @@ export const PLANS: Record<PlanId, Entitlements> = {
   },
 };
 
+const allowsStyle = (ent: Entitlements, style: Style) => !ent.styles || ent.styles.includes(style);
+
 export const can = {
-  useStyle: (plan: PlanId, style: Style) => PLANS[plan].styles.includes(style),
+  useStyle: (plan: PlanId, style: Style) => allowsStyle(PLANS[plan], style),
   useElement: (plan: PlanId, el: ElementKey) => PLANS[plan].elements.includes(el),
   schedule: (plan: PlanId) => PLANS[plan].scheduling,
   geo: (plan: PlanId) => PLANS[plan].geo,
@@ -109,7 +112,7 @@ export function enforcePlan(config: FestoonConfig, plan: PlanId): FestoonConfig 
       el.particles.image = "";
       el.corners.image = "";
     }
-    return { ...pack, style: ent.styles.includes(pack.style) ? pack.style : ent.styles[0], elements: el };
+    return { ...pack, style: !ent.styles || ent.styles.includes(pack.style) ? pack.style : ent.styles[0], elements: el };
   });
 
   return {
@@ -132,7 +135,7 @@ export function planViolations(config: FestoonConfig, plan: PlanId): string[] {
   if (!ent.geo && config.schedule.some((e) => e.countries.length)) out.push("Geo-targeting needs Pro.");
   if (!ent.hidePoweredBy && !config.poweredBy) out.push("Hiding “Powered by Festoon” needs a paid plan.");
   for (const pack of config.packs.filter((p) => live.includes(p.id))) {
-    if (!ent.styles.includes(pack.style)) out.push(`The ${pack.style} style in “${pack.name}” needs a paid plan.`);
+    if (!allowsStyle(ent, pack.style)) out.push(`The ${pack.style} style in “${pack.name}” needs a paid plan.`);
     for (const key of ALL_ELEMENTS) {
       if (pack.elements[key].on && !ent.elements.includes(key)) out.push(`The ${key} element in “${pack.name}” needs a paid plan.`);
     }

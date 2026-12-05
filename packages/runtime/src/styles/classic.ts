@@ -1,9 +1,9 @@
 import { canvasPlain, color, darken, lighten, makeKit, pathEl } from "./base";
 
-/** Realistic: shaded gradients, soft shadows, glowing bulbs and generated textures. */
+/** Classic / Traditional: greeting-card richness: shaded ornaments, soft shadows, glowing bulbs, real pine and bokeh. */
 export default makeKit({
-  id: "realistic",
-  css: `.fe-s-realistic.fe-bd,.fe-s-realistic.fe-bar,.fe-rb.fe-s-realistic>div{background-image:linear-gradient(180deg,rgba(255,255,255,.28),rgba(0,0,0,.12))}`,
+  id: "classic",
+  css: `.fe-s-classic.fe-bd,.fe-s-classic.fe-bar,.fe-rb.fe-s-classic>div{background-image:linear-gradient(180deg,rgba(255,255,255,.28),rgba(0,0,0,.12));font-family:Georgia,'Times New Roman',serif;letter-spacing:.03em;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),0 4px 12px rgba(0,0,0,.2)}`,
   snowVariant: 1,
   textured: true,
   defs(pal, uid, { textures }) {

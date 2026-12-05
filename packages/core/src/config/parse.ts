@@ -14,10 +14,9 @@ import { normalizeHex } from "../color";
 import {
   CORNERS,
   HEADER_KINDS,
-  OCCASIONS,
   PAGE_TYPES,
   PARTICLE_SHAPES,
-  STYLES,
+  LEGACY_STYLES,
   type Corner,
   type Devices,
   type FestoonConfig,
@@ -26,7 +25,7 @@ import {
   type ScheduleEntry,
 } from "../types";
 import { baseElements, defaultConfig } from "./defaults";
-import type { Occasion, PackElements } from "../types";
+import type { Occasion, PackElements, Style } from "../types";
 
 type Obj = Record<string, unknown>;
 
@@ -35,9 +34,23 @@ export interface ParseDefaults {
   elements(occasion: Occasion): PackElements;
   /** Fallback palette when a pack has fewer than 2 valid colors. */
   palette(occasion: Occasion): string[];
+  /**
+   * Known occasion and style ids (admin). The storefront leaves them out to
+   * stay small: it accepts any well-formed id the admin published, and an
+   * unknown one simply finds no art or style chunk.
+   */
+  ids?: { occasions: readonly string[]; styles: readonly string[] };
 }
 
-const GENERIC: ParseDefaults = {
+const ID = /^[a-z][a-z-]{1,23}$/;
+
+/**
+ * The storefront build defines __FESTOON_LEAN__, which drops the warning
+ * texts below (the shopper never sees them; the admin does).
+ */
+declare const __FESTOON_LEAN__: boolean | undefined;
+
+export const GENERIC: ParseDefaults = {
   elements: baseElements,
   palette: () => ["#b3202a", "#1f6b3a", "#e6c068", "#ffffff"],
 };
@@ -125,12 +138,14 @@ export function isValidTimeZone(tz: unknown): tz is string {
 
 export function parsePack(input: unknown, warn: Warn = () => {}, defaults: ParseDefaults = GENERIC): Pack | null {
   if (!isObj(input)) return null;
-  const occasion = oneOf(input.occasion, OCCASIONS, "christmas");
-  if (input.occasion !== occasion) warn(`pack: unknown occasion "${String(input.occasion)}", using ${occasion}`);
-  const style = oneOf(input.style, STYLES, "flat");
+  const known = defaults.ids;
+  const occasion = (known ? oneOf(input.occasion, known.occasions, "christmas") : typeof input.occasion === "string" && ID.test(input.occasion) ? input.occasion : "christmas") as Occasion;
+  if (input.occasion !== occasion) (typeof __FESTOON_LEAN__ != "undefined" && __FESTOON_LEAN__) || warn(`pack: unknown occasion "${String(input.occasion)}", using ${occasion}`);
+  const rawStyle = LEGACY_STYLES[input.style as string] ?? input.style;
+  const style = (known ? oneOf(rawStyle, known.styles, "flat") : typeof rawStyle === "string" && ID.test(rawStyle) ? rawStyle : "flat") as Style;
   const id = str(input.id, "", 64).replace(/[^\w-]/g, "");
   if (!id) {
-    warn("pack: missing id, dropped");
+    (typeof __FESTOON_LEAN__ != "undefined" && __FESTOON_LEAN__) || warn("pack: missing id, dropped");
     return null;
   }
   const d = defaults.elements(occasion);
@@ -232,17 +247,17 @@ export function parseScheduleEntry(input: unknown, packIds: Set<string>, warn: W
   const id = str(input.id, "", 64);
   const packId = str(input.packId, "", 64);
   if (!id || !packIds.has(packId)) {
-    warn(`schedule: entry "${id}" references unknown pack "${packId}", dropped`);
+    (typeof __FESTOON_LEAN__ != "undefined" && __FESTOON_LEAN__) || warn(`schedule: entry "${id}" references unknown pack "${packId}", dropped`);
     return null;
   }
   const start = typeof input.start === "string" && WALL.test(input.start) ? input.start : "";
   const end = typeof input.end === "string" && WALL.test(input.end) ? input.end : "";
   if (!start || !end || end <= start) {
-    warn(`schedule: entry "${id}" has an invalid date range, dropped`);
+    (typeof __FESTOON_LEAN__ != "undefined" && __FESTOON_LEAN__) || warn(`schedule: entry "${id}" has an invalid date range, dropped`);
     return null;
   }
   const tz = isValidTimeZone(input.tz) ? input.tz : "UTC";
-  if (tz !== input.tz) warn(`schedule: entry "${id}" has an invalid timezone, using UTC`);
+  if (tz !== input.tz) (typeof __FESTOON_LEAN__ != "undefined" && __FESTOON_LEAN__) || warn(`schedule: entry "${id}" has an invalid timezone, using UTC`);
   const countries = Array.isArray(input.countries)
     ? [...new Set(input.countries.filter((x): x is string => typeof x === "string" && /^[A-Za-z]{2}$/.test(x)).map((x) => x.toUpperCase()))]
     : [];
@@ -265,16 +280,16 @@ export function parseConfig(input: unknown, warnings?: string[], defaults: Parse
     try {
       raw = JSON.parse(raw);
     } catch {
-      warn("config: not valid JSON, decorations disabled");
+      (typeof __FESTOON_LEAN__ != "undefined" && __FESTOON_LEAN__) || warn("config: not valid JSON, decorations disabled");
       return defaultConfig();
     }
   }
   const def = defaultConfig();
   if (!isObj(raw)) {
-    warn("config: missing, decorations disabled");
+    (typeof __FESTOON_LEAN__ != "undefined" && __FESTOON_LEAN__) || warn("config: missing, decorations disabled");
     return def;
   }
-  if (raw.v !== 1) warn(`config: unknown version ${String(raw.v)}, parsed as v1`);
+  if (raw.v !== 1) (typeof __FESTOON_LEAN__ != "undefined" && __FESTOON_LEAN__) || warn(`config: unknown version ${String(raw.v)}, parsed as v1`);
 
   const packs: Pack[] = [];
   const seen = new Set<string>();
@@ -292,7 +307,7 @@ export function parseConfig(input: unknown, warnings?: string[], defaults: Parse
   }
   const a = asObj(raw.a11y);
   const activePackId = typeof raw.activePackId === "string" && seen.has(raw.activePackId) ? raw.activePackId : null;
-  if (raw.activePackId && !activePackId) warn("config: active pack not found");
+  if (raw.activePackId && !activePackId) (typeof __FESTOON_LEAN__ != "undefined" && __FESTOON_LEAN__) || warn("config: active pack not found");
 
   return {
     v: 1,

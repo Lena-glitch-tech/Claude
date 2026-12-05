@@ -70,3 +70,10 @@ export function saturation(hex: string): number {
 export function vintage(hex: string): string {
   return mix(mix(hex, "#808080", 0.18), "#f1e4c8", 0.22);
 }
+
+/** Pushes a color away from grey (amount 0–1): Cartoon and Neon use it. */
+export function vivid(hex: string, amount: number): string {
+  const rgb = hexToRgb(hex);
+  const grey = (rgb[0] + rgb[1] + rgb[2]) / 3;
+  return rgbToHex(rgb.map((v) => Math.max(0, Math.min(255, Math.round(grey + (v - grey) * (1 + amount))))) as RGB);
+}

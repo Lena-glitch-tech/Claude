@@ -4,18 +4,25 @@
 //   node packages/runtime/build.mjs --check   build + enforce size budgets
 import { build } from "esbuild";
 import { gzipSync } from "node:zlib";
-import { copyFileSync, mkdirSync, readFileSync, readdirSync, existsSync } from "node:fs";
+import { copyFileSync, mkdirSync, readFileSync, readdirSync, existsSync, rmSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const repo = resolve(here, "../..");
 const assets = join(repo, "extensions/festoon-theme/assets");
 const pub = join(repo, "public/festoon");
-const STYLES = ["classy", "realistic", "doodle", "flat", "retro"];
-// Style chunks load on idle after `load`, one per page, so they get more room than the core.
-// They carry the full ornament art (about 45 detailed motifs), hence 16 KB.
-const BUDGET = { core: 15 * 1024, style: 16 * 1024 };
+// Style ids and occasion → motif ids come from @festoon/core.
+const cacheDir = join(repo, "node_modules/.cache/festoon");
+mkdirSync(cacheDir, { recursive: true });
+await build({ entryPoints: [join(repo, "packages/core/src/index.ts")], bundle: true, format: "esm", platform: "neutral", outfile: join(cacheDir, "core-build.mjs"), logLevel: "silent" });
+const core = await import(pathToFileURL(join(cacheDir, "core-build.mjs")).href + `?t=${Date.now()}`);
+const STYLES = core.STYLES;
+/** Motifs a header kind draws on its own, shipped with the occasions that default to it. */
+const EXTRA_ART = { christmas: ["stockingKnit", "stockingDots"] };
+// Style chunks load on idle after `load`, one per page; the ornament art is split out per occasion.
+// Art chunks hold one occasion's ornaments and load in parallel with the style.
+const BUDGET = { core: 15 * 1024, style: 12 * 1024, art: 8 * 1024 };
 const version = JSON.parse(readFileSync(join(repo, "package.json"), "utf8")).version;
 
 const common = {
@@ -30,9 +37,17 @@ const common = {
 };
 
 mkdirSync(assets, { recursive: true });
+// Drop chunks of styles that no longer exist (renamed styles).
+for (const dir of [assets, pub]) {
+  if (!existsSync(dir)) continue;
+  for (const f of readdirSync(dir)) {
+    const m = /^festoon-style-([a-z]+)\.js$/.exec(f);
+    if (m && !STYLES.includes(m[1])) rmSync(join(dir, f));
+  }
+}
 mkdirSync(pub, { recursive: true });
 
-await build({ ...common, entryPoints: [join(here, "src/storefront.ts")], outfile: join(assets, "festoon.js") });
+await build({ ...common, define: { ...common.define, __FESTOON_LEAN__: "true" }, entryPoints: [join(here, "src/storefront.ts")], outfile: join(assets, "festoon.js") });
 for (const s of STYLES) {
   await build({
     ...common,
@@ -47,6 +62,22 @@ for (const s of STYLES) {
   });
 }
 
+for (const occasion of core.OCCASIONS) {
+  const ids = [...new Set([...core.OCCASION_MOTIFS[occasion], ...(EXTRA_ART[occasion] ?? [])])];
+  await build({
+    ...common,
+    stdin: {
+      contents: `import { ${ids.join(", ")} } from "./src/art/library";
+        var m = { ${ids.map((id) => `${id}: ${id}()`).join(", ")} }, w = window;
+        if (w.Festoon && w.Festoon.registerArt) w.Festoon.registerArt(${JSON.stringify(occasion)}, m);
+        else (w.__festoonArt = w.__festoonArt || []).push([${JSON.stringify(occasion)}, m]);`,
+      resolveDir: here,
+      loader: "ts",
+    },
+    outfile: join(assets, `festoon-art-${occasion}.js`),
+  });
+}
+
 // Placement-editor bridge: admin only (public/festoon), never shipped to storefronts.
 await build({ ...common, entryPoints: [join(here, "src/preview-bridge.ts")], outfile: join(pub, "festoon-preview.js") });
 
@@ -58,10 +89,10 @@ for (const f of readdirSync(assets)) {
   if (!f.endsWith(".js")) continue;
   const buf = readFileSync(join(assets, f));
   const gz = gzipSync(buf, { level: 9 }).length;
-  const budget = f === "festoon.js" ? BUDGET.core : BUDGET.style;
+  const budget = f === "festoon.js" ? BUDGET.core : f.startsWith("festoon-art-") ? BUDGET.art : BUDGET.style;
   const ok = gz <= budget;
   if (!ok) failed = true;
-  rows.push(`${ok ? "✓" : "✗"} ${f.padEnd(28)} ${(buf.length / 1024).toFixed(1).padStart(6)} KB  ${(gz / 1024).toFixed(1).padStart(5)} KB gz  (budget ${budget / 1024} KB)`);
+  rows.push(`${ok ? "✓" : "✗"} ${f.padEnd(34)} ${(buf.length / 1024).toFixed(1).padStart(6)} KB  ${(gz / 1024).toFixed(1).padStart(5)} KB gz  (budget ${budget / 1024} KB)`);
 }
 console.log(rows.join("\n"));
 if (process.argv.includes("--check") && failed) {

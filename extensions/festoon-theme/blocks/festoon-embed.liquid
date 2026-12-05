@@ -16,13 +16,7 @@
         "p": {{ request.path | json }},
         "c": {{ festoon_country | json }},
         "d": {{ request.design_mode | json }},
-        "s": {
-          "classy": {{ 'festoon-style-classy.js' | asset_url | json }},
-          "realistic": {{ 'festoon-style-realistic.js' | asset_url | json }},
-          "doodle": {{ 'festoon-style-doodle.js' | asset_url | json }},
-          "flat": {{ 'festoon-style-flat.js' | asset_url | json }},
-          "retro": {{ 'festoon-style-retro.js' | asset_url | json }}
-        },
+        "b": {{ 'festoon.js' | asset_url | json }},
         "x": {
           "pine": {{ 'festoon-pine.png' | asset_url | json }},
           "bokeh": {{ 'festoon-bokeh.png' | asset_url | json }}

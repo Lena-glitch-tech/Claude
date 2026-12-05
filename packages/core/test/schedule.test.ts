@@ -1,6 +1,14 @@
 import { describe, expect, it } from "vitest";
 import {
   buildYearQueue,
+  collectionOf,
+  COLLECTION_META,
+  COLLECTIONS,
+  easter,
+  fathersDay,
+  mothersDay,
+  OCCASION_META,
+  OCCASIONS,
   createPack,
   defaultConfig,
   entryWindow,
@@ -163,7 +171,7 @@ describe("occasion calendar", () => {
 
   it("skips occasions already over and picks next year's", () => {
     const q = buildYearQueue({ now: T("2026-12-03T00:00:00Z"), tz: "UTC", occasions: ["halloween"], packFor: () => "h" });
-    expect(q[0].start).toBe("2027-10-15T00:00");
+    expect(q[0].start).toBe("2027-10-01T00:00");
   });
 
   it("Black Friday interrupts Autumn-like seasons when queued together", () => {
@@ -188,5 +196,75 @@ describe("admin helpers", () => {
     const now = T("2026-11-01T00:00:00Z");
     const s = [entry({ id: "a", countries: ["US"] }), entry({ id: "b", countries: ["IN"] })];
     expect(findOverlaps(s, now)).toEqual([]);
+  });
+});
+
+describe("collections and country dates", () => {
+  it("every occasion belongs to exactly one collection", () => {
+    for (const o of OCCASIONS) {
+      const owners = COLLECTIONS.filter((c) => COLLECTION_META[c].occasions.includes(o));
+      expect(owners, o).toHaveLength(1);
+      expect(collectionOf(o)).toBe(owners[0]);
+    }
+  });
+
+  it("computes Easter for any year", () => {
+    expect(easter(2026)).toEqual([2026, 4, 5]);
+    expect(easter(2027)).toEqual([2027, 3, 28]);
+    expect(easter(2035)).toEqual([2035, 3, 25]);
+    expect(easter(2038)).toEqual([2038, 4, 25]);
+  });
+
+  it("dates Mother's Day by country", () => {
+    expect(mothersDay(2027, "US")).toEqual([2027, 5, 9]);
+    expect(mothersDay(2027, "GB")).toEqual([2027, 3, 7]); // Mothering Sunday, 3 weeks before Easter
+    expect(mothersDay(2027, "ES")).toEqual([2027, 5, 2]);
+    expect(mothersDay(2027, "FR")).toEqual([2027, 5, 30]);
+    expect(mothersDay(2027, "MX")).toEqual([2027, 5, 10]);
+    expect(mothersDay(2027)).toEqual([2027, 5, 9]);
+  });
+
+  it("dates Father's Day by country", () => {
+    expect(fathersDay(2027, "US")).toEqual([2027, 6, 20]);
+    expect(fathersDay(2027, "GB")).toEqual([2027, 6, 20]);
+    expect(fathersDay(2027, "ES")).toEqual([2027, 3, 19]);
+    expect(fathersDay(2027, "IT")).toEqual([2027, 3, 19]);
+    expect(fathersDay(2027, "DE")).toEqual([2027, 5, 6]); // Ascension Day
+    expect(fathersDay(2027, "AU")).toEqual([2027, 9, 5]);
+  });
+
+  it("shows Mother's Day for the two weeks before the day", () => {
+    expect(occasionWindow("mothers-day", 2027, "US")).toEqual({ start: "2027-04-25T00:00", end: "2027-05-10T00:00" });
+    expect(occasionWindow("mothers-day", 2027, "GB")).toEqual({ start: "2027-02-21T00:00", end: "2027-03-08T00:00" });
+  });
+
+  it("queues all five US patriotic holidays", () => {
+    const q = buildYearQueue({ now: T("2027-01-01T00:00:00Z"), tz: "America/New_York", occasions: ["usa"], packFor: () => "usa-flat" });
+    expect(q.map((e) => e.id.replace(/^q-usa-|-2027$/g, ""))).toEqual(["presidents-day", "memorial-day", "july-4", "labor-day", "veterans-day"]);
+    expect(q[0]).toMatchObject({ start: "2027-02-08T00:00", end: "2027-02-16T00:00" }); // Presidents' Day: Feb 15
+    expect(q[1]).toMatchObject({ start: "2027-05-24T00:00", end: "2027-06-01T00:00" }); // Memorial Day: May 31
+  });
+
+  it("queues Mother's Day on the home country's date, or per market with Pro", () => {
+    const now = T("2027-01-01T00:00:00Z");
+    const home = buildYearQueue({ now, tz: "UTC", occasions: ["mothers-day"], country: "GB", packFor: () => "m" });
+    expect(home).toHaveLength(1);
+    expect(home[0]).toMatchObject({ start: "2027-02-21T00:00", countries: [] });
+    const markets = buildYearQueue({ now, tz: "UTC", occasions: ["mothers-day"], country: "US", markets: ["GB", "DE", "IE"], packFor: () => "m" });
+    expect(markets.map((e) => [e.start.slice(0, 10), e.countries])).toEqual([
+      ["2027-02-21", ["GB", "IE"]],
+      ["2027-04-25", ["DE", "US"]],
+    ]);
+  });
+
+  it("holidays interrupt seasons and sales interrupt holidays", () => {
+    expect(OCCASION_META.easter.priority).toBeGreaterThan(OCCASION_META.spring.priority);
+    expect(OCCASION_META.usa.priority).toBeGreaterThan(OCCASION_META.summer.priority);
+    expect(OCCASION_META["back-to-school"].priority).toBeGreaterThan(OCCASION_META.summer.priority);
+    expect(OCCASION_META["boxing-day"].priority).toBeGreaterThan(OCCASION_META["winter-holidays"].priority);
+  });
+
+  it("Winter Holidays runs from the day after US Thanksgiving to early January", () => {
+    expect(occasionWindow("winter-holidays", 2026)).toEqual({ start: "2026-11-27T00:00", end: "2027-01-07T00:00" });
   });
 });

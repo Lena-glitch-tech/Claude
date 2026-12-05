@@ -13,8 +13,8 @@ import {
 function sample(): FestoonConfig {
   const cfg = defaultConfig();
   cfg.enabled = true;
-  cfg.packs = [createPack("christmas", "classy"), createPack("halloween", "doodle")];
-  cfg.activePackId = "christmas-classy";
+  cfg.packs = [createPack("christmas", "luxe"), createPack("halloween", "doodle")];
+  cfg.activePackId = "christmas-luxe";
   return cfg;
 }
 
@@ -64,13 +64,22 @@ describe("parseConfig", () => {
     expect(cfg.activePackId).toBe("x");
   });
 
-  it("falls back for unknown enums and reports warnings", () => {
+  it("falls back for unknown enums and reports warnings (admin)", () => {
     const warnings: string[] = [];
-    const cfg = parseConfig({ v: 1, packs: [{ id: "a", occasion: "arbor-day", style: "baroque" }], perf: "turbo" }, warnings);
+    const cfg = parseDraft({ v: 1, packs: [{ id: "a", occasion: "arbor-day", style: "baroque" }], perf: "turbo" }, warnings);
     expect(cfg.packs[0].occasion).toBe("christmas");
     expect(cfg.packs[0].style).toBe("flat");
     expect(cfg.perf).toBe("auto");
     expect(warnings.some((w) => w.includes("arbor-day"))).toBe(true);
+  });
+
+  it("storefront parsing accepts well-formed ids, rejects junk and maps renamed styles", () => {
+    const cfg = parseConfig({ v: 1, packs: [
+      { id: "a", occasion: "arbor-day", style: "classy" },
+      { id: "b", occasion: "<script>", style: "realistic" },
+      { id: "c", occasion: 42, style: "Not A Style" },
+    ] });
+    expect(cfg.packs.map((p) => [p.occasion, p.style])).toEqual([["arbor-day", "luxe"], ["christmas", "classic"], ["christmas", "flat"]]);
   });
 
   it("normalises palettes and rejects invalid colors", () => {
@@ -118,10 +127,10 @@ describe("parseConfig", () => {
   it("drops schedule entries with bad ranges, unknown packs, and fixes bad timezones", () => {
     const raw: any = sample();
     raw.schedule = [
-      { id: "ok", packId: "christmas-classy", start: "2026-12-01T00:00", end: "2026-12-27T00:00", tz: "Europe/Berlin" },
-      { id: "backwards", packId: "christmas-classy", start: "2026-12-27T00:00", end: "2026-12-01T00:00", tz: "UTC" },
+      { id: "ok", packId: "christmas-luxe", start: "2026-12-01T00:00", end: "2026-12-27T00:00", tz: "Europe/Berlin" },
+      { id: "backwards", packId: "christmas-luxe", start: "2026-12-27T00:00", end: "2026-12-01T00:00", tz: "UTC" },
       { id: "orphan", packId: "nope", start: "2026-12-01T00:00", end: "2026-12-27T00:00", tz: "UTC" },
-      { id: "badtz", packId: "christmas-classy", start: "2026-12-01T00:00", end: "2026-12-27T00:00", tz: "Mars/Olympus", countries: ["us", "GB", "USA", 3] },
+      { id: "badtz", packId: "christmas-luxe", start: "2026-12-01T00:00", end: "2026-12-27T00:00", tz: "Mars/Olympus", countries: ["us", "GB", "USA", 3] },
     ];
     const s = parseConfig(raw).schedule;
     expect(s.map((e) => e.id)).toEqual(["ok", "badtz"]);
@@ -149,7 +158,7 @@ describe("compileForStorefront", () => {
     cfg.packs[0].elements.badges.items = { "red-scarf": "-30%" };
     const out = compileForStorefront(cfg, { plan: "pro", planExpiresAt: 0, now });
     expect(out.schedule.map((e) => e.id)).toEqual(["next"]);
-    expect(out.packs.map((p) => p.id).sort()).toEqual(["christmas-classy", "halloween-doodle"]);
+    expect(out.packs.map((p) => p.id).sort()).toEqual(["christmas-luxe", "halloween-doodle"]);
     expect(out.packs[0].elements.badges.rule.value).toBe("");
     expect(out.packs[0].elements.badges.items).toEqual({ "red-scarf": "-30%" });
   });
@@ -178,5 +187,13 @@ describe("compileForStorefront", () => {
   it("output re-parses to itself (storefront sees exactly what was published)", () => {
     const out = compileForStorefront(sample(), { plan: "season", planExpiresAt: now + 864e5, now });
     expect(parseConfig(JSON.parse(JSON.stringify(out)))).toEqual(out);
+  });
+});
+
+describe("cartoon packs", () => {
+  it("start with a pun on the ribbon", () => {
+    expect(createPack("easter", "cartoon").elements.ribbon.text).toMatch(/bunny/i);
+    expect(createPack("easter", "flat").elements.ribbon.text).toBe("Happy Easter");
+    expect(createPack("easter", "cartoon").name).toBe("Easter · Funny / Cartoon");
   });
 });

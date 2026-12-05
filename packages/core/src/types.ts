@@ -8,21 +8,28 @@
 
 export const OCCASIONS = [
   // Seasonal
-  "christmas", "winter", "halloween", "autumn", "spring", "summer",
+  "winter-holidays", "christmas", "winter", "halloween", "autumn", "spring", "summer", "graduation", "back-to-school",
   // Holidays
-  "valentines", "easter", "lunar-new-year", "ramadan-eid", "diwali", "new-year",
+  "hanukkah", "new-year", "valentines", "st-patricks", "easter", "mothers-day", "fathers-day", "usa", "thanksgiving",
+  "lunar-new-year", "ramadan-eid", "diwali",
   // Sale events
-  "black-friday", "cyber-monday", "flash-sale", "clearance", "grand-opening", "anniversary",
+  "black-friday", "cyber-monday", "boxing-day", "january-sales", "flash-sale", "clearance", "grand-opening", "anniversary",
 ] as const;
 export type Occasion = (typeof OCCASIONS)[number];
 
-export const STYLES = ["classy", "realistic", "doodle", "flat", "retro"] as const;
+export const STYLES = [
+  "cartoon", "doodle", "classic", "minimal", "kawaii", "watercolor", "retro",
+  "pixel", "flat", "luxe", "papercut", "neon", "clay", "folk",
+] as const;
 export type Style = (typeof STYLES)[number];
 
-export const PARTICLE_SHAPES = ["snow", "confetti", "leaves", "petals", "hearts", "sparkles", "custom"] as const;
+/** Style ids from earlier versions, mapped to their successors when a config is read. */
+export const LEGACY_STYLES: Record<string, Style> = { classy: "luxe", realistic: "classic" };
+
+export const PARTICLE_SHAPES = ["snow", "confetti", "leaves", "petals", "hearts", "sparkles", "shamrocks", "stars", "custom"] as const;
 export type ParticleShape = (typeof PARTICLE_SHAPES)[number];
 
-export const HEADER_KINDS = ["garland", "lights", "bunting", "icicles", "stockings"] as const;
+export const HEADER_KINDS = ["garland", "lights", "bunting", "icicles", "stockings", "vine", "fans"] as const;
 export type HeaderKind = (typeof HEADER_KINDS)[number];
 
 export const CORNERS = ["tl", "tr", "bl", "br"] as const;

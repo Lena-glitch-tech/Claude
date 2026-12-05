@@ -41,7 +41,7 @@ for (const theme of THEMES) {
   test.describe(theme, () => {
     test("decorates without errors, layout shift or blocking controls", async ({ page }) => {
       const errors: string[] = [];
-      await open(page, `/${theme}.html?pack=christmas-classy&els=${ALL}`, errors);
+      await open(page, `/${theme}.html?pack=christmas-luxe&els=${ALL}`, errors);
       expect(errors).toEqual([]);
       await expect(page.locator(".fe-fx canvas")).toHaveCount(1);
       // Decor layers never take pointer events.
@@ -58,7 +58,7 @@ for (const theme of THEMES) {
 }
 
 test("cart icon stays clickable with every style", async ({ page }) => {
-  for (const style of ["classy", "realistic", "doodle", "flat", "retro"]) {
+  for (const style of ["cartoon", "doodle", "classic", "minimal", "kawaii", "watercolor", "retro", "pixel", "flat", "luxe", "papercut", "neon", "clay", "folk"]) {
     await open(page, `/dawn-index.html?pack=christmas-${style}&els=${ALL}`);
     expect(await clickable(page, ".header__icon--cart")).toEqual([true]);
     await page.locator(".header__icon--cart").click({ trial: true });
@@ -85,7 +85,7 @@ test("pause control stops animation and persists", async ({ page }) => {
 });
 
 test("decor hides while the cart drawer is open", async ({ page }) => {
-  await open(page, `/dawn-product.html?pack=christmas-classy&els=${ALL}`);
+  await open(page, `/dawn-product.html?pack=christmas-luxe&els=${ALL}`);
   await page.evaluate(() => {
     document.querySelector("cart-drawer")!.classList.add("active");
     document.body.classList.add("overflow-hidden");
@@ -109,7 +109,7 @@ test("countdown is announced as a timer and the code can be copied", async ({ pa
 });
 
 test("?festoon=off disables everything", async ({ page }) => {
-  await page.goto(`/dawn-index.html?pack=christmas-classy&els=${ALL}&festoon=off`);
+  await page.goto(`/dawn-index.html?pack=christmas-luxe&els=${ALL}&festoon=off`);
   await page.waitForTimeout(800);
   await expect(page.locator(".fe-fx")).toHaveCount(0);
 });

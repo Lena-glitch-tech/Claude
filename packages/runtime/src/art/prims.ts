@@ -25,8 +25,10 @@ export interface Prim {
   /** Optional class / inline style (twinkle animation and delay). */
   c?: string;
   st?: string;
-  /** Texture hint for the Realistic style, e.g. "pine". */
+  /** Texture hint for the Classic style, e.g. "pine". */
   tex?: string;
+  /** Scale the motif was placed at; styles multiply their fixed outline widths by it. */
+  k?: number;
 }
 
 const r2 = (n: number) => Math.round(n * 100) / 100;
@@ -106,6 +108,7 @@ export function place(prims: Prim[], x: number, y: number, size: number, rot = 0
       cmd + transformArgs(cmd, args, x, y, k),
     ),
     w: p.w !== undefined ? p.w * k : undefined,
+    k: (p.k ?? 1) * k,
   }));
 }
 

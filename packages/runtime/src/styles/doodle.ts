@@ -1,4 +1,4 @@
-import { canvasPlain, color, darken, makeKit, pathEl } from "./base";
+import { canvasPlain, color, darken, makeKit, pathEl, K } from "./base";
 
 const ink = (pal: string[]) => darken(pal[0], 0.72);
 
@@ -15,8 +15,8 @@ export default makeKit({
     const wob = p.glow ? "" : ` filter="url(#${uid}w)"`;
     if (p.line) return pathEl(p, { stroke: s, w: (p.w ?? 2) * 1.1, extra: wob });
     let out = "";
-    if (f) out += pathEl(p, { fill: f, opacity: (p.o ?? 1) * 0.92, extra: ` transform="translate(1.5 1.5)"` });
-    out += pathEl({ ...p, c: p.glow ? p.c : undefined }, { stroke: s ?? ink(pal), w: Math.max(1.6, (p.w ?? 2.4) * 0.9), extra: wob });
+    if (f) out += pathEl(p, { fill: f, opacity: (p.o ?? 1) * 0.92, extra: ` transform="translate(${1.5 * K(p)} ${1.5 * K(p)})"` });
+    out += pathEl({ ...p, c: p.glow ? p.c : undefined }, { stroke: s ?? ink(pal), w: Math.max(1.6 * K(p), (p.w ?? 2.4 * K(p)) * 0.9), extra: wob });
     return out;
   },
   canvas(ctx, p, path, pal, scale) {

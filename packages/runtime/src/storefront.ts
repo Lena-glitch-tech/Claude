@@ -17,14 +17,18 @@ interface EmbedData {
     /** request.path */ p: string;
     /** localization.country.iso_code */ c: string;
     /** request.design_mode */ d?: boolean;
-    /** style → script URL */ s: Record<string, string>;
+    /** URL of festoon.js; style and art chunks sit next to it. */ b?: string;
     /** texture → image URL */ x?: Record<string, string>;
   };
 }
 
+type Art = StyleKit extends { addArt(m: infer M): void } ? M : never;
+
 interface FestoonApi {
   styles: Record<string, StyleKit>;
+  art: Record<string, Art>;
   registerStyle(kit: StyleKit): void;
+  registerArt(occasion: string, motifs: Art): void;
   scene?: Scene | null;
   pause(): void;
   resume(): void;
@@ -32,14 +36,19 @@ interface FestoonApi {
   version: string;
 }
 
-const w = window as unknown as { Festoon?: FestoonApi; __festoonStyles?: StyleKit[] };
+const w = window as unknown as { Festoon?: FestoonApi; __festoonStyles?: StyleKit[]; __festoonArt?: [string, Art][] };
 const waiters: Record<string, () => void> = {};
 
 const api: FestoonApi = (w.Festoon = {
   styles: w.Festoon?.styles ?? {},
+  art: w.Festoon?.art ?? {},
   registerStyle(kit) {
     api.styles[kit.id] = kit;
     waiters[kit.id]?.();
+  },
+  registerArt(occasion, motifs) {
+    api.art[occasion] = motifs;
+    waiters["a:" + occasion]?.();
   },
   pause: () => api.scene?.setPaused(true),
   resume: () => api.scene?.setPaused(false),
@@ -50,13 +59,14 @@ const api: FestoonApi = (w.Festoon = {
   version: "__VERSION__",
 });
 for (const k of w.__festoonStyles ?? []) api.registerStyle(k);
+for (const [o, m] of w.__festoonArt ?? []) api.registerArt(o, m);
 
-function loadStyle(style: string, url: string | undefined): Promise<StyleKit | null> {
-  if (api.styles[style]) return Promise.resolve(api.styles[style]);
-  if (!url) return Promise.resolve(null);
+/** Loads a chunk once; resolves when it registers itself (or fails / times out). */
+function load(key: string, url: string | undefined, ready: () => unknown): Promise<void> {
+  if (ready() || !url) return Promise.resolve();
   return new Promise((resolve) => {
-    const done = () => resolve(api.styles[style] ?? null);
-    waiters[style] = done;
+    const done = () => resolve();
+    waiters[key] = done;
     const s = document.createElement("script");
     s.src = url;
     s.async = true;
@@ -96,8 +106,19 @@ function boot(): void {
   if (!matchesPage(pack.targeting, { template: ctx.t, path: ctx.p })) return;
   const chosen = pack;
 
+  // Chunks sit next to festoon.js: festoon-style-<style>.js and festoon-art-<occasion>.js.
+  const url = (file: string) => ctx.b && ctx.b.replace(/festoon\.js(?=[?#]|$)/, file);
+  const style = chosen.style;
+  const arts = [chosen.occasion];
+  if (chosen.elements.header.kind === "stockings") arts.push("christmas");
+
   whenIdle(async () => {
-    const kit = await loadStyle(chosen.style, ctx.s?.[chosen.style]);
+    await Promise.all([
+      load(style, url(`festoon-style-${style}.js`), () => api.styles[style]),
+      ...arts.map((o) => load("a:" + o, url(`festoon-art-${o}.js`), () => api.art[o])),
+    ]);
+    const kit = api.styles[style] ?? null;
+    if (kit) for (const o of arts) if (api.art[o]) kit.addArt(api.art[o]);
     if (kit && ctx.x) kit.textures = ctx.x;
     api.scene = new Scene({
       pack: chosen,

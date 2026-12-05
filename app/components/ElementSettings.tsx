@@ -80,7 +80,7 @@ export function ElementSettings({ pack, plan, onChange }: { pack: Pack; plan: Pl
       </Section>
 
       <Section k="header" pack={pack} plan={plan} update={update}>
-        <Select label="Type" options={HEADER_KINDS.map((k) => ({ label: { garland: "Garland", lights: "String lights", bunting: "Bunting", icicles: "Icicles", stockings: "Hanging stockings" }[k], value: k }))} value={el.header.kind} onChange={(v) => update("header", { kind: v as Pack["elements"]["header"]["kind"] })} />
+        <Select label="Type" options={HEADER_KINDS.map((k) => ({ label: { garland: "Pine garland", lights: "String lights", bunting: "Bunting", icicles: "Icicles", stockings: "Hanging stockings", vine: "Flowering vine", fans: "Patriotic fan bunting" }[k], value: k }))} value={el.header.kind} onChange={(v) => update("header", { kind: v as Pack["elements"]["header"]["kind"] })} />
         <ChoiceList title="Hang from" choices={[{ label: "Below the header", value: "header" }, { label: "Top of the page", value: "top" }]} selected={[el.header.anchor]} onChange={([v]) => update("header", { anchor: v as "header" | "top" })} />
         {slider("Size", el.header.size, (n) => update("header", { size: n }))}
         <Checkbox label="Twinkle" checked={el.header.twinkle} onChange={(v) => update("header", { twinkle: v })} helpText="Stops automatically for shoppers who prefer reduced motion." />

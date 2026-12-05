@@ -41,11 +41,11 @@ const scenarios = REAL
     ]
   : [
       { name: "baseline: no Festoon", url: `http://localhost:${PORT}/dawn-index.html`, baseline: true },
-      { name: "Christmas · Classy · all elements", url: `http://localhost:${PORT}/dawn-index.html?pack=christmas-classy&els=${ALL}` },
-      { name: "Christmas · Realistic · all elements", url: `http://localhost:${PORT}/dawn-index.html?pack=christmas-realistic&els=${ALL}` },
+      { name: "Christmas · Luxe · all elements", url: `http://localhost:${PORT}/dawn-index.html?pack=christmas-luxe&els=${ALL}` },
+      { name: "Christmas · Classic · all elements", url: `http://localhost:${PORT}/dawn-index.html?pack=christmas-classic&els=${ALL}` },
       { name: "Christmas · Flat · particles+header+corners", url: `http://localhost:${PORT}/dawn-index.html?pack=christmas-flat&els=particles,header,corners` },
       { name: "Black Friday · Retro · ribbon+badges", url: `http://localhost:${PORT}/dawn-index.html?pack=black-friday-retro&els=ribbon,badges,particles` },
-      { name: "Product page · Christmas · Classy", url: `http://localhost:${PORT}/dawn-product.html?pack=christmas-classy&els=${ALL}`, compareTo: `http://localhost:${PORT}/dawn-product.html` },
+      { name: "Product page · Christmas · Luxe", url: `http://localhost:${PORT}/dawn-product.html?pack=christmas-luxe&els=${ALL}`, compareTo: `http://localhost:${PORT}/dawn-product.html` },
     ];
 
 const median = (xs) => {

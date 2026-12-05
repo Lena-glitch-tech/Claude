@@ -1,5 +1,5 @@
 import { OCCASION_META } from "../occasions";
-import type { FestoonConfig } from "../types";
+import { OCCASIONS, STYLES, type FestoonConfig } from "../types";
 import { defaultElements } from "./defaults";
 import { parseConfig, type ParseDefaults } from "./parse";
 
@@ -7,6 +7,7 @@ import { parseConfig, type ParseDefaults } from "./parse";
 export const OCCASION_DEFAULTS: ParseDefaults = {
   elements: defaultElements,
   palette: (o) => OCCASION_META[o].palette,
+  ids: { occasions: OCCASIONS, styles: STYLES },
 };
 
 /** parseConfig with occasion-aware defaults: use for admin drafts. */

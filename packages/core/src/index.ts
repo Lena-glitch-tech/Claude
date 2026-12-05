@@ -1,6 +1,7 @@
 export * from "./types";
 export * from "./color";
 export * from "./occasions";
+export * from "./collections";
 export * from "./targeting";
 export * from "./config/defaults";
 export * from "./config/parse";

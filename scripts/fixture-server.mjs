@@ -4,7 +4,7 @@
 //
 //   node scripts/fixture-server.mjs [port]
 //   http://localhost:4173/dawn-index.html                       no Festoon (baseline)
-//   http://localhost:4173/dawn-index.html?pack=christmas-classy  default Christmas pack
+//   http://localhost:4173/dawn-index.html?pack=christmas-classic  default Christmas pack
 //   ...&els=particles,header,corners,hero,ribbon,badges         choose elements
 //   ...&motion=static  &perf=saver  &country=IN  &cfg=<base64 JSON config>
 import { build } from "esbuild";
@@ -25,7 +25,7 @@ const ELEMENTS = ["particles", "header", "corners", "hero", "ribbon", "badges", 
 
 export function buildConfig(q) {
   if (q.get("cfg")) return JSON.parse(Buffer.from(q.get("cfg"), "base64").toString("utf8"));
-  const [occasion, style] = (q.get("pack") || "christmas-classy").split(/-(?=[a-z]+$)/);
+  const [occasion, style] = (q.get("pack") || "christmas-classic").split(/-(?=[a-z]+$)/);
   const pack = core.createPack(occasion, style);
   const els = q.get("els");
   if (els) for (const k of ELEMENTS) pack.elements[k].on = els.split(",").includes(k);
@@ -49,7 +49,7 @@ function embed(q, file) {
       p: template === "product" ? "/products/wool-scarf" : "/",
       c: q.get("country") || "US",
       d: false,
-      s: Object.fromEntries(["classy", "realistic", "doodle", "flat", "retro"].map((s) => [s, `/assets/festoon-style-${s}.js`])),
+      b: "/assets/festoon.js",
       x: { pine: "/assets/festoon-pine.png", bokeh: "/assets/festoon-bokeh.png" },
     },
   };
@@ -83,5 +83,5 @@ export function start(port = 4173) {
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const port = Number(process.argv[2] || 4173);
   await start(port);
-  console.log(`Fixture storefront on http://localhost:${port}/dawn-index.html?pack=christmas-classy`);
+  console.log(`Fixture storefront on http://localhost:${port}/dawn-index.html?pack=christmas-classic`);
 }

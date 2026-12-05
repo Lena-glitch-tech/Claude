@@ -62,6 +62,8 @@ const MOTION: Record<ParticleShape, Motion> = {
   petals: { fall: [30, 70], sway: 34, spin: 1.2, flip: true },
   hearts: { fall: [25, 55], sway: 20, spin: 0.3, flip: false },
   sparkles: { fall: [8, 24], sway: 10, spin: 0.6, flip: false, twinkle: true },
+  shamrocks: { fall: [28, 64], sway: 30, spin: 1, flip: true },
+  stars: { fall: [16, 40], sway: 12, spin: 0.8, flip: false, twinkle: true },
   custom: { fall: [30, 70], sway: 22, spin: 0.8, flip: false },
 };
 

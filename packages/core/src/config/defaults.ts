@@ -1,4 +1,4 @@
-import { OCCASION_META } from "../occasions";
+import { CARTOON_PUNS, OCCASION_META, STYLE_META } from "../occasions";
 import type { Devices, FestoonConfig, Occasion, Pack, PackElements, Style } from "../types";
 
 export const BOTH: Devices = { desktop: true, mobile: true };
@@ -54,14 +54,15 @@ export function defaultElements(occasion: Occasion): PackElements {
 
 export function createPack(occasion: Occasion, style: Style, id?: string): Pack {
   const meta = OCCASION_META[occasion];
+  const els = defaultElements(occasion);
   return {
     id: id ?? `${occasion}-${style}`,
-    name: `${meta.label} · ${style[0].toUpperCase()}${style.slice(1)}`,
+    name: `${meta.label} · ${STYLE_META[style]?.label ?? style}`,
     occasion,
     style,
     palette: [...meta.palette],
     targeting: { pages: ["all"], include: [], exclude: [] },
-    elements: defaultElements(occasion),
+    elements: style === "cartoon" ? { ...els, ribbon: { ...els.ribbon, text: CARTOON_PUNS[occasion] ?? els.ribbon.text } } : els,
   };
 }
 

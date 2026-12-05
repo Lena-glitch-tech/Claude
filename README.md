@@ -2,9 +2,21 @@
 
 Seasonal, holiday and sale decorations for Shopify storefronts, with no theme code.
 
-Merchants pick an occasion (18 of them, from Christmas to Clearance) and a style:
-Classy, Realistic, Doodle, Flat or Retro. They place the decorations on a live
-preview of their store and schedule the whole year. Festoon delivers everything
+Merchants pick a collection and one of 14 styles. They place the decorations on
+a live preview of their store and schedule the whole year: each collection
+turns on by itself on its dates.
+
+* **Collections:** Winter Holidays (Christmas, Hanukkah, New Year), Valentine's
+  Day, St. Patrick's Day, Spring & Easter, Mother's Day, Father's Day,
+  Graduation, Red, White & Blue (US), Summer, Back to School, Halloween &
+  Autumn, Sale (Black Friday, Cyber Monday, Boxing Day, January sales…) and
+  more celebrations (Lunar New Year, Ramadan & Eid, Diwali). That is 29
+  occasions in all. Mother's and Father's Day follow the store's country, for
+  example March in the UK or March 19 in Spain and Italy, and Pro stores can
+  add one entry per market.
+* **Styles:** Funny / Cartoon (googly faces and puns), Doodle, Classic, Minimal,
+  Cute / Kawaii, Watercolor, Retro, Pixel Art, Flat, Luxe (gold foil, dark
+  themes), Paper Cut, Neon / Glow, 3D / Clay and Folk / Scandinavian. Festoon delivers everything
 through a **Theme App Extension**, so turning the app embed off, or
 uninstalling, removes every decoration at once.
 
@@ -26,7 +38,7 @@ uninstalling, removes every decoration at once.
 
   | Plan | Price | What you get |
   |---|---|---|
-  | Free | $0 | 1 pack, Flat and Doodle styles, particles, header and corners, small "Festoon" credit |
+  | Free | $0 | 1 pack, Flat, Doodle and Minimal styles, particles, header and corners, small "Festoon" credit |
   | Season Pass | $9.99 one-time | 60 days of everything; passes stack |
   | Pro | $4.99/month or $39/year | Everything all year, plus geo-targeting; 7-day trial |
 
@@ -35,7 +47,7 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how it fits together.
 ```
 app/                      Remix admin (routes, Polaris components, server libs)
 packages/core/            @festoon/core: config parsing, scheduling/timezones, plans, billing state, targeting
-packages/runtime/         storefront runtime + 5 style kits + admin preview bridge (built with esbuild)
+packages/runtime/         storefront runtime + 14 style kits + per-occasion art chunks + admin preview bridge (built with esbuild)
 extensions/festoon-theme/ theme app extension: app embed + hero/countdown/badge app blocks + built assets
 prisma/                   Session, Shop (draft config), BillingEvent, Upload
 scripts/                  fixture server, Lighthouse before/after, texture generator
@@ -148,7 +160,7 @@ See [reports/lighthouse.md](reports/lighthouse.md). The report uses applied
 Safeguards:
 
 * inline idle loader;
-* style chunks loaded on demand;
+* style and art chunks loaded on demand (only the active occasion's ornaments);
 * device tiers and DPR caps;
 * FPS-based particle shedding and auto-stop;
 * pause when the tab is hidden or the canvas is off-screen;

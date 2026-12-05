@@ -43,18 +43,36 @@ Admin (Remix + Polaris)  ──publish──▶  AppInstallation app-data metafi
 
 ## Packs = occasion × style
 
-18 occasions × 5 styles = 90 packs, built from parts rather than 90
-hand-made asset sets:
+29 occasions × 14 styles = 406 packs, built from parts rather than 406
+hand-made asset sets. Occasions are grouped into 13 **collections**
+(`core/collections.ts`) for the gallery and the yearly schedule; the calendar
+(`core/schedule/calendar.ts`) gives each occasion one or more date windows,
+including movable feasts (Easter, US federal holidays) and per-country
+Mother's and Father's Days.
 
 * An **occasion** (`core/occasions.ts`) supplies a palette, motifs, the default
   particle shape and header decor, and badge/ribbon copy.
 * A **style** (`runtime/src/styles/*`) is a renderer that turns motif
   primitives (paths, circles…) into SVG/canvas with its own treatment:
-  * **Classy:** thin metallic strokes.
+  * **Cartoon:** thick ink outlines, drop shadow, googly faces and a pun.
   * **Doodle:** wobbly sketch strokes and an offset fill.
+  * **Classic:** gradients, shading and generated WebP textures.
+  * **Minimal:** single-weight line art.
+  * **Kawaii:** pastel palette with small smiling faces.
+  * **Watercolor:** soft washes with a paper-bleed filter.
+  * **Retro:** vintage palette, halftone, offset print and grain.
+  * **Pixel Art:** rasterised to a coarse grid.
   * **Flat:** solid fills.
-  * **Retro:** vintage palette, offset print and grain.
-  * **Realistic:** gradients, shading and generated WebP textures.
+  * **Luxe:** gold foil line work, best on dark themes.
+  * **Paper Cut:** layered paper shadows and stitched edges.
+  * **Neon:** glowing tubes, best on dark themes.
+  * **Clay:** puffy lighting for a 3D look.
+  * **Folk:** Scandinavian stitching and dotted pattern.
+  Old packs saved as Classy or Realistic load as Luxe and Classic.
+* **Art** is split by occasion: `festoon.js` carries no ornaments, and the
+  storefront fetches one style chunk plus `festoon-art-<occasion>.js` in
+  parallel. Motifs placed into headers and corners carry their scale (`k`),
+  so each style keeps outlines in proportion.
 * Recoloring swaps palette entries, so every pack follows the merchant's brand
   colors.
 
