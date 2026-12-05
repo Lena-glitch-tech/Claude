@@ -64,8 +64,12 @@ All of the roughly 570 third-party production dependencies are permissive (MIT, 
    * governing law;
    * the DPA's SCC choices;
    * refunds and consumer-law carve-outs.
-2. **A legal entity.** Run the business through a company (for example a Ltd, GmbH or LLC), not as an individual, so personal assets are separated from business risk.
-3. **Fill the placeholders** through environment variables (`.env.example` lists them: `LEGAL_COMPANY`, `LEGAL_ADDRESS`, `SUPPORT_EMAIL` and so on). Use a role address such as support@ or privacy@, not a personal one. The pages show a "Draft" notice until every value is set.
+2. **Who provides the app.** You can launch as an individual: Shopify Partner accounts and the Billing API work for individuals, and the documents work with `LEGAL_COMPANY="Your Name, trading as Festoon"`. Know the trade-offs:
+   * **Personal liability.** As an individual (sole trader / sole proprietor) there is no separation between you and the business. If a merchant or shopper sues and wins more than the Terms' liability cap holds, your personal savings and assets are at risk. The cap and the indemnity in the Terms help, but courts do not always enforce them. A company (UK Ltd, Irish/EU GmbH or SARL equivalents, US LLC) separates that risk. It is cheap and quick in most countries, and you can switch later; the documents only need the new name.
+   * **Your address is published.** Privacy law requires the provider's identity and contact details in the privacy policy, and EU/UK e-commerce rules require a postal address. Use a virtual office, mail-forwarding or registered-address service rather than your home address.
+   * **Registration and tax.** In most countries you must register as self-employed and declare the income. Shopify pays partners without deducting your taxes. Check local VAT/sales-tax rules for digital services.
+   * **Insurance** (item 7) matters more without a company.
+3. **Fill the placeholders** through environment variables (`.env.example` lists them: `LEGAL_COMPANY`, `LEGAL_ADDRESS`, `SUPPORT_EMAIL` and so on). Use a dedicated support address (for example support@ your own domain, or a separate mailbox just for Festoon), not your personal email. The pages show a "Draft" notice until every value is set.
 4. **Hosting in the EU, or transfer safeguards.** `fly.toml` currently uses `primary_region = "iad"` (USA). Either move to an EU region (for example `fra` or `ams`), or make sure the provider is certified under the EU-US Data Privacy Framework or signs SCCs, and set `LEGAL_HOSTING_*` accordingly. Sign your hosting and database providers' DPAs.
 5. **Registration or representatives where required:**
    * UK: the ICO data protection fee if you process UK data;
