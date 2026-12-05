@@ -19,7 +19,7 @@ export interface StyleKit {
   paint(ctx: CanvasRenderingContext2D, prims: Prim[], palette: string[], scale: number): void;
   motif(id: string): Prim[];
   particle(shape: Exclude<ParticleShape, "custom">): Prim[][];
-  /** Index into particle("snow") variants: flakes or soft dots. */
+  /** 0: mix every snow crystal; 1: soft dots (Realistic). */
   snowVariant: number;
   header(kind: HeaderKind, W: number, H: number, motifs: string[], o?: HeaderOpts): Prim[];
   corner(size: number, motifs: string[]): Prim[];

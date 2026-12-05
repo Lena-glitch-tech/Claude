@@ -14,7 +14,8 @@ const assets = join(repo, "extensions/festoon-theme/assets");
 const pub = join(repo, "public/festoon");
 const STYLES = ["classy", "realistic", "doodle", "flat", "retro"];
 // Style chunks load on idle after `load`, one per page, so they get more room than the core.
-const BUDGET = { core: 15 * 1024, style: 14 * 1024 };
+// They carry the full ornament art (about 45 detailed motifs), hence 16 KB.
+const BUDGET = { core: 15 * 1024, style: 16 * 1024 };
 const version = JSON.parse(readFileSync(join(repo, "package.json"), "utf8")).version;
 
 const common = {

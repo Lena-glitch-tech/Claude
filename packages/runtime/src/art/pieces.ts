@@ -106,6 +106,31 @@ export function header(kind: HeaderKind, W: number, H: number, motifs: string[],
         if (j % 2) out.push({ d: circ(x, y + 9 * k, 2.4 * k), f: "#ffffff", o: 0.55 });
       }
     }
+  } else if (kind === "stockings") {
+    // A rope swag with stockings pegged along it, alternating designs, ornaments between.
+    const n = Math.max(1, Math.round(W / 260));
+    const span = W / n;
+    const socks = ["stocking", "stockingKnit", "stockingDots"];
+    let pegs = 0;
+    for (let i = 0; i < n; i++) {
+      const x0 = i * span;
+      const x1 = x0 + span;
+      if (blocked(x0, x1, safe)) continue;
+      const sw = swag(x0, x1, 4 * k, H * 0.14);
+      out.push({ d: sw.d, s: "#8a6a4a", w: 2.2 * k, line: true });
+      out.push({ d: sw.d, s: "#c9a77c", w: 0.8 * k, line: true, o: 0.8 });
+      const count = Math.max(2, Math.round(span / (70 * k)));
+      for (let j = 0; j < count; j++) {
+        const [x, y] = sw.at((j + 0.5) / count);
+        const size = H * (1.05 + rand() * 0.2);
+        const drop = rand() * 4 * k;
+        out.push({ d: `M${r1(x - size * 0.1)} ${r1(y)}L${r1(x - size * 0.1)} ${r1(y + 4 * k + drop)}`, s: "#8a6a4a", w: 1 * k, line: true });
+        out.push(...place(MOTIFS[socks[pegs++ % socks.length]], x - size * 0.5, y - size * 0.06 + drop, size));
+        out.push({ d: rect(x - size * 0.1 - 2 * k, y - 2.5 * k, 4 * k, 6 * k, 1), f: "#b08a5a" });
+      }
+      const [mx, my] = sw.at(0);
+      if (i && !blocked(mx - 10, mx + 10, safe)) out.push(...place(motifFor(motifs, i), mx - H * 0.2, my - H * 0.05, H * 0.4));
+    }
   } else {
     // icicles
     const seg = 60;

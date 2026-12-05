@@ -110,7 +110,8 @@ export const MOTIFS: Record<string, Prim[]> = {
 
 /** Particle shapes (drawn on canvas). */
 export const PARTICLE_PRIMS: Record<string, Prim[][]> = {
-  snow: [MOTIFS.snowflake, [{ d: circ(50, 50, 40), f: 0 }]],
+  // Realistic draws soft dots instead (snowVariant 1); the other styles mix every crystal type.
+  snow: [MOTIFS.snowflake, MOTIFS.snowStellar, MOTIFS.snowFern, MOTIFS.snowPlate, MOTIFS.snowArrow],
   confetti: [[{ d: rect(28, 38, 44, 24, 3), f: 0 }], [{ d: "M20 50C30 30 40 70 50 50C60 30 70 70 80 50", s: 0, w: 12, line: true }], [{ d: circ(50, 50, 22), f: 0 }]],
   leaves: [MOTIFS.leaf, [{ d: "M50 94C50 70 20 64 14 40C30 44 36 30 34 16C46 24 54 24 66 16C64 30 70 44 86 40C80 64 50 70 50 94Z", f: 0 }]],
   petals: [[{ d: "M50 8C78 30 74 76 50 92C26 76 22 30 50 8Z", f: 0 }, { d: "M50 20L50 80", s: 2, w: 2, line: true, o: 0.4 }]],

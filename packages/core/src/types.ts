@@ -22,7 +22,7 @@ export type Style = (typeof STYLES)[number];
 export const PARTICLE_SHAPES = ["snow", "confetti", "leaves", "petals", "hearts", "sparkles", "custom"] as const;
 export type ParticleShape = (typeof PARTICLE_SHAPES)[number];
 
-export const HEADER_KINDS = ["garland", "lights", "bunting", "icicles"] as const;
+export const HEADER_KINDS = ["garland", "lights", "bunting", "icicles", "stockings"] as const;
 export type HeaderKind = (typeof HEADER_KINDS)[number];
 
 export const CORNERS = ["tl", "tr", "bl", "br"] as const;

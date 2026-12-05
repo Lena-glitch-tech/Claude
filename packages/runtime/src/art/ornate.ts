@@ -628,3 +628,206 @@ export const ORNATE: Record<string, Prim[]> = {
   crescent: crescent(),
 };
 
+
+// ——— Frost, icicles and stockings ———
+
+const ICE = "#d6e9f6";
+const ICE_EDGE = "#8fb3cf";
+const ICE_DEEP = "#9fc3dd";
+const SNOWCAP = "#f4f8fc";
+
+/** One arm (pointing up from the centre) repeated six times. */
+const six = (arm: string) => spin(arm, 6);
+
+/** Stellar dendrite: broad arms ending in hexagonal plates, with side plates. */
+function snowStellar(): Prim[] {
+  const plate = (cx: number, cy: number, r: number) =>
+    poly([cx, cy - r, cx + r * 0.87, cy - r * 0.5, cx + r * 0.87, cy + r * 0.5, cx, cy + r, cx - r * 0.87, cy + r * 0.5, cx - r * 0.87, cy - r * 0.5]);
+  const arm = "M50 42L50 14M50 30L41 25M50 30L59 25M50 22L44 18.5M50 22L56 18.5";
+  return [
+    { d: six(arm), s: 0, w: 3, line: true },
+    { d: six(plate(50, 10, 5.5)), f: 0 },
+    { d: six(plate(50, 10, 2.6)), f: W, o: 0.55 },
+    { d: six(plate(40.5, 24.5, 2.6) + plate(59.5, 24.5, 2.6)), f: 0 },
+    { d: plate(50, 50, 9), f: 0 },
+    { d: plate(50, 50, 6) + six("M50 44L50 41"), s: W, w: 1, line: true, o: 0.7 },
+  ];
+}
+
+/** Fern-like dendrite: long arms with many fine parallel side branches. */
+function snowFern(): Prim[] {
+  let fine = "";
+  for (let y = 40; y > 8; y -= 3.2) {
+    const len = 2.5 + (40 - y) * 0.22 - Math.max(0, (22 - y) * 0.45);
+    if (len < 1.5) continue;
+    fine += `M50 ${n1(y)}L${pt(50 - len * 0.87, y - len * 0.5)}M50 ${n1(y)}L${pt(50 + len * 0.87, y - len * 0.5)}`;
+  }
+  return [
+    { d: six("M50 46L50 4"), s: 0, w: 2.6, line: true },
+    { d: six(fine), s: 0, w: 1.1, line: true },
+    { d: circ(50, 50, 4.5), f: 0 },
+    { d: six(poly([50, 1, 52, 4.5, 50, 7, 48, 4.5])), f: 0 },
+  ];
+}
+
+/** Hexagonal plate crystal with ridges and a sectored pattern. */
+function snowPlate(): Prim[] {
+  const hex = (r: number, rot = -90) => star(50, 50, r, r, 6, rot);
+  let ridges = "";
+  for (let i = 0; i < 6; i++) ridges += rotatePath("M50 50L50 10", i * 60);
+  return [
+    { d: hex(42), f: 0, o: 0.25 },
+    { d: hex(42), s: 0, w: 2.4, line: true },
+    { d: hex(31), s: 0, w: 1.4, line: true, o: 0.9 },
+    { d: hex(20), s: 0, w: 1.4, line: true, o: 0.9 },
+    { d: ridges, s: 0, w: 1.8, line: true },
+    { d: six("M50 22L45 16M50 22L55 16M50 33L46 28M50 33L54 28"), s: 0, w: 1.1, line: true },
+    { d: hex(8), f: 0 },
+    { d: six(circ(50, 6, 1.6)), f: 0 },
+  ];
+}
+
+/** Needle-and-arrow crystal with an inner six-pointed outline. */
+function snowArrow(): Prim[] {
+  const tri = (r: number, rot: number) => star(50, 50, r, r, 3, rot);
+  return [
+    { d: six("M50 44L50 6M50 14L44 20M50 14L56 20M50 24L46 28M50 24L54 28"), s: 0, w: 2.4, line: true },
+    { d: tri(20, -90) + tri(20, 90), s: 0, w: 1.6, line: true },
+    { d: six(poly([50, 2, 55, 10, 50, 8, 45, 10])), f: 0 },
+    { d: circ(50, 50, 4), f: 0 },
+    { d: six(circ(50, 34, 1.4)), f: 0 },
+  ];
+}
+
+/** Frosted glass bauble with an etched snowflake and frost speckles. */
+function frostBauble(): Prim[] {
+  let speckle = "";
+  const rand = (i: number) => Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1;
+  for (let i = 0; i < 26; i++) {
+    const a = rand(i) * TAU;
+    const r = 18 + rand(i + 50) * 13;
+    speckle += circ(50 + Math.cos(a) * r, 60 + Math.sin(a) * r, 0.6 + rand(i + 99) * 0.9);
+  }
+  const flake = spin("M50 60L50 40M50 52L45 47M50 52L55 47M50 45L47 42M50 45L53 42", 6, 50, 60);
+  return [
+    { d: "M50 15C42 3 58 0 50 13", s: 2, w: 2.2, line: true },
+    { d: circ(50, 60, 33), f: 0 },
+    { d: circ(50, 60, 33), f: W, o: 0.18 },
+    { d: "M20 46Q50 30 80 46", s: W, w: 5, line: true, o: 0.35 },
+    { d: flake, s: W, w: 1.8, line: true, o: 0.9 },
+    { d: circ(50, 60, 2.6), f: W, o: 0.9 },
+    { d: speckle, f: W, o: 0.75 },
+    { d: "M22 66Q50 84 78 66", s: W, w: 1, line: true, o: 0.5 },
+    { d: poly([41, 14, 59, 14, 57, 27, 43, 27]), f: 2 },
+    { d: "M44 15L45 26M48 15L48.5 26M52 15L51.5 26M56 15L55 26", s: INK, w: 0.8, line: true, o: 0.3 },
+    { d: "M28 52C28 40 36 33 44 31C37 37 33 44 32 54Z", f: W, o: 0.5 },
+  ];
+}
+
+/** A cluster of icicles hanging from a snowy ledge. */
+function icicleCluster(): Prim[] {
+  const spikes: [number, number, number][] = [
+    [16, 46, 6],
+    [28, 78, 8],
+    [40, 58, 6],
+    [52, 94, 9],
+    [64, 66, 7],
+    [76, 84, 8],
+    [88, 50, 6],
+  ];
+  let body = "";
+  let shade = "";
+  let shine = "";
+  let drops = "";
+  for (const [x, len, hw] of spikes) {
+    body += `M${x - hw} 20C${x - hw * 0.8} ${n1(20 + len * 0.4)} ${x - 1} ${n1(len - 4)} ${x} ${len}C${x + 1} ${n1(len - 4)} ${x + hw * 0.8} ${n1(20 + len * 0.4)} ${x + hw} 20Z`;
+    shade += `M${x + hw * 0.15} 20C${x + hw * 0.2} ${n1(20 + len * 0.4)} ${x + 0.5} ${n1(len - 6)} ${x} ${len}C${x + 1} ${n1(len - 4)} ${x + hw * 0.8} ${n1(20 + len * 0.4)} ${x + hw} 20Z`;
+    shine += `M${n1(x - hw * 0.45)} 24L${n1(x - hw * 0.12)} ${n1(20 + (len - 20) * 0.6)}`;
+    drops += ell(x, len + 4.5, 1.3, 1.9);
+  }
+  let rings = "";
+  for (const [x, len, hw] of spikes) for (let y = 30; y < len - 10; y += 11) rings += `M${n1(x - hw * 0.6 * (1 - (y - 20) / len))} ${y}Q${x} ${y + 1.6} ${n1(x + hw * 0.6 * (1 - (y - 20) / len))} ${y}`;
+  return [
+    { d: body, f: ICE, s: ICE_EDGE, w: 1 },
+    { d: shade, f: ICE_DEEP, o: 0.45 },
+    { d: rings, s: ICE_EDGE, w: 0.7, line: true, o: 0.6 },
+    { d: shine, s: W, w: 1.6, line: true, o: 0.85 },
+    { d: drops, f: ICE, s: ICE_EDGE, w: 0.6 },
+    { d: "M4 22C4 12 12 8 20 12C26 4 38 4 44 10C52 2 66 4 70 12C78 6 92 8 96 18L96 24L4 24Z", f: SNOWCAP, s: ICE_EDGE, w: 1 },
+    { d: "M10 16C16 12 22 13 26 16M48 10C54 7 60 8 64 12M76 12C82 10 88 12 92 16", s: W, w: 1.4, line: true, o: 0.9 },
+  ];
+}
+
+// Stocking: toe to the left, heel bottom-right, cuff on top.
+const SOCK = "M34 26L66 26L66 62C66 81 57 93 42 93L24 93C10 93 7 76 20 71L34 65Z";
+const HEEL = "M66 60C66 80 57 93 44 93C51 85 55 76 54 62Z";
+const TOE = "M24 93C10 93 7 76 20 71L28 68C23 77 24 88 32 93Z";
+
+function cuff(): Prim[] {
+  let scallop = "M30 28";
+  for (let i = 0; i < 6; i++) scallop += `Q${n1(30 + i * 6.67 + 3.33)} 33 ${n1(30 + (i + 1) * 6.67)} 28`;
+  return [
+    { d: "M37 12C31 2 43 -1 41 12", s: INK, w: 1.6, line: true, o: 0.7 },
+    { d: rect(30, 11, 40, 17, 5) + scallop + "L70 28L30 28Z", f: W, s: ICE_EDGE, w: 0.8 },
+    { d: circ(36, 17, 1.6) + circ(45, 21, 1.4) + circ(55, 16, 1.6) + circ(63, 22, 1.4) + circ(50, 13.5, 1.1), f: ICE_DEEP, o: 0.45 },
+  ];
+}
+
+function stockingStripes(): Prim[] {
+  let stripes = "";
+  for (let y = 33; y < 62; y += 9) stripes += rect(34, y, 32, 4.2);
+  stripes += "M34 66L41 63L45 72L28 79L24 73Z";
+  return [
+    { d: SOCK, f: 0 },
+    { d: stripes, f: W, o: 0.92 },
+    { d: HEEL + TOE, f: 1 },
+    { d: SOCK, s: INK, w: 1, line: true, o: 0.25 },
+    ...cuff(),
+  ];
+}
+
+function stockingKnit(): Prim[] {
+  let zig = "";
+  for (const y of [36, 58]) {
+    zig += "M34 " + y;
+    for (let i = 1; i <= 8; i++) zig += `L${34 + i * 4} ${i % 2 ? y - 3.5 : y}`;
+  }
+  const flake = spin("M50 47L50 40M50 43.5L47.5 41M50 43.5L52.5 41", 6, 50, 47);
+  return [
+    { d: SOCK, f: 1 },
+    { d: rect(34, 31, 32, 9) + rect(34, 53, 32, 9), f: 0 },
+    { d: zig, s: W, w: 1.4, line: true },
+    { d: flake, s: W, w: 1.4, line: true },
+    { d: circ(40, 47, 1.2) + circ(60, 47, 1.2) + circ(30, 80, 1.3) + circ(38, 86, 1.3) + circ(48, 82, 1.3) + circ(56, 76, 1.3), f: W, o: 0.9 },
+    { d: HEEL + TOE, f: 0 },
+    { d: SOCK, s: INK, w: 1, line: true, o: 0.25 },
+    ...cuff(),
+  ];
+}
+
+function stockingDots(): Prim[] {
+  let polka = "";
+  for (let y = 34; y < 62; y += 8) for (let x = 39 + ((y / 8) % 2) * 4; x < 64; x += 8) polka += circ(x, y, 1.7);
+  polka += circ(30, 78, 1.7) + circ(40, 74, 1.7) + circ(36, 84, 1.7) + circ(48, 84, 1.7);
+  return [
+    { d: SOCK, f: 2 },
+    { d: polka, f: W, o: 0.85 },
+    { d: HEEL + TOE, f: 0 },
+    { d: "M46 93C51 86 54 78 54 70", s: INK, w: 0.8, line: true, o: 0.25 },
+    { d: SOCK, s: INK, w: 1, line: true, o: 0.25 },
+    { d: star(50, 46, 6, 2.4, 5), f: 0 },
+    ...cuff(),
+  ];
+}
+
+Object.assign(ORNATE, {
+  snowStellar: snowStellar(),
+  snowFern: snowFern(),
+  snowPlate: snowPlate(),
+  snowArrow: snowArrow(),
+  frostBauble: frostBauble(),
+  icicles: icicleCluster(),
+  stocking: stockingStripes(),
+  stockingKnit: stockingKnit(),
+  stockingDots: stockingDots(),
+});

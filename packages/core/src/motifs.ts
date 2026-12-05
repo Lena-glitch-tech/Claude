@@ -2,8 +2,8 @@
 import type { Occasion } from "./types";
 
 export const OCCASION_MOTIFS: Record<Occasion, string[]> = {
-  christmas: ["holly", "bauble", "star", "pine", "poinsettia", "bell", "candyCane", "pinecone"],
-  winter: ["snowflake", "pine", "mitten", "pinecone"],
+  christmas: ["holly", "bauble", "star", "pine", "poinsettia", "bell", "candyCane", "stocking", "pinecone", "frostBauble"],
+  winter: ["snowflake", "snowStellar", "icicles", "snowFern", "frostBauble", "snowPlate", "pine", "snowArrow", "mitten", "pinecone"],
   halloween: ["pumpkin", "bat", "web", "moon"],
   autumn: ["leaf", "acorn", "mushroom"],
   spring: ["blossom", "tulip", "butterfly"],

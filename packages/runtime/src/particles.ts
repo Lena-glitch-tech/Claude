@@ -118,7 +118,7 @@ export class ParticleField {
       return;
     }
     const variants = kit ? kit.particle(shape) : [];
-    const pick = shape === "snow" && kit ? [variants[kit.snowVariant] ?? variants[0]] : variants;
+    const pick = shape === "snow" && kit?.snowVariant ? variants.slice(0, 1) : variants;
     for (const color of this.colors()) {
       const list = pick.length ? pick : [null];
       for (const prims of list) {
