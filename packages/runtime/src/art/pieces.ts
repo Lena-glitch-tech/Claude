@@ -112,11 +112,12 @@ export function header(kind: HeaderKind, W: number, H: number, motifs: string[],
     for (let x0 = 0; x0 < W; x0 += seg) {
       const x1 = Math.min(W, x0 + seg);
       if (blocked(x0, x1, safe)) continue;
-      out.push({ d: `M${x0} 0H${x1}V${r1(7 * k)}Q${r1((x0 + x1) / 2)} ${r1(12 * k)} ${x0} ${r1(7 * k)}Z`, f: 3, s: 1, w: 0.8 });
+      out.push({ d: `M${x0} 0H${x1}V${r1(7 * k)}Q${r1((x0 + x1) / 2)} ${r1(12 * k)} ${x0} ${r1(7 * k)}Z`, f: "#f4f8fc", s: "#a9c4da", w: 0.8 });
       for (let x = x0 + 6 + rand() * 6; x < x1 - 6; x += 14 + rand() * 10) {
         const len = (14 + rand() * 40) * k;
         const half = (3 + rand() * 3) * k;
-        out.push({ d: `M${r1(x - half)} ${r1(6 * k)}L${r1(x)} ${r1(6 * k + len)}L${r1(x + half)} ${r1(6 * k)}Z`, f: 2, s: 1, w: 0.8, o: 0.95 });
+        out.push({ d: `M${r1(x - half)} ${r1(6 * k)}L${r1(x)} ${r1(6 * k + len)}L${r1(x + half)} ${r1(6 * k)}Z`, f: "#d6e9f6", s: "#8fb3cf", w: 0.8, o: 0.95 });
+        out.push({ d: `M${r1(x + half * 0.2)} ${r1(6 * k)}L${r1(x)} ${r1(6 * k + len)}L${r1(x + half)} ${r1(6 * k)}Z`, f: "#9fc3dd", o: 0.45 });
         out.push({ d: `M${r1(x - half * 0.3)} ${r1(8 * k)}L${r1(x - half * 0.1)} ${r1(6 * k + len * 0.6)}`, s: "#ffffff", w: 1, line: true, o: 0.8 });
       }
     }
