@@ -68,7 +68,7 @@ We do not sell personal data and do not give it to advertisers or data brokers.
 
 ## 5. International transfers
 
-Our servers are located in {{HOSTING_REGION}}. If personal data from the EEA, the UK or Switzerland is processed in a country without an adequacy decision, we use the European Commission's Standard Contractual Clauses (with the UK Addendum and Swiss amendments where relevant) and additional safeguards where needed.
+Festoon is operated from Indonesia, and our servers are located in {{HOSTING_REGION}}. If personal data from the EEA, the UK or Switzerland is processed in a country without an adequacy decision, we use the European Commission's Standard Contractual Clauses (with the UK Addendum and Swiss amendments where relevant) and additional safeguards where needed. For transfers out of Indonesia, we take the measures required by Article 56 of Indonesia's Personal Data Protection Law (Law No. 27 of 2022): adequate protection in the destination country, or binding contractual safeguards with our providers, or your consent.
 
 ## 6. Security
 
@@ -82,11 +82,11 @@ We use the following measures:
 * rate limiting;
 * deletion of data we no longer need.
 
-No system is perfectly secure. If a personal data breach affects you, we will tell you and the authorities as the law requires.
+No system is perfectly secure. If a personal data breach affects you, we will tell you and the authorities as the law requires (under Indonesian law, within 3 × 24 hours).
 
 ## 7. Your rights
 
-Depending on where you live (for example under the GDPR, UK GDPR, Swiss FADP, or the CCPA/CPRA and other US state laws), you can ask to:
+Depending on where you live (for example under the GDPR, UK GDPR, Swiss FADP, Indonesia's Personal Data Protection Law, or the CCPA/CPRA and other US state laws), you can ask to:
 
 * access your data;
 * correct it;

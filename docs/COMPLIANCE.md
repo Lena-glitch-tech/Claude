@@ -98,3 +98,21 @@ All of the roughly 570 third-party production dependencies are permissive (MIT, 
 | In-app links | Settings → Legal and privacy (all documents and the privacy-policy text), Plans (terms acceptance), Home footer, Boosters (fair promotions guide) |
 | Placeholder filling | `app/lib/legal.server.ts` |
 | Tests | `app/lib/__tests__/legal.test.ts` (placeholders, links, storage disclosure), `app/lib/__tests__/uplift.test.ts` (endpoint validation), `tests/e2e/boosters.spec.ts` (consent gating, booster behaviour) |
+
+## 4. Operating from Indonesia
+
+Checked on 5 December 2026 from public sources; rules here are changing fast, so confirm each point with an Indonesian lawyer or tax consultant (konsultan pajak).
+
+| Topic | What applies | What to do |
+|---|---|---|
+| Business registration | Even as an individual (usaha perseorangan) you get a business ID (NIB) through OSS (oss.go.id). It is free. | Register on OSS with a KBLI code for software or digital platforms (for example 62019 or 58200; OSS helps choose). |
+| Limited liability option | **PT Perorangan**: a one-person company for micro and small businesses. Founder must be an Indonesian citizen, 17+. No notary deed; filed online through AHU with a state fee of about Rp50,000 (2025 figure). | Recommended once the app earns money: it separates your personal assets. Keep business and personal money in separate accounts, or the protection can be lost. |
+| Income tax | Individuals: turnover up to Rp500 million a year is tax-free; above that, final income tax of 0.5% of turnover (PP 55/2022), while turnover stays under Rp4.8 billion. A PT Perorangan pays 0.5% from the first rupiah, for a limited number of years. The government is revising these rules (PP 20/2026). | Use your NIK as tax ID, keep monthly turnover records, file the annual SPT. Fill in Shopify's tax form (W-8BEN for non-US partners) in the Partner Dashboard. |
+| VAT (PPN) | Only required above Rp4.8 billion turnover a year. | Nothing for now. |
+| Electronic system registration (PSE Lingkup Privat, Permenkominfo 5/2020) | Online services provided or operated in Indonesia must register with Komdigi; registration is done through OSS. | Register when you get your NIB. It is free. |
+| Data protection (UU PDP 27/2022) | Applies to you as an Indonesian operator. Breach notice within 3 × 24 hours. Cross-border transfers (servers abroad) need equivalent protection or safeguards. Implementing rules (PP 33/2026) take effect 16 January 2027; the data protection agency is not running yet. | Covered in the privacy policy. Sign your hosting provider's data processing agreement. Hosting abroad is allowed for private operators. |
+| EU and UK customers | GDPR and UK GDPR still apply when EU/UK merchants use the app, wherever you live. | Ask a lawyer whether you need an EU (Art. 27) representative or whether the "occasional processing" exemption covers you; representative services exist from about €100–300 a year. |
+| Governing law in the Terms | Indonesian law with courts in your city is simplest for you to defend. International arbitration (for example SIAC Singapore) is more neutral but costs more. | Set `LEGAL_GOVERNING_LAW="the Republic of Indonesia"` and `LEGAL_COURTS` to your district court, for example `the South Jakarta District Court`. |
+| Language of contracts (Law 24/2009) | Contracts with Indonesian parties must be in Bahasa Indonesia. | If you have Indonesian merchants, add an Indonesian translation of the Terms; the English version alone may not hold up against them. |
+| Address | Your privacy policy must show an address; a PT also needs a registered domicile. | A virtual office (common in Jakarta and other cities) keeps your home address private. Check it is in a zone where business registration is allowed. |
+
