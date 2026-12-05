@@ -24,6 +24,7 @@ import { PackPreview } from "../components/PackPreview";
 import { LockBadge, UpgradeBanner } from "../components/PlanGate";
 import { useI18n } from "../i18n";
 import { langOf } from "../i18n/lang.server";
+import { Mascot } from "../components/Brand";
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
   const { admin, session } = await authenticate.admin(request);
@@ -98,30 +99,35 @@ export default function Gallery() {
           ))}
         </InlineGrid>
         <Card>
-          <BlockStack gap="300">
-            <InlineStack align="space-between" blockAlign="center" gap="200">
-              <BlockStack gap="100">
-                <Text as="h2" variant="headingMd">{text.label}</Text>
-                <Text as="p" tone="subdued">{text.blurb}</Text>
+          <InlineStack gap="400" wrap={false} blockAlign="center">
+            <Mascot width={104} className="gf-hide-narrow" />
+            <div style={{ flex: 1, minWidth: 0 }}>
+              <BlockStack gap="300">
+                <InlineStack align="space-between" blockAlign="center" gap="200">
+                  <BlockStack gap="100">
+                    <Text as="h2" variant="headingMd">{text.label}</Text>
+                    <Text as="p" tone="subdued">{text.blurb}</Text>
+                  </BlockStack>
+                  <Badge tone="info">{text.when}</Badge>
+                </InlineStack>
+                <InlineGrid columns={{ xs: 1, sm: 2 }} gap="300">
+                  <Select
+                    label={t("gallery.occasion")}
+                    options={[{ label: meta.occasions.length > 1 ? t("gallery.allStyles", { occasion: occ(meta.lead) }) : occ(meta.lead), value: "all" }, ...meta.occasions.map((o) => ({ label: occ(o), value: o }))]}
+                    value={occasion}
+                    onChange={(v) => { setOccasion(v as typeof occasion); setLimit(15); }}
+                  />
+                  <Select
+                    label={t("gallery.style")}
+                    options={[{ label: t("gallery.styleAll"), value: "all" }, ...STYLES.map((s) => ({ label: can.useStyle(plan, s) ? styleName(s) : t("common.paidSuffix", { label: styleName(s) }), value: s }))]}
+                    value={style}
+                    onChange={(v) => { setStyle(v as typeof style); setLimit(15); }}
+                    helpText={style === "all" ? t("gallery.styleHelp") : styleDesc(style)}
+                  />
+                </InlineGrid>
               </BlockStack>
-              <Badge tone="info">{text.when}</Badge>
-            </InlineStack>
-            <InlineGrid columns={{ xs: 1, sm: 2 }} gap="300">
-              <Select
-                label={t("gallery.occasion")}
-                options={[{ label: meta.occasions.length > 1 ? t("gallery.allStyles", { occasion: occ(meta.lead) }) : occ(meta.lead), value: "all" }, ...meta.occasions.map((o) => ({ label: occ(o), value: o }))]}
-                value={occasion}
-                onChange={(v) => { setOccasion(v as typeof occasion); setLimit(15); }}
-              />
-              <Select
-                label={t("gallery.style")}
-                options={[{ label: t("gallery.styleAll"), value: "all" }, ...STYLES.map((s) => ({ label: can.useStyle(plan, s) ? styleName(s) : t("common.paidSuffix", { label: styleName(s) }), value: s }))]}
-                value={style}
-                onChange={(v) => { setStyle(v as typeof style); setLimit(15); }}
-                helpText={style === "all" ? t("gallery.styleHelp") : styleDesc(style)}
-              />
-            </InlineGrid>
-          </BlockStack>
+            </div>
+          </InlineStack>
         </Card>
         <InlineGrid columns={{ xs: 1, sm: 2, lg: 3 }} gap="400">
           {shown.map(({ occasion: o, style: s }) => {
