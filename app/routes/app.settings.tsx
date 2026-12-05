@@ -9,6 +9,7 @@ import { getBilling } from "../lib/billing.server";
 import { getThemeInfo } from "../lib/theme.server";
 import { publish } from "../lib/publish.server";
 import { useI18n } from "../i18n";
+import { Mascot } from "../components/Brand";
 import { LegalLinks, PolicySnippet } from "../components/LegalLinks";
 import { resolveLang, setAdminLang } from "../i18n/lang.server";
 
@@ -107,9 +108,11 @@ export default function Settings() {
 
         <Layout.AnnotatedSection title={t("settings.credit")} description={t("settings.creditHelp")}>
           <Card>
-            <BlockStack gap="200">
+            <InlineStack align="space-between" blockAlign="center" gap="400" wrap={false}>
               <Checkbox label={t("settings.creditShow")} checked={s.poweredBy} onChange={(v) => setS({ ...s, poweredBy: v })} />
-            </BlockStack>
+              {/* The fox brightens and hops when the credit is on: a small thank-you. */}
+              <Mascot width={80} className={`gf-credit-mascot gf-hide-narrow${s.poweredBy ? " is-on" : ""}`} />
+            </InlineStack>
           </Card>
         </Layout.AnnotatedSection>
 

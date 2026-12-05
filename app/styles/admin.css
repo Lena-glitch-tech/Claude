@@ -4,3 +4,6 @@
 .gf-thanks-mascot { margin-block: -4px; animation: gf-hop 0.9s cubic-bezier(.3,1.6,.5,1) both; }
 @keyframes gf-hop { from { transform: translateY(14px) scale(.85); opacity: 0; } to { transform: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .gf-thanks-mascot { animation: none; } }
+.gf-credit-mascot { opacity: .45; filter: saturate(.3); transition: opacity .3s, filter .3s, transform .45s cubic-bezier(.3,1.8,.5,1); }
+.gf-credit-mascot.is-on { opacity: 1; filter: none; transform: translateY(-4px) rotate(-4deg); }
+@media (prefers-reduced-motion: reduce) { .gf-credit-mascot { transition: none; } .gf-credit-mascot.is-on { transform: none; } }
