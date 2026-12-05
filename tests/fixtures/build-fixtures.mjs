@@ -38,7 +38,10 @@ const dawnHeader = `<div class="announcement-bar" role="region"><p class="announ
 <div class="header__icons"><a href="/search" class="header__icon header__icon--search" aria-label="Search">⌕</a><a href="/account/login" class="header__icon header__icon--account" aria-label="Account">◯</a><a href="/cart" class="header__icon header__icon--cart" id="cart-icon-bubble" aria-label="Cart">🛒<span class="cart-count-bubble">2</span></a></div></header></sticky-header>`;
 
 const cartDrawer = `<cart-drawer class="drawer"><div class="drawer__inner" role="dialog" aria-modal="true" aria-label="Your cart"><h2>Your cart</h2><a href="/checkout" class="button" id="checkout">Check out</a><button type="button" class="drawer__close" onclick="this.closest('cart-drawer').classList.remove('active');document.body.classList.remove('overflow-hidden')">Close</button></div></cart-drawer>
+<div class="search-modal modal__content" role="dialog" aria-modal="true" aria-label="Search"><input type="search" aria-label="Search"></div>
 <script>document.getElementById('cart-icon-bubble').addEventListener('click',function(e){e.preventDefault();document.querySelector('cart-drawer').classList.add('active');document.body.classList.add('overflow-hidden')});</script>`;
+// Like Dawn and Shopify's test-data theme, the closed cart drawer and search box stay in the
+// page with aria-modal="true": the drawer parked off-canvas, the search box faded out (base.css).
 
 const pages = {
   // Dawn-family (Dawn, Refresh, Sense, Craft share this markup).

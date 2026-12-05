@@ -236,10 +236,15 @@ export function mountBoost(o: BoostOpts): { destroy(): void } | null {
   addEventListener("scroll", queuePlace, { passive: true });
   const mo = new MutationObserver(queuePlace);
   mo.observe(doc.documentElement, { attributes: true, subtree: true, attributeFilter: ["class", "open", "aria-hidden"] });
+  // Dialogs that slide or fade in are only "on screen" once their animation ends.
+  doc.addEventListener("transitionend", queuePlace, true);
+  doc.addEventListener("animationend", queuePlace, true);
   const tick = setInterval(() => dock.classList.toggle("gf-anim", o.animate()), 1000);
   cleanups.push(() => {
     removeEventListener("resize", queuePlace);
     removeEventListener("scroll", queuePlace);
+    doc.removeEventListener("transitionend", queuePlace, true);
+    doc.removeEventListener("animationend", queuePlace, true);
     mo.disconnect();
     clearInterval(tick);
   });

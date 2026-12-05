@@ -86,12 +86,15 @@ test("pause control stops animation and persists", async ({ page }) => {
 
 test("decor hides while the cart drawer is open", async ({ page }) => {
   await open(page, `/dawn-product.html?pack=christmas-luxe&els=${ALL}`);
+  // The closed drawer and search box carry aria-modal="true" too: they must not count as open.
+  await expect(page.locator(".gf-fx")).not.toHaveClass(/gf-hide/);
   await page.evaluate(() => {
     document.querySelector("cart-drawer")!.classList.add("active");
     document.body.classList.add("overflow-hidden");
   });
   await expect(page.locator(".gf-fx")).toHaveClass(/gf-hide/);
   expect(await page.evaluate(() => window.Glintfox.scene?.field?.running)).toBe(false);
+  await expect(page.locator("#checkout")).toBeInViewport({ ratio: 1 }); // the drawer slides in
   expect(await clickable(page, "#checkout")).toEqual([true]);
   await page.locator(".drawer__close").click();
   await expect(page.locator(".gf-fx")).not.toHaveClass(/gf-hide/);

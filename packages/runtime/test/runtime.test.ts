@@ -111,6 +111,23 @@ describe("Scene (static mode)", () => {
     expect(isOverlayOpen()).toBe(true);
     document.body.classList.remove("overflow-hidden");
   });
+
+  it("counts aria-modal dialogs only while they are on screen", () => {
+    document.body.innerHTML = `<div id="d" role="dialog" aria-modal="true"></div>`;
+    const d = document.getElementById("d")!;
+    const at = (x: number, w: number, h: number) => (d.getBoundingClientRect = () => ({ x, y: 0, left: x, top: 0, width: w, height: h, right: x + w, bottom: h, toJSON() {} }) as DOMRect);
+    at(innerWidth, 400, 600); // parked off-canvas, like Dawn's closed cart drawer
+    expect(isOverlayOpen()).toBe(false);
+    at(innerWidth - 400, 44, 2); // collapsed, like a closed search box
+    expect(isOverlayOpen()).toBe(false);
+    at(innerWidth - 400, 400, 600);
+    // jsdom has no checkVisibility; stand in for the browser's opacity/visibility check.
+    d.checkVisibility = () => getComputedStyle(d).opacity !== "0";
+    d.style.opacity = "0"; // faded out
+    expect(isOverlayOpen()).toBe(false);
+    d.style.opacity = "";
+    expect(isOverlayOpen()).toBe(true);
+  });
 });
 
 describe("ornament library", () => {

@@ -272,14 +272,21 @@ export class Scene {
       pg.classList.toggle("gf-hide", open);
       this.syncRunning();
     };
-    const mo = new MutationObserver(() => {
+    const queue = () => {
       if (!queued) {
         queued = true;
         requestAnimationFrame(check);
       }
-    });
+    };
+    const mo = new MutationObserver(queue);
     mo.observe(doc.documentElement, { attributes: true, subtree: true, attributeFilter: ["class", "open", "aria-hidden", "aria-modal"] });
-    this.cleanups.push(() => mo.disconnect());
+    // Dialogs that slide or fade in are only "on screen" once their animation ends.
+    const ends = ["transitionend", "animationend"];
+    for (const e of ends) doc.addEventListener(e, queue, true);
+    this.cleanups.push(() => {
+      mo.disconnect();
+      for (const e of ends) doc.removeEventListener(e, queue, true);
+    });
     check();
   }
 

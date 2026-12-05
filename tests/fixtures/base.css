@@ -25,9 +25,11 @@ sticky-header{display:block;position:sticky;top:0;z-index:3;background:#fff;bord
 .rich-text{padding:48px 20px;text-align:center}
 .footer{border-top:1px solid #eee;margin-top:48px;padding:32px 0;font-size:14px}
 .footer ul{list-style:none;padding:0;display:flex;gap:16px}
-cart-drawer{position:fixed;inset:0;z-index:1000;display:none;background:rgba(0,0,0,.4)}
-cart-drawer.active{display:block}
-.drawer__inner{position:absolute;right:0;top:0;bottom:0;width:380px;max-width:90vw;background:#fff;padding:24px}
+cart-drawer{position:fixed;inset:0;z-index:1000;visibility:hidden;background:rgba(0,0,0,.4);transition:visibility .2s}
+cart-drawer.active{visibility:visible}
+.drawer__inner{position:absolute;right:0;top:0;bottom:0;width:380px;max-width:90vw;background:#fff;padding:24px;transform:translateX(100%);transition:transform .2s}
+cart-drawer.active .drawer__inner{transform:none}
+.search-modal{position:absolute;top:52px;right:120px;width:44px;height:2px;overflow:hidden;opacity:0}
 .overflow-hidden{overflow:hidden}
 .product{display:grid;grid-template-columns:1fr 1fr;gap:32px;padding-top:32px}
 .product img{width:100%;height:auto}

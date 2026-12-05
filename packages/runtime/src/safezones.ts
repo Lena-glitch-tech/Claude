@@ -27,7 +27,7 @@ export const SAFE_SELECTORS = [
   "[data-glintfox-safe]",
 ].join(",");
 
-/** Elements that mean a drawer or modal is open; decor hides while any is rendered. */
+/** Theme state that exists only while a drawer or modal is open; decor hides while any is rendered. */
 export const OVERLAY_SELECTORS = [
   "cart-drawer.active",
   "cart-drawer.is-open",
@@ -41,12 +41,19 @@ export const OVERLAY_SELECTORS = [
   "menu-drawer details[open]",
   "header-drawer details[open]",
   "dialog[open]",
-  "[aria-modal='true']:not([aria-hidden='true']):not([hidden])",
   ".modal.is-open",
   ".modal--is-active",
   "body.overflow-hidden",
   "html.js-drawer-open",
 ].join(",");
+
+/**
+ * Dialog markup. Many themes (Dawn and Shopify's test-data theme among them) keep
+ * their closed cart drawer and search box in the page with aria-modal="true", so
+ * these count only while actually on screen: sizeable, in the viewport, not
+ * hidden or fully transparent.
+ */
+export const MODAL_SELECTORS = "[aria-modal=true]";
 
 export interface Box {
   x: number;
@@ -86,5 +93,15 @@ export function isOverlayOpen(doc: Document = document): boolean {
     if (el.closest(".gf-root")) continue;
     if (el === doc.body || el === doc.documentElement || el.getClientRects().length) return true;
   }
-  return false;
+  return [...doc.querySelectorAll<HTMLElement>(MODAL_SELECTORS)].some((el) => !el.closest(".gf-root") && isShown(el));
+}
+
+/**
+ * On screen for real: a closed drawer parked off-canvas or a collapsed search box is
+ * not. checkVisibility also catches faded-out or hidden ones (ancestors included);
+ * browsers without it still get the size and position checks.
+ */
+function isShown(el: HTMLElement): boolean {
+  const r = el.getBoundingClientRect();
+  return r.width > 39 && r.height > 39 && r.right > 0 && r.bottom > 0 && r.left < innerWidth && r.top < innerHeight && (!el.checkVisibility || el.checkVisibility({ opacityProperty: true, visibilityProperty: true }));
 }
