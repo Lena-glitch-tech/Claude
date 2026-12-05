@@ -96,7 +96,7 @@ describe("plan issues", () => {
     cfg.packs = [p];
     cfg.activePackId = p.id;
     const issues = planIssues(cfg, "free");
-    expect(issues).toContainEqual({ k: "credit" });
+    expect(issues.some((i) => (i.k as string) === "credit")).toBe(false); // the credit is opt-in on every plan
     expect(issues).toContainEqual({ k: "style", v: { style: "luxe", pack: p.name } });
     expect(planIssues(cfg, "pro")).toEqual([]);
   });

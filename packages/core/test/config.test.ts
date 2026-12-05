@@ -164,13 +164,13 @@ describe("compileForStorefront", () => {
     expect(out.packs[0].elements.badges.items).toEqual({ "red-scarf": "-30%" });
   });
 
-  it("applies plan limits (free → flat/doodle, no schedule, powered-by on)", () => {
+  it("applies plan limits (free → flat/doodle, no schedule; credit stays off)", () => {
     const cfg = sample();
     cfg.poweredBy = false;
     cfg.schedule = [{ id: "e", packId: "halloween-doodle", start: "2027-10-15T00:00", end: "2027-11-01T00:00", tz: "UTC", countries: [], repeat: "none", priority: 0 }];
     const out = compileForStorefront(cfg, { plan: "free", planExpiresAt: 0, now });
     expect(out.schedule).toEqual([]);
-    expect(out.poweredBy).toBe(true);
+    expect(out.poweredBy).toBe(false);
     expect(out.packs).toHaveLength(1);
     expect(out.packs[0].style).toBe("flat");
   });

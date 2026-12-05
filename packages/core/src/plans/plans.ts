@@ -45,7 +45,7 @@ export const PLANS: Record<PlanId, Entitlements> = {
     scheduling: false,
     geo: false,
     uploads: false,
-    hidePoweredBy: false,
+    hidePoweredBy: true,
     boosters: false,
     uplift: false,
   },
@@ -140,7 +140,7 @@ export function enforcePlan(config: FestoonConfig, plan: PlanId): FestoonConfig 
   return {
     ...config,
     plan,
-    poweredBy: ent.hidePoweredBy ? config.poweredBy : true,
+    poweredBy: config.poweredBy,
     activePackId,
     schedule,
     packs,
@@ -153,7 +153,7 @@ export function enforcePlan(config: FestoonConfig, plan: PlanId): FestoonConfig 
  * (`k` names the reason, `v` fills its placeholders).
  */
 export interface PlanIssue {
-  k: "packs" | "schedule" | "geo" | "credit" | "style" | "element" | "uploads" | "boosters" | "uplift";
+  k: "packs" | "schedule" | "geo" | "style" | "element" | "uploads" | "boosters" | "uplift";
   v?: Record<string, string | number>;
 }
 
@@ -164,7 +164,6 @@ export function planIssues(config: FestoonConfig, plan: PlanId): PlanIssue[] {
   if (live.length > ent.maxLivePacks) out.push({ k: "packs", v: { plan, max: ent.maxLivePacks, count: live.length } });
   if (!ent.scheduling && config.schedule.length) out.push({ k: "schedule" });
   if (!ent.geo && config.schedule.some((e) => e.countries.length)) out.push({ k: "geo" });
-  if (!ent.hidePoweredBy && !config.poweredBy) out.push({ k: "credit" });
   const b = config.boost;
   if (b && !ent.boosters && (b.freeShip.on || b.catch.on || b.advent.on || b.deadlines.on)) out.push({ k: "boosters" });
   if (b && !ent.uplift && b.uplift.on) out.push({ k: "uplift" });
@@ -190,8 +189,6 @@ export function planViolations(config: FestoonConfig, plan: PlanId): string[] {
         return "Scheduling needs the Season Pass or Pro.";
       case "geo":
         return "Geo-targeting needs Pro.";
-      case "credit":
-        return "Hiding “Powered by Festoon” needs a paid plan.";
       case "style":
         return `The ${v.style} style in “${v.pack}” needs a paid plan.`;
       case "element":

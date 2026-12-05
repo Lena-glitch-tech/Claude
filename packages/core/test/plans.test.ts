@@ -41,7 +41,8 @@ describe("entitlements", () => {
     expect(can.useElement("free", "particles")).toBe(true);
     expect(can.useElement("free", "ribbon")).toBe(false);
     expect(can.schedule("free")).toBe(false);
-    expect(can.hidePoweredBy("free")).toBe(false);
+    // Shopify App Store requirement 5.1.4: storefront branding is never a plan gate.
+    expect(can.hidePoweredBy("free")).toBe(true);
   });
 
   it("season pass unlocks styles and scheduling but not geo; pro unlocks everything", () => {
@@ -56,7 +57,7 @@ describe("enforcePlan", () => {
   it("downgrades a paid config to free", () => {
     const out = enforcePlan(paidConfig(), "free");
     expect(out.schedule).toEqual([]);
-    expect(out.poweredBy).toBe(true);
+    expect(out.poweredBy).toBe(false); // stays as the merchant chose
     const xmas = out.packs.find((p) => p.id === "christmas-classic")!;
     expect(xmas.style).toBe("flat");
     expect(xmas.elements.ribbon.on).toBe(false);
@@ -91,7 +92,7 @@ describe("enforcePlan", () => {
     expect(v.join("\n")).toMatch(/live pack/);
     expect(v.join("\n")).toMatch(/Scheduling/);
     expect(v.join("\n")).toMatch(/classic/);
-    expect(v.join("\n")).toMatch(/Powered by/);
+    expect(v.join("\n")).not.toMatch(/Powered by/);
     expect(planViolations(paidConfig(), "pro")).toEqual([]);
   });
 });

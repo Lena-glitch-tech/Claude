@@ -19,8 +19,8 @@ export const CSS = `
 .fe-ctl button,.fe-bar button{font:inherit;cursor:pointer;color:inherit}
 .fe-btn{width:32px;height:32px;padding:0;border-radius:50%;border:1px solid rgba(0,0,0,.2);background:rgba(255,255,255,.94);color:#111!important;display:grid;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.15)}
 .fe-btn svg{width:14px;height:14px}
-.fe-ctl a{font-size:11px;line-height:1;color:#333;background:rgba(255,255,255,.9);padding:5px 8px;border-radius:12px;text-decoration:none}
-.fe-btn:focus-visible,.fe-ctl a:focus-visible,.fe-bar :focus-visible{outline:2px solid #005bd3;outline-offset:2px}
+.fe-ctl .fe-credit{font-size:11px;line-height:1;color:#333;background:rgba(255,255,255,.9);padding:4px 7px;border-radius:10px;max-height:24px;box-sizing:border-box;white-space:nowrap}
+.fe-btn:focus-visible,.fe-bar :focus-visible{outline:2px solid #005bd3;outline-offset:2px}
 .fe-sr{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important}
 .fe-bar{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);pointer-events:auto;width:max-content;max-width:min(600px,calc(100vw - 104px));display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:center;padding:10px 40px 10px 16px;border-radius:12px;font-size:14px;line-height:1.35;font-weight:600;box-shadow:0 8px 28px rgba(0,0,0,.2)}
 .fe-bar a{color:inherit;text-decoration:underline}

@@ -70,13 +70,13 @@ export function mountControls(s: SceneCtx, o: ControlsOpts): { destroy(): void; 
       b.setAttribute("aria-label", chimes.playing ? UI.stop : UI.sound);
     });
   }
+  // Opt-in attribution, off by default: small plain text, no link and no
+  // promotion (Shopify App Store requirement 5.1.4 limits app branding on the
+  // storefront to standard attribution).
   if (o.poweredBy) {
-    const a = el(s.doc, "a", "", wrap);
-    a.href = "https://apps.shopify.com/festoon";
-    a.target = "_blank";
-    a.rel = "noopener nofollow";
+    const a = el(s.doc, "span", "fe-credit", wrap);
     a.textContent = "✦ Festoon";
-    a.setAttribute("aria-label", UI.credit);
+    a.setAttribute("aria-hidden", "true");
   }
   if (!wrap.childElementCount) wrap.remove();
   const update = () => {

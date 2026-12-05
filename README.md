@@ -47,7 +47,7 @@ uninstalling, removes every decoration at once.
 
   | Plan | Price | What you get |
   |---|---|---|
-  | Free | $0 | 1 pack, Flat, Doodle and Minimal styles, particles, header and corners, small "Festoon" credit |
+  | Free | $0 | 1 pack, Flat, Doodle and Minimal styles, particles, header and corners |
   | Season Pass | $9.99 one-time | 60 days of everything; passes stack |
   | Pro | $4.99/month or $39/year | Everything all year, plus geo-targeting; 7-day trial |
 

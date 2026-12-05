@@ -328,7 +328,7 @@ export function parseConfig(input: unknown, warnings?: string[], defaults: Parse
     enabled: bool(raw.enabled, def.enabled),
     plan: oneOf(raw.plan, ["free", "season", "pro"] as const, "free"),
     planExpiresAt: num(raw.planExpiresAt, 0, Number.MAX_SAFE_INTEGER, 0),
-    poweredBy: bool(raw.poweredBy, true),
+    poweredBy: bool(raw.poweredBy, false),
     perf: oneOf(raw.perf, ["auto", "saver", "full"] as const, "auto"),
     a11y: {
       pauseControl: bool(a.pauseControl, def.a11y.pauseControl),

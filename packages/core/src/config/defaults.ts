@@ -74,7 +74,7 @@ export function defaultConfig(): FestoonConfig {
     enabled: false,
     plan: "free",
     planExpiresAt: 0,
-    poweredBy: true,
+    poweredBy: false,
     perf: "auto",
     a11y: { pauseControl: true, textSafe: true, motion: "respect" },
     tz: "UTC",

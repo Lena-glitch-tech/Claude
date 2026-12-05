@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import type { ActionFunctionArgs, LoaderFunctionArgs } from "@remix-run/node";
 import { useFetcher, useLoaderData } from "@remix-run/react";
 import { Banner, BlockStack, Button, Card, Checkbox, ChoiceList, InlineStack, Layout, Page, Select, Text } from "@shopify/polaris";
-import { can, embedDeepLink, LANG_NAMES, LANGS, type A11ySettings, type PerfMode } from "@festoon/core";
+import { embedDeepLink, LANG_NAMES, LANGS, type A11ySettings, type PerfMode } from "@festoon/core";
 import { authenticate } from "../shopify.server";
 import { loadShop, updateConfig } from "../lib/shop.server";
 import { getBilling } from "../lib/billing.server";
@@ -27,13 +27,12 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
 export const action = async ({ request }: ActionFunctionArgs) => {
   const { admin, session } = await authenticate.admin(request);
   const body = (await request.json()) as { enabled?: boolean; perf?: PerfMode; a11y?: Partial<A11ySettings>; poweredBy?: boolean; lang?: string };
-  const billing = await getBilling(admin);
   if (typeof body.lang === "string") await setAdminLang(session.shop, body.lang);
   await updateConfig(session.shop, (c) => {
     if (typeof body.enabled === "boolean") c.enabled = body.enabled;
     if (body.perf) c.perf = body.perf;
     if (body.a11y) c.a11y = { ...c.a11y, ...body.a11y };
-    if (typeof body.poweredBy === "boolean") c.poweredBy = can.hidePoweredBy(billing.plan) ? body.poweredBy : true;
+    if (typeof body.poweredBy === "boolean") c.poweredBy = body.poweredBy;
   });
   const result = await publish(admin, session.shop);
   return { ok: true, changed: result.changed };
@@ -108,8 +107,7 @@ export default function Settings() {
         <Layout.AnnotatedSection title={t("settings.credit")} description={t("settings.creditHelp")}>
           <Card>
             <BlockStack gap="200">
-              <Checkbox label={t("settings.creditShow")} checked={s.poweredBy} disabled={!can.hidePoweredBy(data.plan)} onChange={(v) => setS({ ...s, poweredBy: v })} />
-              {!can.hidePoweredBy(data.plan) && <Text as="p" tone="subdued">{t("settings.creditPaid")} <Button variant="plain" url="/app/billing">{t("common.seePlans")}</Button></Text>}
+              <Checkbox label={t("settings.creditShow")} checked={s.poweredBy} onChange={(v) => setS({ ...s, poweredBy: v })} />
             </BlockStack>
           </Card>
         </Layout.AnnotatedSection>

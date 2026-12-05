@@ -4,7 +4,7 @@ primary_region = "iad"
 
 [env]
   PORT = "3000"
-  SCOPES = "read_themes,read_products,write_files"
+  SCOPES = "read_themes,read_products,write_files,read_locales,write_pixels,read_customer_events"
   SHOPIFY_APP_HANDLE = "festoon"
 
 [http_service]

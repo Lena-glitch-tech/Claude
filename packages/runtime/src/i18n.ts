@@ -8,7 +8,6 @@ export const UI = {
   play: "Play decorations",
   sound: "Play festive sound",
   stop: "Stop festive sound",
-  credit: "Decorations powered by Festoon (opens in a new tab)",
   promo: "Promotion",
   copy: "Copy discount code {code}",
   copied: "Copied!",

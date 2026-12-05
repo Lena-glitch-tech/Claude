@@ -48,7 +48,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
 const FEATURES: Record<PlanId, MsgKey[]> = {
   free: ["plans.f.free1", "plans.f.free2", "plans.f.free3", "plans.f.free4"],
   season: ["plans.f.season1", "plans.f.season2", "plans.f.season3", "plans.f.season4", "plans.f.season5", "plans.f.season6"],
-  pro: ["plans.f.pro1", "plans.f.pro2", "plans.f.pro3", "plans.f.pro4"],
+  pro: ["plans.f.pro1", "plans.f.pro2", "plans.f.pro3", "plans.f.pro4", "plans.f.pro5"],
 };
 const PLAN_KEYS: Record<PlanId, MsgKey> = { free: "plans.free", season: "plans.season", pro: "plans.pro" };
 

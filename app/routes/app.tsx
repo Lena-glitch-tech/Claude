@@ -38,6 +38,7 @@ function Nav() {
       <Link to="/app" rel="home">{t("nav.home")}</Link>
       <Link to="/app/gallery">{t("nav.gallery")}</Link>
       <Link to="/app/schedule">{t("nav.schedule")}</Link>
+      <Link to="/app/boosters">{t("nav.boosters")}</Link>
       <Link to="/app/settings">{t("nav.settings")}</Link>
       <Link to="/app/billing">{t("nav.plans")}</Link>
     </NavMenu>

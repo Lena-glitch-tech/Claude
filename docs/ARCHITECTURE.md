@@ -156,7 +156,7 @@ European languages).
 | Plan | Charge | Includes |
 | --- | --- | --- |
 | Free | n/a | 1 live pack; Flat and Doodle styles; particles, header and corners; "Powered by Festoon" |
-| Season Pass | `appPurchaseOneTimeCreate`, $9.99, 60 days (stacks) | All styles and elements, scheduling, uploads, hide credit |
+| Season Pass | `appPurchaseOneTimeCreate`, $9.99, 60 days (stacks) | All styles and elements, scheduling, uploads, boosters |
 | Pro | `appSubscriptionCreate`, $4.99/mo or $39/yr, 7-day trial | Everything, including geo-targeting |
 
 The pure logic (`core/plans`) decides entitlements and is unit-tested. The
