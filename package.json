@@ -23,7 +23,8 @@
     "test:watch": "vitest",
     "test:e2e": "npm run build:runtime && playwright test --trace off",
     "lighthouse": "npm run build:runtime && node scripts/lighthouse.mjs",
-    "size": "node packages/runtime/build.mjs --check"
+    "size": "node packages/runtime/build.mjs --check",
+    "compat": "npm run build:runtime && node scripts/theme-compat.mjs"
   },
   "dependencies": {
     "@prisma/client": "^6.19.0",

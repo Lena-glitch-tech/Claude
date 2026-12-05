@@ -61,7 +61,8 @@ export interface Box {
   h: number;
 }
 
-const PAD = 6;
+/** Space kept around each control (px). */
+export const PAD = 6;
 
 /** Not hidden or fully transparent, ancestors included (browsers without checkVisibility: assume so). */
 const seen = (el: Element) => !el.checkVisibility || el.checkVisibility({ opacityProperty: true, visibilityProperty: true });

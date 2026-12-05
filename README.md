@@ -138,6 +138,7 @@ npm run typecheck
 npm run test:e2e       # Playwright against local theme fixtures, desktop + Pixel 7
 PW_ALL_BROWSERS=1 npm run test:e2e   # + Firefox, WebKit, iPhone (run `npx playwright install firefox webkit` first)
 npm run lighthouse     # before/after, mobile, median of 5 → reports/lighthouse.md
+npm run compat         # real themes: Shopify's 14 free theme demo stores, desktop + mobile (needs network)
 ```
 
 The e2e suite runs every fixture with the full Christmas pack and checks:

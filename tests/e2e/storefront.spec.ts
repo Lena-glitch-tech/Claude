@@ -103,17 +103,27 @@ test("decor hides while the cart drawer is open", async ({ page }) => {
 test("garland spans the full width and top corners show below the header", async ({ page }) => {
   // The closed search box in the header is faded out but still has a size: it must not cut the garland short.
   await open(page, `/dawn-index.html?pack=christmas-flat&els=header,corners&mobile-all`);
-  const g = await page.evaluate(() => {
-    const art = [...document.querySelectorAll(".gf-hd svg path")].map((p) => p.getBoundingClientRect()).filter((r) => r.width > 0);
-    const corners = [...document.querySelectorAll<HTMLElement>(".gf-cn")].map((n) => ({ pos: n.dataset.pos, shown: getComputedStyle(n).display !== "none", top: Math.round(n.getBoundingClientRect().top) }));
-    return { right: Math.max(...art.map((r) => r.right)), width: innerWidth, headerBottom: Math.round(document.querySelector("sticky-header")!.getBoundingClientRect().bottom), corners };
-  });
-  expect(g.right).toBeGreaterThan(g.width - 80);
-  expect(g.corners.map((c) => c.pos)).toEqual(["tl", "tr"]);
-  for (const c of g.corners) {
-    expect(c.shown, c.pos).toBe(true);
-    expect(c.top, c.pos).toBeGreaterThanOrEqual(g.headerBottom);
-  }
+  const check = async () => {
+    const g = await page.evaluate(() => {
+      const art = [...document.querySelectorAll(".gf-hd svg path")].map((p) => p.getBoundingClientRect()).filter((r) => r.width > 0);
+      const corners = [...document.querySelectorAll<HTMLElement>(".gf-cn")].map((n) => ({ pos: n.dataset.pos, shown: getComputedStyle(n).display !== "none", top: Math.round(n.getBoundingClientRect().top) }));
+      return { left: Math.min(...art.map((r) => r.left)), right: Math.max(...art.map((r) => r.right)), width: innerWidth, headerBottom: Math.round(document.querySelector("sticky-header")!.getBoundingClientRect().bottom), corners };
+    });
+    expect(g.left).toBeLessThan(80);
+    expect(g.right).toBeGreaterThan(g.width - 80);
+    expect(g.corners.map((c) => c.pos)).toEqual(["tl", "tr"]);
+    for (const c of g.corners) {
+      expect(c.shown, c.pos).toBe(true);
+      expect(c.top, c.pos).toBeGreaterThanOrEqual(g.headerBottom);
+    }
+  };
+  await check();
+  // Menu links and icons flush with the header's bottom edge (Sense, Trade): only their padding reaches
+  // below it, which must not hide the corners or break up the garland.
+  await page.addStyleTag({ content: ".header{padding-bottom:0;align-items:end}.header__icon{height:44px}" });
+  await page.evaluate(() => window.Glintfox.scene?.refresh());
+  await page.waitForTimeout(300);
+  await check();
 });
 
 test("countdown is announced as a timer and the code can be copied", async ({ page, context, browserName }) => {

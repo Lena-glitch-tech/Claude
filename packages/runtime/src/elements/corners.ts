@@ -1,5 +1,5 @@
 import { OCCASION_MOTIFS, type CornersEl } from "@glintfox/core";
-import { intersects } from "../safezones";
+import { intersects, PAD } from "../safezones";
 import { el, type Mounted, type SceneCtx } from "./types";
 
 const FLIP: Record<string, string> = { tl: "", tr: "scaleX(-1)", bl: "scaleY(-1)", br: "scale(-1,-1)" };
@@ -15,8 +15,16 @@ export function mountCorners(s: SceneCtx, cfg: CornersEl): Mounted {
   const frame = cfg.frame ? el(s.doc, "div", "gf-fr", s.fx) : null;
   let lastSize = -1;
   let lastFrame = "";
+  let settle: ReturnType<typeof setTimeout> | undefined;
 
+  // Sticky headers often finish sliding in or out after the last scroll event: look again once they settle.
   function update() {
+    layout();
+    clearTimeout(settle);
+    if (cfg.positions.some((p) => p[0] === "t")) settle = setTimeout(layout, 600);
+  }
+
+  function layout() {
     if (!s.kit && !cfg.image) return;
     const full = Math.round((60 + cfg.size * 1.4) * (s.mobile ? 0.6 : 1));
     const W = s.width();
@@ -45,7 +53,9 @@ export function mountCorners(s: SceneCtx, cfg: CornersEl): Mounted {
         w: sz,
         h: sz,
       });
-      while (size >= 40 && safe.some((b) => intersects(place(size), b))) size -= 12;
+      // Hanging below the header, ignore controls that end at its bottom edge and reach in only with their padding.
+      const near = top && pos[0] === "t" ? safe.filter((b) => b.y + b.h > oy + top + PAD + 1) : safe;
+      while (size >= 40 && near.some((b) => intersects(place(size), b))) size -= 12;
       const ok = size >= 40;
       // Always laid out at full size at the edge; moving and shrinking are transforms so they never count as layout shift.
       const origin = `${pos[0] === "t" ? "top" : "bottom"} ${pos[1] === "l" ? "left" : "right"}`;
@@ -68,6 +78,7 @@ export function mountCorners(s: SceneCtx, cfg: CornersEl): Mounted {
   return {
     update,
     destroy() {
+      clearTimeout(settle);
       nodes.forEach((n) => n.remove());
       frame?.remove();
     },
