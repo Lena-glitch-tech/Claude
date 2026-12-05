@@ -77,8 +77,9 @@ function zonesFor(pack: Pack, g: Geometry, mobile: boolean, t: (k: MsgKey) => st
       filled: el.ribbon.on && el.ribbon.kind === "corner" && el.ribbon.corner === "tr",
       apply: (p, on) => set(p, "ribbon", { on, kind: "corner", corner: "tr" }),
     },
-    corner("tl", t("corner.tl"), 0, 0),
-    corner("tr", t("corner.tr"), g.w - 84, 0),
+    // Top corners hang below the header on the storefront, so their zones sit there too.
+    corner("tl", t("corner.tl"), 0, hb < g.h * 0.4 ? hb : 0),
+    corner("tr", t("corner.tr"), g.w - 84, hb < g.h * 0.4 ? hb : 0),
     corner("bl", t("corner.bl"), 0, g.h - 84),
     corner("br", t("corner.br"), g.w - 84, g.h - 84),
     {

@@ -5,7 +5,6 @@
  */
 
 export const SAFE_SELECTORS = [
-  "header nav a",
   "header a[href]",
   "header button",
   "header input",
@@ -64,6 +63,9 @@ export interface Box {
 
 const PAD = 6;
 
+/** Not hidden or fully transparent, ancestors included (browsers without checkVisibility: assume so). */
+const seen = (el: Element) => !el.checkVisibility || el.checkVisibility({ opacityProperty: true, visibilityProperty: true });
+
 /** Visible safe-zone boxes in viewport coordinates (padded). */
 export function collectSafeBoxes(root: ParentNode = document, extra = "", limit = 80): Box[] {
   const out: Box[] = [];
@@ -73,7 +75,8 @@ export function collectSafeBoxes(root: ParentNode = document, extra = "", limit 
     const n = nodes[i];
     if (n.closest(".gf-root")) continue;
     const r = n.getBoundingClientRect();
-    if (r.width < 2 || r.height < 2 || r.bottom < -vh || r.top > vh * 2) continue;
+    // Skip hidden controls, like the button and field of a closed search box.
+    if (r.width < 2 || r.height < 2 || r.bottom < -vh || r.top > vh * 2 || !seen(n)) continue;
     out.push({ x: r.left - PAD, y: r.top - PAD, w: r.width + PAD * 2, h: r.height + PAD * 2 });
   }
   return out;
@@ -93,7 +96,8 @@ export function isOverlayOpen(doc: Document = document): boolean {
     if (el.closest(".gf-root")) continue;
     if (el === doc.body || el === doc.documentElement || el.getClientRects().length) return true;
   }
-  return [...doc.querySelectorAll<HTMLElement>(MODAL_SELECTORS)].some((el) => !el.closest(".gf-root") && isShown(el));
+  // Glintfox's own UI has no aria-modal, so no .gf-root check is needed here.
+  return [...doc.querySelectorAll<HTMLElement>(MODAL_SELECTORS)].some(isShown);
 }
 
 /**
@@ -103,5 +107,5 @@ export function isOverlayOpen(doc: Document = document): boolean {
  */
 function isShown(el: HTMLElement): boolean {
   const r = el.getBoundingClientRect();
-  return r.width > 39 && r.height > 39 && r.right > 0 && r.bottom > 0 && r.left < innerWidth && r.top < innerHeight && (!el.checkVisibility || el.checkVisibility({ opacityProperty: true, visibilityProperty: true }));
+  return r.width > 39 && r.height > 39 && r.right > 0 && r.bottom > 0 && r.left < innerWidth && r.top < innerHeight && seen(el);
 }

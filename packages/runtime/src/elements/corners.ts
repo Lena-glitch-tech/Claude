@@ -25,6 +25,10 @@ export function mountCorners(s: SceneCtx, cfg: CornersEl): Mounted {
     const rootR = s.root.getBoundingClientRect();
     const ox = s.root === s.doc.body ? 0 : rootR.left;
     const oy = s.root === s.doc.body ? 0 : rootR.top;
+    // Top corners hang just below the header while it is on screen (on most themes its
+    // corners hold the logo, menu and cart icon), then move up to the very top once it scrolls away.
+    const hb = (s.find("header")?.getBoundingClientRect().bottom ?? 0) - oy;
+    const top = hb > 0 && hb < H * 0.4 ? Math.round(hb) : 0;
     if (full !== lastSize) {
       lastSize = full;
       for (const n of nodes) {
@@ -37,15 +41,16 @@ export function mountCorners(s: SceneCtx, cfg: CornersEl): Mounted {
       let size = full;
       const place = (sz: number) => ({
         x: ox + (pos[1] === "l" ? 0 : W - sz),
-        y: oy + (pos[0] === "t" ? 0 : H - sz),
+        y: oy + (pos[0] === "t" ? top : H - sz),
         w: sz,
         h: sz,
       });
       while (size >= 40 && safe.some((b) => intersects(place(size), b))) size -= 12;
       const ok = size >= 40;
-      // Always laid out at full size; shrinking is a transform so it never counts as layout shift.
+      // Always laid out at full size at the edge; moving and shrinking are transforms so they never count as layout shift.
       const origin = `${pos[0] === "t" ? "top" : "bottom"} ${pos[1] === "l" ? "left" : "right"}`;
-      n.style.cssText = `width:${full}px;height:${full}px;${pos[0] === "t" ? "top:0" : "top:auto;bottom:0"};${pos[1] === "l" ? "left:0" : "left:auto;right:0"};transform:scale(${(size / full).toFixed(3)});transform-origin:${origin};${ok ? "" : "display:none"}`;
+      const dy = pos[0] === "t" && top ? `translateY(${top}px) ` : "";
+      n.style.cssText = `width:${full}px;height:${full}px;${pos[0] === "t" ? "top:0" : "top:auto;bottom:0"};${pos[1] === "l" ? "left:0" : "left:auto;right:0"};transform:${dy}scale(${(size / full).toFixed(3)});transform-origin:${origin};${ok ? "" : "display:none"}`;
       const art = n.firstElementChild as HTMLElement | null;
       if (art && FLIP[pos]) art.style.transform = FLIP[pos];
     }

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { createPack, HEADER_KINDS, OCCASION_MOTIFS, type Pack } from "@glintfox/core";
 import { describe, expect, it } from "vitest";
-import { detectTier, formatShort, formatSpoken, isOverlayOpen, Scene, split } from "../src";
+import { collectSafeBoxes, detectTier, formatShort, formatSpoken, isOverlayOpen, Scene, split } from "../src";
 import { place, rotatePath, star } from "../src/art/prims";
 import { header } from "../src/art/pieces";
 import { KITS } from "../src/styles";
@@ -127,6 +127,20 @@ describe("Scene (static mode)", () => {
     expect(isOverlayOpen()).toBe(false);
     d.style.opacity = "";
     expect(isOverlayOpen()).toBe(true);
+  });
+});
+
+describe("safe zones", () => {
+  it("skip controls that are hidden, like a closed search box's field and button", () => {
+    document.body.innerHTML = `<header><a href="/cart" id="c">Cart</a><div id="m" style="opacity:0"><input id="q"></div></header>`;
+    for (const n of document.querySelectorAll<HTMLElement>("#c, #q")) {
+      n.getBoundingClientRect = () => ({ x: 10, y: 10, left: 10, top: 10, width: 44, height: 44, right: 54, bottom: 54, toJSON() {} }) as DOMRect;
+      // jsdom has no checkVisibility; stand in for the browser's opacity check (ancestors included).
+      n.checkVisibility = () => !n.closest("[style*='opacity:0']");
+    }
+    expect(collectSafeBoxes()).toHaveLength(1);
+    document.getElementById("m")!.removeAttribute("style");
+    expect(collectSafeBoxes()).toHaveLength(2);
   });
 });
 
