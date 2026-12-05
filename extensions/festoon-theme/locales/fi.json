@@ -13,7 +13,19 @@
       "shop": "Osta nyt",
       "dismiss": "Sulje kampanja",
       "ends": "Päättyy: {time}",
-      "soon": "Päättyy alle minuutissa"
+      "soon": "Päättyy alle minuutissa",
+      "fs_away": "{amount} ilmaiseen toimitukseen",
+      "fs_done": "Sait ilmaisen toimituksen!",
+      "fs_from": "Ilmainen toimitus yli {amount} tilauksiin",
+      "catch_label": "Lahja putoaa. Nappaa se ja saat yllätyksen",
+      "catch_found": "Nappasit lahjan!",
+      "catch_code": "Koodisi: {code}",
+      "advent_title": "Joulukalenteri",
+      "advent_day": "Päivä {day}",
+      "advent_locked": "Avautuu {date}",
+      "advent_past": "Tämän päivän koodi on vanhentunut",
+      "close": "Sulje",
+      "deadline": "Tilaa viimeistään {date}, niin ehdit ajoissa"
     },
     "countdown": {
       "ended": "Tarjous on päättynyt"

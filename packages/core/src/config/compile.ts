@@ -7,6 +7,7 @@ import { enforcePlan, livePackIds } from "../plans/plans";
 import { wallToUtc } from "../schedule/tz";
 import type { FestoonConfig, PlanId } from "../types";
 import { parseDraft as parseConfig } from "./draft";
+import { anyBoostShown, southPatches } from "../boost";
 
 /** Shopify JSON metafields allow much more, but every byte is inlined on every page. */
 export const MAX_SNAPSHOT_BYTES = 64 * 1024;
@@ -33,7 +34,18 @@ export function compileForStorefront(
       },
     }));
 
-  const out: FestoonConfig = { ...enforced, planExpiresAt: opts.planExpiresAt, schedule, packs };
+  const south = southPatches({ packs, boost: enforced.boost });
+  // Boosters travel only when one shows or the impact test runs: the storefront
+  // then loads the booster chunk whenever `boost` is present.
+  const { boost, ...rest } = enforced;
+  const out: FestoonConfig = {
+    ...rest,
+    planExpiresAt: opts.planExpiresAt,
+    schedule,
+    packs,
+    ...(boost && (anyBoostShown(boost) || boost.uplift.on) ? { boost } : {}),
+    ...(south ? { south } : {}),
+  };
   return trimToSize(out);
 }
 

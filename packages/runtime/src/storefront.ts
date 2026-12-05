@@ -5,8 +5,9 @@
  * Reads <script type="application/json" id="festoon-data">{cfg, ctx}</script>
  * written by blocks/festoon-embed.liquid: no network request for config.
  */
-import { enforcePlan, localizePack, matchesPage, parseConfig, planAt, resolveActivePack, type Pack } from "@festoon/core";
-import { setUi, type UiKey } from "./i18n";
+import { enforcePlan, localizePack, matchesPage, parseConfig, planAt, PLANS, resolveActivePack, type Pack, type SouthPatch } from "@festoon/core";
+import { setUi, UI, type UiKey } from "./i18n";
+import type { BoostOpts } from "./boost";
 import { whenIdle } from "./env";
 import { Scene } from "./scene";
 import type { StyleKit } from "./styles/types";
@@ -32,6 +33,12 @@ interface FestoonApi {
   art: Record<string, Art>;
   registerStyle(kit: StyleKit): void;
   registerArt(occasion: string, motifs: Art): void;
+  /** Set by festoon-boost.js. */
+  boost?: (o: BoostOpts) => { destroy(): void } | null;
+  /** Southern-hemisphere variant of a pack, or the pack itself (festoon-boost.js). */
+  south?: (pack: Pack, patch: SouthPatch | undefined, country: string) => Pack;
+  group?: (u: { on?: boolean; holdout?: number; id?: string }, store: Storage | null) => Promise<string | null>;
+  boosted?: { destroy(): void } | null;
   scene?: Scene | null;
   pause(): void;
   resume(): void;
@@ -42,7 +49,27 @@ interface FestoonApi {
 const w = window as unknown as { Festoon?: FestoonApi; __festoonStyles?: StyleKit[]; __festoonArt?: [string, Art][] };
 const waiters: Record<string, () => void> = {};
 
+/** The parts of the raw snapshot the core reads without parsing all boosters. */
+interface RawCfg {
+  /** Present only when a booster shows or the impact test runs (see compileForStorefront). */
+  boost?: { uplift?: { on?: boolean; holdout?: number; id?: string } };
+  south?: Record<string, SouthPatch>;
+}
+
+interface ShopifyGlobal {
+  routes?: { root?: string };
+}
+
+function storage(): Storage | null {
+  try {
+    return localStorage;
+  } catch {
+    return null;
+  }
+}
+
 const api: FestoonApi = (w.Festoon = {
+  boost: w.Festoon?.boost,
   styles: w.Festoon?.styles ?? {},
   art: w.Festoon?.art ?? {},
   registerStyle(kit) {
@@ -57,7 +84,8 @@ const api: FestoonApi = (w.Festoon = {
   resume: () => api.scene?.setPaused(false),
   destroy: () => {
     api.scene?.destroy();
-    api.scene = null;
+    api.boosted?.destroy();
+    api.scene = api.boosted = null;
   },
   version: "__VERSION__",
 });
@@ -73,7 +101,7 @@ function load(key: string, url: string | undefined, ready: () => unknown): Promi
     const s = document.createElement("script");
     s.src = url;
     s.async = true;
-    s.onerror = done;
+    s.onerror = s.onload = done;
     document.head.appendChild(s);
     setTimeout(done, 8000);
   });
@@ -98,41 +126,74 @@ function boot(): void {
   if (plan !== cfg.plan) cfg = enforcePlan(cfg, plan);
 
   const ctx = data.ctx;
-  let pack: Pack | undefined = q.get("festoon_preview") ? cfg.packs.find((p) => p.id === q.get("festoon_preview")) : undefined;
+  const raw = (data.cfg ?? {}) as RawCfg;
+  const ent = PLANS[cfg.plan];
+  const preview = q.get("festoon_preview");
+  let pack: Pack | undefined = preview ? cfg.packs.find((p) => p.id === preview) : undefined;
   let until: number | undefined;
   if (!pack) {
     const res = resolveActivePack(cfg, now, ctx.c);
-    if (!res) return;
-    pack = res.pack;
-    until = res.until;
+    pack = res?.pack;
+    until = res?.until;
   }
-  if (!matchesPage(pack.targeting, { template: ctx.t, path: ctx.p })) return;
+  if (pack && !matchesPage(pack.targeting, { template: ctx.t, path: ctx.p })) pack = undefined;
+  const rb = raw.boost;
+  const boosters = cfg.enabled && ent.boosters && !!rb;
+  if (!pack && !boosters) return;
   setUi(ctx.l, ctx.i);
-  const chosen = localizePack(pack, ctx.l);
 
   // Chunks sit next to festoon.js: festoon-style-<style>.js and festoon-art-<occasion>.js.
   const url = (file: string) => ctx.b && ctx.b.replace(/festoon\.js(?=[?#]|$)/, file);
-  const style = chosen.style;
-  const arts = [chosen.occasion];
-  if (chosen.elements.header.kind === "stockings") arts.push("christmas");
+  const store = storage();
+  const boostJs = url("festoon-boost.js");
 
   whenIdle(async () => {
-    await Promise.all([
-      load(style, url(`festoon-style-${style}.js`), () => api.styles[style]),
-      ...arts.map((o) => load("a:" + o, url(`festoon-art-${o}.js`), () => api.art[o])),
-    ]);
-    const kit = api.styles[style] ?? null;
-    if (kit) for (const o of arts) if (api.art[o]) kit.addArt(api.art[o]);
-    if (kit && ctx.x) kit.textures = ctx.x;
-    api.scene = new Scene({
-      pack: chosen,
-      kit,
-      a11y: cfg.a11y,
-      perf: cfg.perf,
-      poweredBy: cfg.poweredBy,
-      watchOverlays: true,
-      stagger: true,
-    }).mount();
+    // The impact test is skipped in the theme editor and in previews.
+    if (!ctx.d && !preview && ent.uplift && rb?.uplift?.on) {
+      await load("boost", boostJs, () => api.group);
+      if ((await api.group?.(rb.uplift, store)) === "h") return;
+    }
+    // Southern patches live in the booster chunk; it loads only when one exists.
+    const patch = pack && raw.south?.[pack.id];
+    if (patch) await load("boost", boostJs, () => api.south);
+    const chosen = pack && localizePack(api.south?.(pack, patch, ctx.c) ?? pack, ctx.l);
+    if (chosen) {
+      const style = chosen.style;
+      const arts = [chosen.occasion];
+      if (chosen.elements.header.kind === "stockings") arts.push("christmas");
+      await Promise.all([
+        load(style, url(`festoon-style-${style}.js`), () => api.styles[style]),
+        ...arts.map((o) => load("a:" + o, url(`festoon-art-${o}.js`), () => api.art[o])),
+      ]);
+      const kit = api.styles[style] ?? null;
+      if (kit) for (const o of arts) if (api.art[o]) kit.addArt(api.art[o]);
+      if (kit && ctx.x) kit.textures = ctx.x;
+      api.scene = new Scene({
+        pack: chosen,
+        kit,
+        a11y: cfg.a11y,
+        perf: cfg.perf,
+        poweredBy: cfg.poweredBy,
+        watchOverlays: true,
+        stagger: true,
+      }).mount();
+    }
+    if (boosters) {
+      await load("boost", boostJs, () => api.boost);
+      const S = (window as unknown as { Shopify?: ShopifyGlobal }).Shopify;
+      api.boosted = api.boost?.({
+        raw: rb,
+        tz: cfg.tz,
+        country: ctx.c,
+        lang: ctx.l,
+        ui: UI as unknown as Record<string, string>,
+        palette: chosen?.palette,
+        animate: () => (api.scene ? api.scene.ctx.animate() : cfg.a11y.motion !== "always-static"),
+        storage: store,
+        now: Date.now,
+        root: S?.routes?.root || "/",
+      });
+    }
   });
 
   // Switch packs when the active schedule window ends during a long visit.

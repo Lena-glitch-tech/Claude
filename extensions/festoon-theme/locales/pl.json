@@ -13,7 +13,19 @@
       "shop": "Kup teraz",
       "dismiss": "Zamknij promocję",
       "ends": "Kończy się za {time}",
-      "soon": "Kończy się za mniej niż minutę"
+      "soon": "Kończy się za mniej niż minutę",
+      "fs_away": "Brakuje {amount} do darmowej dostawy",
+      "fs_done": "Masz darmową dostawę!",
+      "fs_from": "Darmowa dostawa od {amount}",
+      "catch_label": "Spada prezent. Złap go, a czeka cię niespodzianka",
+      "catch_found": "Złapałeś prezent!",
+      "catch_code": "Twój kod: {code}",
+      "advent_title": "Kalendarz adwentowy",
+      "advent_day": "Dzień {day}",
+      "advent_locked": "Otwiera się {date}",
+      "advent_past": "Kod z tego dnia wygasł",
+      "close": "Zamknij",
+      "deadline": "Zamów do {date}, aby dotarło na czas"
     },
     "countdown": {
       "ended": "Ta oferta już się zakończyła"

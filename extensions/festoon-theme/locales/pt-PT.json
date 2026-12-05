@@ -13,7 +13,19 @@
       "shop": "Comprar agora",
       "dismiss": "Fechar promoção",
       "ends": "Termina em {time}",
-      "soon": "Termina em menos de um minuto"
+      "soon": "Termina em menos de um minuto",
+      "fs_away": "Faltam {amount} para portes grátis",
+      "fs_done": "Desbloqueou os portes grátis!",
+      "fs_from": "Portes grátis em encomendas acima de {amount}",
+      "catch_label": "Está a cair um presente. Apanhe-o para uma surpresa",
+      "catch_found": "Apanhou um presente!",
+      "catch_code": "O seu código: {code}",
+      "advent_title": "Calendário do Advento",
+      "advent_day": "Dia {day}",
+      "advent_locked": "Abre a {date}",
+      "advent_past": "O código deste dia expirou",
+      "close": "Fechar",
+      "deadline": "Encomende até {date} para receber a tempo"
     },
     "countdown": {
       "ended": "Esta oferta terminou"

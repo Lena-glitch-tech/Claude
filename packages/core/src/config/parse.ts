@@ -40,6 +40,8 @@ export interface ParseDefaults {
    * unknown one simply finds no art or style chunk.
    */
   ids?: { occasions: readonly string[]; styles: readonly string[] };
+  /** Booster parser (admin). The storefront core leaves `boost` out to stay small. */
+  boost?(raw: unknown): FestoonConfig["boost"];
 }
 
 const ID = /^[a-z][a-z-]{1,23}$/;
@@ -337,5 +339,6 @@ export function parseConfig(input: unknown, warnings?: string[], defaults: Parse
     activePackId,
     packs,
     schedule,
+    ...(defaults.boost ? { boost: defaults.boost(raw.boost) } : {}),
   };
 }

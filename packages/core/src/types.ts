@@ -189,6 +189,53 @@ export interface A11ySettings {
   motion: "respect" | "always-static";
 }
 
+/** One door of the advent-style calendar. */
+export interface AdventDoor {
+  text: string;
+  /** Discount code shown on that day only; empty = none. */
+  code: string;
+  link: string;
+}
+
+/** A "order by" date shown to shoppers in `countries` (empty = everyone else). */
+export interface Deadline {
+  countries: string[];
+  /** Last order day, "YYYY-MM-DD" in the shop timezone. */
+  date: string;
+  /** Optional wording with {date}; empty = the translated default. */
+  text: string;
+}
+
+/** Store-wide sales features ("boosters"), separate from packs. */
+export interface Boosters {
+  /** Lights fill up as the cart nears the free-shipping threshold. */
+  freeShip: { on: boolean; threshold: number };
+  /** One falling gift a shopper can catch to reveal a code (the same code for everyone). */
+  catch: { on: boolean; code: string; text: string };
+  advent: { on: boolean; start: string; days: number; title: string; doors: AdventDoor[] };
+  deadlines: { on: boolean; items: Deadline[] };
+  /** Flip seasonal packs for shoppers in the southern hemisphere. */
+  south: boolean;
+  /** Decorated vs. undecorated comparison. `id` changes whenever a new test starts. */
+  uplift: { on: boolean; holdout: number; id: string };
+  /** ISO currency of the shop (the free-shipping threshold's currency). */
+  currency: string;
+}
+
+/** Visual changes for southern-hemisphere shoppers, computed at publish time. */
+export interface SouthPatch {
+  /** Occasion whose art and defaults to use instead. */
+  o: Occasion;
+  /** Palette, when the pack still used the occasion's default one. */
+  p?: string[];
+  /** Particle shape and header kind. */
+  s?: ParticleShape;
+  h?: HeaderKind;
+  /** Ribbon text and its translations, when it was a default text. */
+  r?: string;
+  rt?: Record<string, string>;
+}
+
 export interface FestoonConfig {
   v: 1;
   /** Master toggle. */
@@ -205,6 +252,13 @@ export interface FestoonConfig {
   activePackId: string | null;
   packs: Pack[];
   schedule: ScheduleEntry[];
+  /**
+   * Boosters. Parsed by the admin (and the storefront's booster chunk); the
+   * storefront core leaves it raw to stay small.
+   */
+  boost?: Boosters;
+  /** Pack id → southern-hemisphere patch (storefront snapshot only). */
+  south?: Record<string, SouthPatch>;
 }
 
 /** Context the storefront knows about the current request. */

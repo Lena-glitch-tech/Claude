@@ -8,6 +8,7 @@ import {
   parseDraft,
   safeLink,
   type FestoonConfig,
+  parseBoost,
 } from "../src";
 
 function sample(): FestoonConfig {
@@ -186,7 +187,17 @@ describe("compileForStorefront", () => {
 
   it("output re-parses to itself (storefront sees exactly what was published)", () => {
     const out = compileForStorefront(sample(), { plan: "season", planExpiresAt: now + 864e5, now });
-    expect(parseConfig(JSON.parse(JSON.stringify(out)))).toEqual(out);
+    const json = JSON.parse(JSON.stringify(out));
+    // The storefront core parses everything except boosters and southern patches,
+    // which the booster chunk and storefront read from the raw snapshot.
+    const { boost, south, ...rest } = out;
+    expect(parseConfig(json)).toEqual(rest);
+    expect(boost).toBeUndefined(); // nothing on → not published
+    const cfg = sample();
+    cfg.boost = { ...parseBoost({}), freeShip: { on: true, threshold: 40 } };
+    const withBoost = compileForStorefront(cfg, { plan: "season", planExpiresAt: now + 864e5, now });
+    expect(parseBoost(JSON.parse(JSON.stringify(withBoost.boost)))).toEqual(withBoost.boost);
+    expect(json.south).toEqual(south);
   });
 });
 

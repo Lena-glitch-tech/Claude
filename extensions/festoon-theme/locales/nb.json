@@ -13,7 +13,19 @@
       "shop": "Handle nå",
       "dismiss": "Lukk kampanjen",
       "ends": "Slutter om {time}",
-      "soon": "Slutter om mindre enn ett minutt"
+      "soon": "Slutter om mindre enn ett minutt",
+      "fs_away": "{amount} igjen til gratis frakt",
+      "fs_done": "Du har fått gratis frakt!",
+      "fs_from": "Gratis frakt på bestillinger over {amount}",
+      "catch_label": "En gave faller. Fang den for en overraskelse",
+      "catch_found": "Du fanget en gave!",
+      "catch_code": "Din kode: {code}",
+      "advent_title": "Julekalender",
+      "advent_day": "Dag {day}",
+      "advent_locked": "Åpnes {date}",
+      "advent_past": "Dagens kode er utløpt",
+      "close": "Lukk",
+      "deadline": "Bestill innen {date} så det kommer frem i tide"
     },
     "countdown": {
       "ended": "Tilbudet er utløpt"

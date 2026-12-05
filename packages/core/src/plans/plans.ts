@@ -27,6 +27,10 @@ export interface Entitlements {
   geo: boolean;
   uploads: boolean;
   hidePoweredBy: boolean;
+  /** Free-shipping lights, catch-a-deal, advent calendar, delivery deadlines. */
+  boosters: boolean;
+  /** Decorated vs. undecorated comparison. */
+  uplift: boolean;
 }
 
 const ALL_ELEMENTS: ElementKey[] = ["particles", "header", "corners", "hero", "ribbon", "badges", "cursor", "sound"];
@@ -42,6 +46,8 @@ export const PLANS: Record<PlanId, Entitlements> = {
     geo: false,
     uploads: false,
     hidePoweredBy: false,
+    boosters: false,
+    uplift: false,
   },
   season: {
     id: "season",
@@ -53,6 +59,8 @@ export const PLANS: Record<PlanId, Entitlements> = {
     geo: false,
     uploads: true,
     hidePoweredBy: true,
+    boosters: true,
+    uplift: false,
   },
   pro: {
     id: "pro",
@@ -64,6 +72,8 @@ export const PLANS: Record<PlanId, Entitlements> = {
     geo: true,
     uploads: true,
     hidePoweredBy: true,
+    boosters: true,
+    uplift: true,
   },
 };
 
@@ -76,6 +86,8 @@ export const can = {
   geo: (plan: PlanId) => PLANS[plan].geo,
   upload: (plan: PlanId) => PLANS[plan].uploads,
   hidePoweredBy: (plan: PlanId) => PLANS[plan].hidePoweredBy,
+  boosters: (plan: PlanId) => PLANS[plan].boosters,
+  uplift: (plan: PlanId) => PLANS[plan].uplift,
 };
 
 /** The plan the storefront should apply right now (season pass expiry is enforced client-side too). */
@@ -115,6 +127,16 @@ export function enforcePlan(config: FestoonConfig, plan: PlanId): FestoonConfig 
     return { ...pack, style: !ent.styles || ent.styles.includes(pack.style) ? pack.style : ent.styles[0], elements: el };
   });
 
+  const b = config.boost;
+  const boost = b && {
+    ...b,
+    freeShip: { ...b.freeShip, on: b.freeShip.on && ent.boosters },
+    catch: { ...b.catch, on: b.catch.on && ent.boosters },
+    advent: { ...b.advent, on: b.advent.on && ent.boosters },
+    deadlines: { ...b.deadlines, on: b.deadlines.on && ent.boosters },
+    uplift: { ...b.uplift, on: b.uplift.on && ent.uplift },
+  };
+
   return {
     ...config,
     plan,
@@ -122,6 +144,7 @@ export function enforcePlan(config: FestoonConfig, plan: PlanId): FestoonConfig 
     activePackId,
     schedule,
     packs,
+    ...(boost ? { boost } : {}),
   };
 }
 
@@ -130,7 +153,7 @@ export function enforcePlan(config: FestoonConfig, plan: PlanId): FestoonConfig 
  * (`k` names the reason, `v` fills its placeholders).
  */
 export interface PlanIssue {
-  k: "packs" | "schedule" | "geo" | "credit" | "style" | "element" | "uploads";
+  k: "packs" | "schedule" | "geo" | "credit" | "style" | "element" | "uploads" | "boosters" | "uplift";
   v?: Record<string, string | number>;
 }
 
@@ -142,6 +165,9 @@ export function planIssues(config: FestoonConfig, plan: PlanId): PlanIssue[] {
   if (!ent.scheduling && config.schedule.length) out.push({ k: "schedule" });
   if (!ent.geo && config.schedule.some((e) => e.countries.length)) out.push({ k: "geo" });
   if (!ent.hidePoweredBy && !config.poweredBy) out.push({ k: "credit" });
+  const b = config.boost;
+  if (b && !ent.boosters && (b.freeShip.on || b.catch.on || b.advent.on || b.deadlines.on)) out.push({ k: "boosters" });
+  if (b && !ent.uplift && b.uplift.on) out.push({ k: "uplift" });
   for (const pack of config.packs.filter((p) => live.includes(p.id))) {
     if (!allowsStyle(ent, pack.style)) out.push({ k: "style", v: { style: pack.style, pack: pack.name } });
     for (const key of ALL_ELEMENTS) {
@@ -170,6 +196,10 @@ export function planViolations(config: FestoonConfig, plan: PlanId): string[] {
         return `The ${v.style} style in “${v.pack}” needs a paid plan.`;
       case "element":
         return `The ${v.element} element in “${v.pack}” needs a paid plan.`;
+      case "boosters":
+        return "Boosters need the Season Pass or Pro.";
+      case "uplift":
+        return "The decoration impact test needs Pro.";
       default:
         return `Custom images in “${v.pack}” need a paid plan.`;
     }

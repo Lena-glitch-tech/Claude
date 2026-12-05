@@ -7,6 +7,7 @@
 //   http://localhost:4173/dawn-index.html?pack=christmas-classic  default Christmas pack
 //   ...&els=particles,header,corners,hero,ribbon,badges         choose elements
 //   ...&motion=static  &perf=saver  &country=IN  &cfg=<base64 JSON config>
+//   ...&boost=ship,catch,advent,deadline,south,test  &cart=<cents in cart>  boosters
 import { build } from "esbuild";
 import { createServer } from "node:http";
 import { mkdirSync, readFileSync, existsSync } from "node:fs";
@@ -38,7 +39,27 @@ export function buildConfig(q) {
   if (q.get("perf")) cfg.perf = q.get("perf");
   // Like publish(): fill default translations for the store's languages.
   if (q.get("lang")) cfg.packs = cfg.packs.map((p) => core.withDefaultTranslations(p, ["en", q.get("lang")]));
+  if (q.get("boost")) cfg.boost = fixtureBoost(q.get("boost").split(","));
   return core.compileForStorefront(cfg, { plan: "pro", planExpiresAt: 0, now: Date.now() });
+}
+
+/** Boosters for ?boost=…: dates relative to today so the advent door and deadline are live. */
+function fixtureBoost(on) {
+  const day = (n) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
+  return core.parseBoost({
+    freeShip: { on: on.includes("ship"), threshold: 50 },
+    catch: { on: on.includes("catch"), code: "CAUGHT10", text: "10% off" },
+    advent: {
+      on: on.includes("advent"),
+      start: day(-2),
+      days: 24,
+      doors: Array.from({ length: 24 }, (_, i) => ({ text: `Door ${i + 1} treat`, code: `DOOR${i + 1}`, link: "/collections/all" })),
+    },
+    deadlines: { on: on.includes("deadline"), items: [{ countries: ["US"], date: day(5), text: "" }, { countries: [], date: day(3), text: "" }] },
+    south: on.includes("south"),
+    uplift: { on: on.includes("test"), holdout: 50, id: "fixture" },
+    currency: "USD",
+  });
 }
 
 /** The storefront strings Liquid's `| t` would put in ctx.i for this language. */
@@ -46,8 +67,8 @@ function uiStrings(lang) {
   const base = lang.split("-")[0];
   const file = [lang, base].map((l) => join(repo, `extensions/festoon-theme/locales/${l}.json`)).find((f) => existsSync(f));
   if (!file) return {};
-  const { copied_sr, ...ui } = JSON.parse(readFileSync(file, "utf8")).festoon.ui;
-  return { ...ui, copiedSr: copied_sr };
+  const ui = JSON.parse(readFileSync(file, "utf8")).festoon.ui;
+  return Object.fromEntries(Object.entries(ui).map(([k, v]) => [k.replace(/_(\w)/g, (_, c) => c.toUpperCase()), v]));
 }
 
 function embed(q, file) {
@@ -66,15 +87,23 @@ function embed(q, file) {
     },
   };
   // Mirrors Shopify's json filter: escape "<" so the payload cannot close the script tag.
+  // The cart is a cookie so /cart.js (fetched later by the booster) can see it.
+  const cart = q.get("cart") ? `<script>document.cookie="fixture_cart=${Number(q.get("cart")) || 0};path=/"</script>` : "";
   const json = JSON.stringify(data).replace(/</g, "\\u003c");
   // Same idle loader as the Liquid embed.
   const loader = `(function(){function l(){var s=document.createElement("script");s.src="/assets/festoon.js";s.async=true;document.head.appendChild(s)}function i(){"requestIdleCallback"in window?requestIdleCallback(l,{timeout:3000}):setTimeout(l,200)}document.readyState==="complete"?i():addEventListener("load",i,{once:true})})()`;
-  return `<script type="application/json" id="festoon-data">${json}</script><script>${loader}</script>`;
+  return `${cart}<script type="application/json" id="festoon-data">${json}</script><script>${loader}</script>`;
 }
 
 export function start(port = 4173) {
   const server = createServer((req, res) => {
     const url = new URL(req.url, "http://localhost");
+    if (url.pathname === "/cart.js") {
+      // Shopify's Ajax cart, as much of it as the free-shipping booster reads.
+      const cents = Number(/(?:^|; )fixture_cart=(\d+)/.exec(req.headers.cookie || "")?.[1] || 0);
+      res.writeHead(200, { "content-type": "application/json" }).end(JSON.stringify({ total_price: cents, currency: "USD", item_count: cents ? 1 : 0 }));
+      return;
+    }
     let file;
     if (url.pathname.startsWith("/assets/")) file = join(repo, "extensions/festoon-theme", normalize(url.pathname));
     else if (url.pathname.startsWith("/fixtures/")) file = join(repo, "tests", normalize(url.pathname));

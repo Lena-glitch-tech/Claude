@@ -13,7 +13,19 @@
       "shop": "Nakupovat",
       "dismiss": "Zavřít akci",
       "ends": "Končí za {time}",
-      "soon": "Končí za méně než minutu"
+      "soon": "Končí za méně než minutu",
+      "fs_away": "Do dopravy zdarma zbývá {amount}",
+      "fs_done": "Máte dopravu zdarma!",
+      "fs_from": "Doprava zdarma od {amount}",
+      "catch_label": "Padá dárek. Chyťte ho a čeká vás překvapení",
+      "catch_found": "Chytili jste dárek!",
+      "catch_code": "Váš kód: {code}",
+      "advent_title": "Adventní kalendář",
+      "advent_day": "Den {day}",
+      "advent_locked": "Otevře se {date}",
+      "advent_past": "Kód tohoto dne vypršel",
+      "close": "Zavřít",
+      "deadline": "Objednejte do {date}, ať to dorazí včas"
     },
     "countdown": {
       "ended": "Tato nabídka skončila"

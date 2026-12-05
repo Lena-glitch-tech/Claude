@@ -17,3 +17,4 @@ export * from "./theme/settings";
 export * from "./i18n/langs";
 export * from "./i18n/text";
 export * from "./i18n/localize";
+export * from "./boost";

@@ -13,7 +13,19 @@
       "shop": "Acheter",
       "dismiss": "Fermer la promotion",
       "ends": "Se termine dans {time}",
-      "soon": "Se termine dans moins d'une minute"
+      "soon": "Se termine dans moins d'une minute",
+      "fs_away": "Plus que {amount} pour la livraison gratuite",
+      "fs_done": "Livraison gratuite débloquée !",
+      "fs_from": "Livraison gratuite dès {amount}",
+      "catch_label": "Un cadeau tombe. Attrapez-le pour une surprise",
+      "catch_found": "Vous avez attrapé un cadeau !",
+      "catch_code": "Votre code : {code}",
+      "advent_title": "Calendrier de l'Avent",
+      "advent_day": "Jour {day}",
+      "advent_locked": "S'ouvre le {date}",
+      "advent_past": "Le code de ce jour a expiré",
+      "close": "Fermer",
+      "deadline": "Commandez avant le {date} pour être livré à temps"
     },
     "countdown": {
       "ended": "Cette offre est terminée"

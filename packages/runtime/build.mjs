@@ -22,7 +22,7 @@ const STYLES = core.STYLES;
 const EXTRA_ART = { christmas: ["stockingKnit", "stockingDots"] };
 // Style chunks load on idle after `load`, one per page; the ornament art is split out per occasion.
 // Art chunks hold one occasion's ornaments and load in parallel with the style.
-const BUDGET = { core: 16 * 1024, style: 12 * 1024, art: 8 * 1024 };
+const BUDGET = { core: 16 * 1024, style: 12 * 1024, art: 8 * 1024, boost: 10 * 1024 };
 const version = JSON.parse(readFileSync(join(repo, "package.json"), "utf8")).version;
 
 const common = {
@@ -78,6 +78,18 @@ for (const occasion of core.OCCASIONS) {
   });
 }
 
+// Boosters (free-shipping lights, catch-a-deal, advent calendar, deadlines): loaded only when one is on.
+await build({
+  ...common,
+  stdin: {
+    contents: `import { mountBoost, testGroup, southFor } from "./src/boost";
+      var w = window; w.Festoon = w.Festoon || {}; w.Festoon.boost = mountBoost; w.Festoon.group = testGroup; w.Festoon.south = southFor;`,
+    resolveDir: here,
+    loader: "ts",
+  },
+  outfile: join(assets, "festoon-boost.js"),
+});
+
 // Placement-editor bridge: admin only (public/festoon), never shipped to storefronts.
 await build({ ...common, entryPoints: [join(here, "src/preview-bridge.ts")], outfile: join(pub, "festoon-preview.js") });
 
@@ -89,7 +101,7 @@ for (const f of readdirSync(assets)) {
   if (!f.endsWith(".js")) continue;
   const buf = readFileSync(join(assets, f));
   const gz = gzipSync(buf, { level: 9 }).length;
-  const budget = f === "festoon.js" ? BUDGET.core : f.startsWith("festoon-art-") ? BUDGET.art : BUDGET.style;
+  const budget = f === "festoon.js" ? BUDGET.core : f === "festoon-boost.js" ? BUDGET.boost : f.startsWith("festoon-art-") ? BUDGET.art : BUDGET.style;
   const ok = gz <= budget;
   if (!ok) failed = true;
   rows.push(`${ok ? "✓" : "✗"} ${f.padEnd(34)} ${(buf.length / 1024).toFixed(1).padStart(6)} KB  ${(gz / 1024).toFixed(1).padStart(5)} KB gz  (budget ${budget / 1024} KB)`);

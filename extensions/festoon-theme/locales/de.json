@@ -13,7 +13,19 @@
       "shop": "Jetzt shoppen",
       "dismiss": "Aktion schließen",
       "ends": "Endet in {time}",
-      "soon": "Endet in weniger als einer Minute"
+      "soon": "Endet in weniger als einer Minute",
+      "fs_away": "Noch {amount} bis zum kostenlosen Versand",
+      "fs_done": "Du hast kostenlosen Versand freigeschaltet!",
+      "fs_from": "Kostenloser Versand ab {amount}",
+      "catch_label": "Ein Geschenk fällt. Fang es für eine Überraschung",
+      "catch_found": "Du hast ein Geschenk gefangen!",
+      "catch_code": "Dein Code: {code}",
+      "advent_title": "Adventskalender",
+      "advent_day": "Tag {day}",
+      "advent_locked": "Öffnet am {date}",
+      "advent_past": "Der Code dieses Tages ist abgelaufen",
+      "close": "Schließen",
+      "deadline": "Bestelle bis {date}, damit es rechtzeitig ankommt"
     },
     "countdown": {
       "ended": "Dieses Angebot ist abgelaufen"

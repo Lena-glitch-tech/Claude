@@ -13,7 +13,19 @@
       "shop": "Shop now",
       "dismiss": "Dismiss promotion",
       "ends": "Ends in {time}",
-      "soon": "Ends in less than a minute"
+      "soon": "Ends in less than a minute",
+      "fs_away": "{amount} away from free shipping",
+      "fs_done": "You've unlocked free shipping!",
+      "fs_from": "Free shipping on orders over {amount}",
+      "catch_label": "A gift is falling. Catch it for a surprise",
+      "catch_found": "You caught a gift!",
+      "catch_code": "Your code: {code}",
+      "advent_title": "Advent calendar",
+      "advent_day": "Day {day}",
+      "advent_locked": "Opens on {date}",
+      "advent_past": "This day's code has ended",
+      "close": "Close",
+      "deadline": "Order by {date} to get it in time"
     },
     "countdown": {
       "ended": "This offer has ended"
