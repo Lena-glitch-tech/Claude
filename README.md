@@ -63,6 +63,15 @@ uninstalling, removes every decoration at once.
   | Season Pass | $9.99 one-time | 60 days of everything incl. boosters; passes stack |
   | Pro | $4.99/month or $39/year | Everything all year, plus geo-targeting and the impact test; 7-day trial |
 
+* **Landing page** at `/` (visitors without `?shop=`; merchants still go straight to the admin): one scroll
+  is one year. A string of lights is hung down the page as you scroll, the mascot carries its end,
+  and the sky and falling particles blend from season to season while each stop scrubs a small demo.
+  Plain HTML/CSS/JS in `public/site/` (no libraries, self-hosted font, no cookies); respects
+  "reduce motion". Set `APP_STORE_URL` once the listing is live.
+* **Brand kit** in `brand/`: logo, stacked logo, icon and wordmark in colour, on-dark, navy, white
+  and black (SVG, PNG, PDF), App Store icons, favicons, social preview images and the mascot. See
+  [brand/BRAND.md](brand/BRAND.md) for colours, typography and which file to use where.
+
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how it fits together.
 
 ```
@@ -72,6 +81,8 @@ packages/runtime/         storefront runtime + 14 style kits + per-occasion art 
 extensions/glintfox-theme/ theme app extension: app embed + hero/countdown/badge app blocks + built assets
 extensions/glintfox-pixel/ web pixel for the optional impact test (analytics consent only)
 app/legal/                legal documents (Markdown, served at /legal/*)
+public/site/              landing page served at / (HTML, CSS, JS, font, images)
+brand/                    brand kit: logos, icons, favicons, social images, mascot
 prisma/                   Session, Shop (draft config), BillingEvent, Upload, UpliftDaily
 scripts/                  fixture server, Lighthouse before/after, texture generator
 tests/                    Playwright e2e + theme fixtures

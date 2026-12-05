@@ -1,4 +1,8 @@
-import { expect, test } from "@playwright/test";
+import { expect as baseExpect, test } from "@playwright/test";
+
+// Boosters load after two idle waits (theme loader up to 3 s, then up to 2 s in the runtime), as in
+// production. On a busy CI machine that can pass the default 5 s, so allow 10 s.
+const expect = baseExpect.configure({ timeout: 10_000 });
 
 /** Booster UI on the Dawn fixture (see scripts/fixture-server.mjs ?boost=…). */
 const page0 = (boost: string, extra = "") => `/dawn-index.html?pack=christmas-classic&els=particles&boost=${boost}${extra}`;
