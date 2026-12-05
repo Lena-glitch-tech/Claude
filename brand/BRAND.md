@@ -60,6 +60,8 @@ The wordmark is artwork, not a font: always use the logo files. For headings and
 
 The string-lights fox is the brand character: use it for the website, App Store screenshots, onboarding and social posts. It is a raster illustration (PNG/WebP), so for very large prints ask an illustrator to redraw it as vector. The logo fox (head only) is the mark; the mascot doesn't replace it in the logo.
 
+Seasonal versions (hearts, pumpkins, costumes and so on) and poses for the app's screens: see [mascot/VARIATIONS.md](mascot/VARIATIONS.md) for the prompts and which occasion uses which.
+
 ## Regenerating
 
 The files were exported from SVG with a headless browser (PNGs), Pillow (`favicon.ico`) and Chromium's PDF printer. To change a colour, edit the SVGs (all colours are plain `fill` values) and re-export.
