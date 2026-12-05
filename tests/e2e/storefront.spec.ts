@@ -199,23 +199,47 @@ test("?glintfox=off disables everything", async ({ page }) => {
   await expect(page.locator(".gf-fx")).toHaveCount(0);
 });
 
+/**
+ * Worst particle alpha (0–255) under visible theme text over 30 frames, each sampled after
+ * the particle field has drawn. `scroll` px are scrolled before every frame.
+ */
+async function alphaUnderText(page: Page, scroll = 0) {
+  // Layout settled: fonts and images in, so text boxes are where they will stay.
+  await page.waitForFunction(() => document.readyState === "complete");
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForTimeout(1000);
+  return page.evaluate(async (step) => {
+    const c = document.querySelector<HTMLCanvasElement>(".gf-fx canvas")!;
+    const g = c.getContext("2d")!;
+    const k = c.width / c.getBoundingClientRect().width;
+    let worst = { alpha: 0, el: "", frame: -1 };
+    for (let f = 0; f < 30; f++) {
+      if (step) scrollBy(0, step);
+      await new Promise((r) => requestAnimationFrame(() => setTimeout(r)));
+      // Theme text a shopper can see. Not: hidden text (Dawn's closed search box is opacity:0),
+      // or Glintfox's own controls, which sit above the canvas on their own background.
+      for (const el of document.querySelectorAll("h1, h2, h3, p, .header__menu-item, button, .price")) {
+        const r = el.getBoundingClientRect();
+        if (r.width < 4 || r.top < 0 || r.bottom > innerHeight || el.closest(".gf-root") || !el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+        const d = g.getImageData(r.left * k, r.top * k, Math.max(1, r.width * k), Math.max(1, r.height * k)).data;
+        for (let i = 3; i < d.length; i += 4) if (d[i] > worst.alpha) worst = { alpha: d[i], el: `${el.tagName.toLowerCase()}.${el.className}`, frame: f };
+      }
+    }
+    return worst;
+  }, scroll);
+}
+
 test("decor never lowers text contrast below AA", async ({ page }) => {
   // Text-safe mode clears particles over text boxes, so text keeps the
   // contrast the theme gave it. Sample the canvas behind visible text.
   await open(page, `/dawn-index.html?pack=christmas-flat&els=particles`);
-  await page.waitForTimeout(1500);
-  const alpha = await page.evaluate(() => {
-    const c = document.querySelector<HTMLCanvasElement>(".gf-fx canvas")!;
-    const g = c.getContext("2d")!;
-    const k = c.width / c.getBoundingClientRect().width;
-    let max = 0;
-    for (const el of document.querySelectorAll("h1, h2, h3, p, .header__menu-item, button, .price")) {
-      const r = el.getBoundingClientRect();
-      if (r.width < 4 || r.top < 0 || r.bottom > innerHeight) continue;
-      const d = g.getImageData(r.left * k, r.top * k, Math.max(1, r.width * k), Math.max(1, r.height * k)).data;
-      for (let i = 3; i < d.length; i += 4) max = Math.max(max, d[i]);
-    }
-    return max;
-  });
-  expect(alpha).toBeLessThan(3); // nothing drawn over text (allowing antialiasing at box edges)
+  const worst = await alphaUnderText(page);
+  expect(worst.alpha, `particles over ${worst.el}`).toBeLessThan(3); // nothing drawn over text (allowing antialiasing at box edges)
+});
+
+test("decor keeps text clear while the page scrolls", async ({ page }) => {
+  // The canvas is fixed and the text moves under it: the cleared boxes must follow every frame.
+  await open(page, `/dawn-index.html?pack=christmas-flat&els=particles`);
+  const worst = await alphaUnderText(page, 23);
+  expect(worst.alpha, `particles over ${worst.el} in frame ${worst.frame}`).toBeLessThan(3);
 });
