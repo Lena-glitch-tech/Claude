@@ -1,3 +1,3 @@
 /* Small additions to Polaris for the brand touches in the admin. */
 .gf-setup-mascot { margin: -8px 4px -12px 0; }
-@media (max-width: 40em) { .gf-setup-mascot { display: none !important; } }
+@media (max-width: 40em) { .gf-hide-narrow { display: none !important; } }

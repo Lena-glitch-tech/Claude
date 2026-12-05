@@ -100,7 +100,7 @@ export default function Dashboard() {
                     )}
                   </BlockStack>
                 </div>
-                <Mascot width={132} className="gf-setup-mascot" />
+                <Mascot width={132} className="gf-setup-mascot gf-hide-narrow" />
               </InlineStack>
             </Card>
           </Layout.Section>

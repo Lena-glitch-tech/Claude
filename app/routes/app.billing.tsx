@@ -1,12 +1,13 @@
 import type { ActionFunctionArgs, LoaderFunctionArgs } from "@remix-run/node";
 import { useFetcher, useLoaderData } from "@remix-run/react";
-import { Badge, Banner, BlockStack, Box, Button, Card, InlineGrid, Layout, List, Page, Text } from "@shopify/polaris";
+import { Badge, Banner, BlockStack, Box, Button, Card, InlineGrid, InlineStack, Layout, List, Page, Text } from "@shopify/polaris";
 import { BILLING, daysLeft, PRICES, type PlanId } from "@glintfox/core";
 import { authenticate, isTestBilling } from "../shopify.server";
 import { getBilling } from "../lib/billing.server";
 import { publish } from "../lib/publish.server";
 import { useI18n, type MsgKey } from "../i18n";
 import { LegalLinks } from "../components/LegalLinks";
+import { Mascot } from "../components/Brand";
 
 type PlanName = (typeof BILLING)[keyof typeof BILLING];
 const PLAN_NAMES = Object.values(BILLING) as string[];
@@ -111,13 +112,16 @@ export default function Billing() {
           </InlineGrid>
         </Layout.Section>
         <Layout.Section>
-          <BlockStack gap="200">
-            <Text as="p" tone="subdued">
-              {t("plans.footer")}
-            </Text>
-            <Text as="p" tone="subdued">{t("billing.agree")}</Text>
-            <LegalLinks only={["terms", "privacy", "dpa"]} />
-          </BlockStack>
+          <InlineStack gap="400" wrap={false} blockAlign="center">
+            <Mascot width={96} className="gf-hide-narrow" />
+            <BlockStack gap="200">
+              <Text as="p" tone="subdued">
+                {t("plans.footer")}
+              </Text>
+              <Text as="p" tone="subdued">{t("billing.agree")}</Text>
+              <LegalLinks only={["terms", "privacy", "dpa"]} />
+            </BlockStack>
+          </InlineStack>
         </Layout.Section>
       </Layout>
     </Page>
