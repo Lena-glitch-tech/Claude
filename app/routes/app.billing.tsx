@@ -67,11 +67,24 @@ export default function Billing() {
   return (
     <Page title={t("plans.title")} backAction={{ url: "/app" }}>
       <Layout>
-        {confirmed && (
+        {confirmed && current === "free" && (
           <Layout.Section>
-            <Banner tone={current === "free" ? "warning" : "success"}>
-              {current === "free" ? t("plans.declined") : t("plans.thanks", { plan: t(PLAN_KEYS[current]) })}
-            </Banner>
+            <Banner tone="warning">{t("plans.declined")}</Banner>
+          </Layout.Section>
+        )}
+        {confirmed && current !== "free" && (
+          <Layout.Section>
+            <Card>
+              <div role="status">
+                <InlineStack gap="400" wrap={false} blockAlign="center">
+                  <Mascot width={88} className="gf-thanks-mascot" />
+                  <BlockStack gap="300" inlineAlign="start">
+                    <Text as="h2" variant="headingMd">{t("plans.thanks", { plan: t(PLAN_KEYS[current]) })}</Text>
+                    <Button url="/app/gallery" variant="primary">{t("home.browse")}</Button>
+                  </BlockStack>
+                </InlineStack>
+              </div>
+            </Card>
           </Layout.Section>
         )}
         {test && (

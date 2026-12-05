@@ -1,3 +1,6 @@
 /* Small additions to Polaris for the brand touches in the admin. */
 .gf-setup-mascot { margin: -8px 4px -12px 0; }
 @media (max-width: 40em) { .gf-hide-narrow { display: none !important; } }
+.gf-thanks-mascot { margin-block: -4px; animation: gf-hop 0.9s cubic-bezier(.3,1.6,.5,1) both; }
+@keyframes gf-hop { from { transform: translateY(14px) scale(.85); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .gf-thanks-mascot { animation: none; } }
