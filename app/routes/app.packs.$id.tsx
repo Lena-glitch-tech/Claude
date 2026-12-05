@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import type { ActionFunctionArgs, LoaderFunctionArgs } from "@remix-run/node";
 import { useFetcher, useLoaderData } from "@remix-run/react";
-import { Banner, BlockStack, Card, Checkbox, InlineStack, Layout, Page, Select, Text, TextField, Tabs } from "@shopify/polaris";
+import { Banner, BlockStack, Button, Card, Checkbox, InlineStack, Layout, Page, Select, Text, TextField, Tabs } from "@shopify/polaris";
 import { can, OCCASION_META, OCCASIONS, PAGE_TYPES, parsePack, planIssues, STYLES, OCCASION_DEFAULTS, type Pack, type PageType, type PlanIssue } from "@glintfox/core";
 import { authenticate } from "../shopify.server";
 import { loadShop, updateConfig } from "../lib/shop.server";
@@ -15,6 +15,7 @@ import { PackPreview } from "../components/PackPreview";
 import { LockBadge, UpgradeBanner } from "../components/PlanGate";
 import { TranslationsCard } from "../components/TranslationsCard";
 import { useI18n, type MsgKey } from "../i18n";
+import { Mascot } from "../components/Brand";
 
 export const loader = async ({ request, params }: LoaderFunctionArgs) => {
   const { admin, session } = await authenticate.admin(request);
@@ -93,7 +94,17 @@ export default function Editor() {
         )}
         {fetcher.data?.ok && !fetcher.data.deleted && fetcher.state === "idle" && !dirty && (
           <Layout.Section>
-            <Banner tone="success" title={tr("pack.saved")} />
+            <Card>
+              <div role="status">
+                <InlineStack gap="300" wrap={false} blockAlign="center">
+                  <Mascot width={64} className="gf-hop" />
+                  <BlockStack gap="200" inlineAlign="start">
+                    <Text as="h2" variant="headingSm">{tr("pack.saved")}</Text>
+                    <Button size="slim" url={`https://${data.shop}/?glintfox_preview=${pack.id}`} target="_blank">{tr("common.viewOnStore")}</Button>
+                  </BlockStack>
+                </InlineStack>
+              </div>
+            </Card>
           </Layout.Section>
         )}
         <Layout.Section>

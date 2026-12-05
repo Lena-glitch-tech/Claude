@@ -77,7 +77,7 @@ export default function Billing() {
             <Card>
               <div role="status">
                 <InlineStack gap="400" wrap={false} blockAlign="center">
-                  <Mascot width={88} className="gf-thanks-mascot" />
+                  <Mascot width={88} className="gf-hop" />
                   <BlockStack gap="300" inlineAlign="start">
                     <Text as="h2" variant="headingMd">{t("plans.thanks", { plan: t(PLAN_KEYS[current]) })}</Text>
                     <Button url="/app/gallery" variant="primary">{t("home.browse")}</Button>
