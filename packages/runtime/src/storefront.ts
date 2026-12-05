@@ -151,7 +151,9 @@ function boot(): void {
     // The impact test is skipped in the theme editor and in previews.
     if (!ctx.d && !preview && ent.uplift && rb?.uplift?.on) {
       await load("boost", boostJs, () => api.group);
-      if ((await api.group?.(rb.uplift, store)) === "h") return;
+      // Holdout: no decorations. Boosters (codes, deadlines, free shipping) still
+      // show, so both groups get the same offers and only the decorations differ.
+      if ((await api.group?.(rb.uplift, store)) === "h") pack = undefined;
     }
     // Southern patches live in the booster chunk; it loads only when one exists.
     const patch = pack && raw.south?.[pack.id];

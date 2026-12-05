@@ -25,6 +25,18 @@ uninstalling, removes every decoration at once.
   discount code, product badges, an optional cursor trail and opt-in synthesized
   chimes. The core runtime is **under 16 KB gzipped** and loads on idle. It adds
   zero layout shift and never sits over the cart, nav or add-to-cart.
+* **Boosters** (Season Pass and Pro), in a lazy 7 KB chunk:
+  * free-shipping lights that fill up as the cart nears the threshold
+  * catch-a-deal: a gift drifts down once per visit and reveals the same code to everyone
+  * advent calendar: one door a day with a message, code or link
+  * delivery deadlines per country ("Order by 18 December…")
+  * southern seasons: summer packs and snow-free Christmas south of the equator (all plans)
+  * decoration impact test (Pro): consent-gated A/B test with a web pixel that
+    stores only daily totals; results with a significance check in the admin
+* **Legal and privacy**: privacy policy, terms, DPA, subprocessors, storage
+  disclosure, accessibility statement and a fair-promotions guide, served at
+  `/legal/*` and linked in the app. See [docs/COMPLIANCE.md](docs/COMPLIANCE.md)
+  for the audit and what you still have to do (lawyer review, company details).
 * **Admin** (embedded, Polaris):
   * onboarding in three steps
   * gallery
@@ -48,8 +60,8 @@ uninstalling, removes every decoration at once.
   | Plan | Price | What you get |
   |---|---|---|
   | Free | $0 | 1 pack, Flat, Doodle and Minimal styles, particles, header and corners |
-  | Season Pass | $9.99 one-time | 60 days of everything; passes stack |
-  | Pro | $4.99/month or $39/year | Everything all year, plus geo-targeting; 7-day trial |
+  | Season Pass | $9.99 one-time | 60 days of everything incl. boosters; passes stack |
+  | Pro | $4.99/month or $39/year | Everything all year, plus geo-targeting and the impact test; 7-day trial |
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how it fits together.
 
@@ -58,7 +70,9 @@ app/                      Remix admin (routes, Polaris components, server libs)
 packages/core/            @festoon/core: config parsing, scheduling/timezones, plans, billing state, targeting
 packages/runtime/         storefront runtime + 14 style kits + per-occasion art chunks + admin preview bridge (built with esbuild)
 extensions/festoon-theme/ theme app extension: app embed + hero/countdown/badge app blocks + built assets
-prisma/                   Session, Shop (draft config), BillingEvent, Upload
+extensions/festoon-pixel/ web pixel for the optional impact test (analytics consent only)
+app/legal/                legal documents (Markdown, served at /legal/*)
+prisma/                   Session, Shop (draft config), BillingEvent, Upload, UpliftDaily
 scripts/                  fixture server, Lighthouse before/after, texture generator
 tests/                    Playwright e2e + theme fixtures
 reports/                  latest Lighthouse results

@@ -11,6 +11,7 @@ import { publish } from "../lib/publish.server";
 import { PackPreview } from "../components/PackPreview";
 import { PlanBadge, UpgradeBanner } from "../components/PlanGate";
 import { useI18n } from "../i18n";
+import { LegalLinks } from "../components/LegalLinks";
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
   const { admin, session } = await authenticate.admin(request);
@@ -177,6 +178,13 @@ export default function Dashboard() {
               </Text>
             )}
           </BlockStack>
+        </Layout.Section>
+        <Layout.Section>
+          <Box paddingBlockStart="400">
+            <InlineStack align="center">
+              <LegalLinks only={["privacy", "terms", "accessibility", "promotions"]} />
+            </InlineStack>
+          </Box>
         </Layout.Section>
       </Layout>
     </Page>

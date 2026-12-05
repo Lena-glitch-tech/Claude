@@ -6,6 +6,7 @@ import { authenticate, isTestBilling } from "../shopify.server";
 import { getBilling } from "../lib/billing.server";
 import { publish } from "../lib/publish.server";
 import { useI18n, type MsgKey } from "../i18n";
+import { LegalLinks } from "../components/LegalLinks";
 
 type PlanName = (typeof BILLING)[keyof typeof BILLING];
 const PLAN_NAMES = Object.values(BILLING) as string[];
@@ -110,9 +111,13 @@ export default function Billing() {
           </InlineGrid>
         </Layout.Section>
         <Layout.Section>
-          <Text as="p" tone="subdued">
-            {t("plans.footer")}
-          </Text>
+          <BlockStack gap="200">
+            <Text as="p" tone="subdued">
+              {t("plans.footer")}
+            </Text>
+            <Text as="p" tone="subdued">{t("billing.agree")}</Text>
+            <LegalLinks only={["terms", "privacy", "dpa"]} />
+          </BlockStack>
         </Layout.Section>
       </Layout>
     </Page>

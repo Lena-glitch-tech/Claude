@@ -9,6 +9,7 @@ import { getBilling } from "../lib/billing.server";
 import { getThemeInfo } from "../lib/theme.server";
 import { publish } from "../lib/publish.server";
 import { useI18n } from "../i18n";
+import { LegalLinks, PolicySnippet } from "../components/LegalLinks";
 import { resolveLang, setAdminLang } from "../i18n/lang.server";
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
@@ -108,6 +109,15 @@ export default function Settings() {
           <Card>
             <BlockStack gap="200">
               <Checkbox label={t("settings.creditShow")} checked={s.poweredBy} onChange={(v) => setS({ ...s, poweredBy: v })} />
+            </BlockStack>
+          </Card>
+        </Layout.AnnotatedSection>
+
+        <Layout.AnnotatedSection title={t("legal.title")} description={t("legal.help")}>
+          <Card>
+            <BlockStack gap="400">
+              <LegalLinks />
+              <PolicySnippet />
             </BlockStack>
           </Card>
         </Layout.AnnotatedSection>
