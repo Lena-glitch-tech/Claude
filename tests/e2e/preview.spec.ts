@@ -1,36 +1,44 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
-import { createPack } from "../../packages/core/src/index";
+import { createPack, type A11ySettings, type Pack } from "../../packages/core/src/index";
+import { alphaUnderText } from "./text-alpha";
+
+interface Geometry {
+  header: { h: number } | null;
+  hero: { h: number } | null;
+  w: number;
+}
 
 /**
  * The admin placement editor renders a sanitized storefront snapshot in a
  * sandboxed srcDoc iframe (opaque origin, scripts only) and drives the runtime
  * via postMessage. This mirrors app/components/PlacementEditor.tsx.
+ * Resolves with the first geometry report and the iframe's frame.
  */
-test("placement preview renders a pack in a sandboxed snapshot and reports geometry", async ({ page, baseURL }) => {
-  const errors: string[] = [];
-  page.on("pageerror", (e) => errors.push(e.message));
+async function renderInEditor(page: Page, baseURL: string | undefined, pack: Pack, a11y: A11ySettings) {
   const theme = readFileSync("tests/fixtures/themes/dawn-index.html", "utf8").replace("<!--GLINTFOX-->", "");
   const snapshot = theme.replace("<head>", `<head><base href="${baseURL}/"><script src="${baseURL}/glintfox/glintfox-preview.js" defer></script>`);
   await page.setContent(`<!doctype html><body style="margin:0"><iframe id="f" sandbox="allow-scripts" style="width:1280px;height:800px;border:0"></iframe></body>`);
-  const pack = createPack("halloween", "retro");
-  await page.evaluate(
-    ({ html, pack }) =>
-      new Promise<void>((resolve) => {
+  const geo = await page.evaluate(
+    ({ html, pack, a11y }) =>
+      new Promise<Geometry>((resolve) => {
         const f = document.getElementById("f") as HTMLIFrameElement;
-        (window as unknown as { geo: unknown[] }).geo = [];
         addEventListener("message", (e) => {
-          if (e.data?.type === "glintfox:ready") f.contentWindow!.postMessage({ type: "glintfox:render", pack, a11y: { pauseControl: true, textSafe: true, motion: "respect" }, poweredBy: false, textures: {} }, "*");
-          if (e.data?.type === "glintfox:geometry") {
-            (window as unknown as { geo: unknown[] }).geo.push(e.data);
-            resolve();
-          }
+          if (e.data?.type === "glintfox:ready") f.contentWindow!.postMessage({ type: "glintfox:render", pack, a11y, poweredBy: false, textures: {} }, "*");
+          if (e.data?.type === "glintfox:geometry") resolve(e.data);
         });
         f.srcdoc = html;
       }),
-    { html: snapshot, pack },
+    { html: snapshot, pack, a11y },
   );
-  const geo = await page.evaluate(() => (window as unknown as { geo: { header: { h: number } | null; hero: { h: number } | null; w: number }[] }).geo[0]);
+  const frame = (await (await page.$("#f"))!.contentFrame())!;
+  return { geo, frame };
+}
+
+test("placement preview renders a pack in a sandboxed snapshot and reports geometry", async ({ page, baseURL }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  const { geo } = await renderInEditor(page, baseURL, createPack("halloween", "retro"), { pauseControl: true, textSafe: true, motion: "respect" });
   expect(geo.w).toBe(1280);
   expect(geo.header?.h).toBeGreaterThan(40);
   expect(geo.hero?.h).toBeGreaterThan(150);
@@ -38,4 +46,15 @@ test("placement preview renders a pack in a sandboxed snapshot and reports geome
   await expect(frame.locator(".gf-fx canvas")).toHaveCount(1);
   await expect(frame.locator(".gf-hd svg")).toHaveCount(1);
   expect(errors).toEqual([]);
+});
+
+test("placement preview keeps text clear while the snapshot scrolls", async ({ page, baseURL }) => {
+  // Merchants scroll the snapshot to place decor: text-safe mode must hold there as on the storefront.
+  const pack = createPack("christmas", "flat");
+  for (const e of Object.values(pack.elements) as { on: boolean }[]) e.on = false;
+  pack.elements.particles.on = true;
+  const { frame } = await renderInEditor(page, baseURL, pack, { pauseControl: true, textSafe: true, motion: "respect" });
+  await frame.waitForSelector(".gf-fx canvas", { state: "attached" });
+  const worst = await alphaUnderText(frame, 23);
+  expect(worst.alpha, `particles over ${worst.el} in frame ${worst.frame}`).toBeLessThan(3);
 });
