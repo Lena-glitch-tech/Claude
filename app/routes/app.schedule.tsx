@@ -1,7 +1,8 @@
 import { useState } from "react";
 import type { ActionFunctionArgs, LoaderFunctionArgs } from "@remix-run/node";
 import { useFetcher, useLoaderData } from "@remix-run/react";
-import { Badge, Banner, BlockStack, Button, Card, Checkbox, ChoiceList, FormLayout, IndexTable, InlineStack, Layout, Modal, Page, Select, Tabs, Text, TextField } from "@shopify/polaris";
+import { Badge, Banner, BlockStack, Button, Card, Checkbox, ChoiceList, FormLayout, IndexTable, InlineStack, Layout, Modal, Page, Select, Tabs, Text, TextField, EmptyState } from "@shopify/polaris";
+import { MASCOT_SRC } from "../components/Brand";
 import {
   buildYearQueue,
   can,
@@ -158,7 +159,7 @@ export default function Schedule() {
                     itemCount={upcoming.length}
                     selectable={false}
                     headings={[{ title: t("schedule.colPack") }, { title: t("schedule.colStarts") }, { title: t("schedule.colEnds") }, { title: t("schedule.colWhere") }, { title: t("schedule.colPriority") }, { title: "" }]}
-                    emptyState={<Text as="p" tone="subdued">{t("schedule.nothing")}</Text>}
+                    emptyState={<EmptyState image={MASCOT_SRC} heading={t("schedule.nothing")} />}
                   >
                     {upcoming.map((o, i) => {
                       const e = entryById.get(o.id)!;

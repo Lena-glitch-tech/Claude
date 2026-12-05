@@ -4,11 +4,16 @@ import { boundary } from "@shopify/shopify-app-remix/server";
 import { AppProvider } from "@shopify/shopify-app-remix/react";
 import { NavMenu } from "@shopify/app-bridge-react";
 import polarisStyles from "@shopify/polaris/build/esm/styles.css?url";
+import adminStyles from "../styles/admin.css?url";
+import { Mascot } from "../components/Brand";
 import { authenticate } from "../shopify.server";
 import { I18nProvider, useI18n } from "../i18n";
 import { messagesFor, polarisFor, resolveLang } from "../i18n/lang.server";
 
-export const links = () => [{ rel: "stylesheet", href: polarisStyles }];
+export const links = () => [
+  { rel: "stylesheet", href: polarisStyles },
+  { rel: "stylesheet", href: adminStyles },
+];
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
   const { session } = await authenticate.admin(request);
@@ -52,6 +57,7 @@ export function ErrorBoundary() {
   // Unexpected errors: show them inside the admin frame instead of a blank page.
   return (
     <div style={{ fontFamily: "system-ui, sans-serif", padding: 24, color: "#303030" }}>
+      <Mascot width={96} />
       <ErrorText />
       <pre style={{ whiteSpace: "pre-wrap", fontSize: 12, background: "#f6f6f7", padding: 12, borderRadius: 8 }}>
         {error instanceof Error ? `${error.message}\n\n${error.stack ?? ""}` : String(error)}

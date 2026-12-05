@@ -1,4 +1,5 @@
 import { isRouteErrorResponse, Links, Meta, Outlet, Scripts, ScrollRestoration, useRouteError } from "@remix-run/react";
+import { Mascot } from "./components/Brand";
 
 export default function App() {
   return (
@@ -36,6 +37,7 @@ export function ErrorBoundary() {
         <Links />
       </head>
       <body style={{ fontFamily: "system-ui, sans-serif", padding: 24, color: "#303030" }}>
+        <Mascot width={96} />
         <h1 style={{ fontSize: 20 }}>{title}</h1>
         <p>Glintfox hit an error loading this page. Reload to try again. If it keeps happening, copy the details below.</p>
         <pre style={{ whiteSpace: "pre-wrap", fontSize: 12, background: "#f6f6f7", padding: 12, borderRadius: 8 }}>{detail}</pre>

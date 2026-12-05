@@ -1,9 +1,11 @@
 import type { ReactNode } from "react";
 import { Link } from "@remix-run/react";
+import { Logo } from "./Brand";
 
 const CSS = `
 .lg{font-family:Inter,system-ui,-apple-system,sans-serif;color:#202223;max-width:780px;margin:0 auto;padding:32px 20px 64px;line-height:1.6;font-size:16px}
 .lg nav{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;padding-bottom:16px;border-bottom:1px solid #e1e3e5;margin-bottom:24px}
+.lg-logo{display:inline-block;margin-bottom:20px}
 .lg a{color:#005bd3}.lg nav a[aria-current]{color:#202223;font-weight:600;text-decoration:none}
 .lg h1{font-size:28px;line-height:1.25}.lg h2{font-size:20px;margin-top:32px}.lg h3{font-size:17px}
 .lg .table{overflow-x:auto}.lg table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
@@ -18,6 +20,7 @@ export function LegalLayout({ nav, current, draft, children }: { nav: { id: stri
   return (
     <main className="lg">
       <style>{CSS}</style>
+      <a href="/" className="lg-logo"><Logo width={128} /></a>
       <nav aria-label="Legal documents">
         <Link to="/legal" aria-current={current ? undefined : "page"}>Glintfox legal</Link>
         {nav.map((d) => (

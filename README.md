@@ -74,6 +74,8 @@ uninstalling, removes every decoration at once.
 * **Brand kit** in `brand/`: logo, stacked logo, icon and wordmark in colour, on-dark, navy, white
   and black (SVG, PNG, PDF), App Store icons, favicons, social preview images and the mascot. See
   [brand/BRAND.md](brand/BRAND.md) for colours, typography and which file to use where.
+  In the admin the mascot sits in the setup guide, empty states and error screen, and the logo
+  heads the login and legal pages (`app/components/Brand.tsx`, files in `public/img/`).
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how it fits together.
 

@@ -1,6 +1,6 @@
 import type { ActionFunctionArgs, LoaderFunctionArgs } from "@remix-run/node";
 import { useFetcher, useLoaderData, useNavigate } from "@remix-run/react";
-import { BlockStack, Box, Button, Card, InlineStack, Layout, Page, Text, Badge, Banner, List, Icon } from "@shopify/polaris";
+import { BlockStack, Box, Button, Card, EmptyState, InlineStack, Layout, Page, Text, Badge, Banner, List, Icon } from "@shopify/polaris";
 import { CheckCircleIcon } from "@shopify/polaris-icons";
 import { DATED_OCCASIONS, daysLeft, embedDeepLink, nextOccasionWindow, resolveActivePack, upcomingOccurrences } from "@glintfox/core";
 import { authenticate } from "../shopify.server";
@@ -12,6 +12,7 @@ import { PackPreview } from "../components/PackPreview";
 import { PlanBadge, UpgradeBanner } from "../components/PlanGate";
 import { useI18n } from "../i18n";
 import { LegalLinks } from "../components/LegalLinks";
+import { Mascot, MASCOT_SRC } from "../components/Brand";
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
   const { admin, session } = await authenticate.admin(request);
@@ -76,26 +77,31 @@ export default function Dashboard() {
         {doneCount < steps.length && (
           <Layout.Section>
             <Card>
-              <BlockStack gap="300">
-                <InlineStack align="space-between">
-                  <Text as="h2" variant="headingMd">{t("home.setup")}</Text>
-                  <Text as="span" tone="subdued">{t("home.setupProgress", { done: doneCount, total: steps.length })}</Text>
-                </InlineStack>
-                {steps.map((s, i) => (
-                  <InlineStack key={s.title} align="space-between" blockAlign="center" gap="300">
-                    <InlineStack gap="200" blockAlign="center">
-                      {s.done ? <Icon source={CheckCircleIcon} tone="success" /> : <Badge>{String(i + 1)}</Badge>}
-                      <Text as="span" tone={s.done ? "subdued" : undefined}>{s.title}</Text>
+              <InlineStack gap="400" wrap={false} blockAlign="center">
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <BlockStack gap="300">
+                    <InlineStack align="space-between">
+                      <Text as="h2" variant="headingMd">{t("home.setup")}</Text>
+                      <Text as="span" tone="subdued">{t("home.setupProgress", { done: doneCount, total: steps.length })}</Text>
                     </InlineStack>
-                    {!s.done && s.action}
-                  </InlineStack>
-                ))}
-                {!theme.embedEnabled && (
-                  <Text as="p" tone="subdued">
-                    {t("home.embedExplain")}
-                  </Text>
-                )}
-              </BlockStack>
+                    {steps.map((s, i) => (
+                      <InlineStack key={s.title} align="space-between" blockAlign="center" gap="300">
+                        <InlineStack gap="200" blockAlign="center">
+                          {s.done ? <Icon source={CheckCircleIcon} tone="success" /> : <Badge>{String(i + 1)}</Badge>}
+                          <Text as="span" tone={s.done ? "subdued" : undefined}>{s.title}</Text>
+                        </InlineStack>
+                        {!s.done && s.action}
+                      </InlineStack>
+                    ))}
+                    {!theme.embedEnabled && (
+                      <Text as="p" tone="subdued">
+                        {t("home.embedExplain")}
+                      </Text>
+                    )}
+                  </BlockStack>
+                </div>
+                <Mascot width={132} className="gf-setup-mascot" />
+              </InlineStack>
             </Card>
           </Layout.Section>
         )}
@@ -128,9 +134,7 @@ export default function Dashboard() {
                   </InlineStack>
                 </>
               ) : (
-                <Box paddingBlock="400">
-                  <Button url="/app/gallery" variant="primary">{t("home.choosePack")}</Button>
-                </Box>
+                <EmptyState image={MASCOT_SRC} action={{ content: t("home.choosePack"), url: "/app/gallery" }} />
               )}
               {!theme.embedEnabled && enabled && (
                 <Banner tone="warning" title={t("home.embedOffTitle")} action={{ content: t("home.embedOffAction"), url: data.deepLink, target: "_blank" }}>

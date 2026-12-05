@@ -8,6 +8,7 @@ import { langFromAcceptLanguage } from "@glintfox/core";
 import { login } from "../../shopify.server";
 import { messagesFor, polarisFor } from "../../i18n/lang.server";
 import type { Messages } from "../../i18n/en";
+import { Logo } from "../../components/Brand";
 
 export const links = () => [{ rel: "stylesheet", href: polarisStyles }];
 
@@ -33,7 +34,10 @@ export default function Auth() {
   const error = actionData?.error ?? loaderData.error;
   return (
     <PolarisAppProvider i18n={loaderData.polarisTranslations}>
-      <Page>
+      <Page narrowWidth>
+        <div style={{ display: "flex", justifyContent: "center", padding: "32px 0 24px" }}>
+          <Logo width={180} />
+        </div>
         <Card>
           <Form method="post">
             <FormLayout>
