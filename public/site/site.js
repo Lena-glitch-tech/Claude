@@ -78,9 +78,9 @@
     // Phones: leave the hero text by the right edge first.
     if (narrow) pts.push({ x: W * 0.92, y: start.y + VH * 0.35 });
     let side = 1;
-    for (const el of $$("main .stop")) {
+    for (const el of $$("main .stop, main .globe-scene")) {
       const r = el.getBoundingClientRect(), top = r.top + scrollY;
-      if (el.classList.contains("wide")) {
+      if (el.classList.contains("wide") || el.classList.contains("globe-scene")) {
         // Full-width content: run down the edge instead of across the text.
         const prevX = pts[pts.length - 1].x, ex = prevX > W / 2 ? W * (narrow ? 0.97 : 0.965) : W * (narrow ? 0.03 : 0.035);
         pts.push({ x: ex, y: top + r.height * 0.1 });
@@ -346,6 +346,7 @@
   let rt = 0;
   const later = () => { clearTimeout(rt); rt = setTimeout(rebuild, 120); };
   addEventListener("resize", later);
+  addEventListener("gf:layout", later); // fun.js pins sections, which changes the page height
   new ResizeObserver(later).observe(document.body);
   document.fonts?.ready.then(later);
   addEventListener("load", later);

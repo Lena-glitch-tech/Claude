@@ -66,8 +66,11 @@ uninstalling, removes every decoration at once.
 * **Landing page** at `/` (visitors without `?shop=`; merchants still go straight to the admin): one scroll
   is one year. A string of lights is hung down the page as you scroll, the mascot carries its end,
   and the sky and falling particles blend from season to season while each stop scrubs a small demo.
-  Plain HTML/CSS/JS in `public/site/` (no libraries, self-hosted font, no cookies); respects
-  "reduce motion". Set `APP_STORE_URL` once the listing is live.
+  On top of that: a light-bulb intro, bunting that unfolds, a ticker that speeds up with your
+  scroll, a draggable strip of the 14 styles, a box of decorations to drag onto a store, and a
+  pinned snow globe that lands and dresses the store. Plain HTML/CSS/JS in `public/site/` plus a
+  vendored copy of GSAP (free for commercial use, see `public/site/vendor/README.md`); self-hosted
+  font, no cookies, respects "reduce motion". Set `APP_STORE_URL` once the listing is live.
 * **Brand kit** in `brand/`: logo, stacked logo, icon and wordmark in colour, on-dark, navy, white
   and black (SVG, PNG, PDF), App Store icons, favicons, social preview images and the mascot. See
   [brand/BRAND.md](brand/BRAND.md) for colours, typography and which file to use where.

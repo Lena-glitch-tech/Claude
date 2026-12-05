@@ -22,6 +22,11 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="intro" aria-hidden="true">
+  <svg class="intro-bulb" viewBox="-40 -30 80 100" width="80" height="100"><defs><radialGradient id="ig"><stop offset="0" stop-color="#fff6c8"/><stop offset=".5" stop-color="#ffd23f" stop-opacity=".6"/><stop offset="1" stop-color="#ffd23f" stop-opacity="0"/></radialGradient></defs><path d="M0-30V-8" stroke="#7a5634" stroke-width="3"/><circle class="intro-halo" cy="28" r="40" fill="url(#ig)"/><rect x="-8" y="-10" width="16" height="13" rx="3" fill="#5d4128"/><path class="intro-glass" d="M0 2C15 2 17 22 11 34 7 42-7 42-11 34-17 22-15 2 0 2Z" fill="#2a3560"/></svg>
+  <div class="intro-light"></div>
+</div>
+<div class="trail" aria-hidden="true"></div>
 
 <!-- Scenery layers: season colour, falling particles, the string of lights and the fox. All decorative. -->
 <div class="sky" aria-hidden="true"></div>
@@ -44,7 +49,7 @@
 <section class="hero" data-season="winter">
   <div class="hero-copy">
     <p class="kicker">Seasonal decorations for Shopify</p>
-    <h1>Your store, dressed for <span class="glint">every season</span>.</h1>
+    <h1 data-split="lines">Your store, dressed for <span class="glint">every season</span>.</h1>
     <p class="lead">Christmas lights, Halloween bats, Black Friday ribbons and 26 more seasonal looks. They switch on and off by themselves, all year. No theme code.</p>
     <div class="ctas">
       <a class="btn" href="%APP_STORE_URL%">Add to Shopify, free</a>
@@ -55,6 +60,9 @@
   <div class="hero-stage"><span class="fox-home"></span></div>
   <p class="scroll-hint" aria-hidden="true"><span></span>Scroll to hang the lights</p>
 </section>
+
+<div class="bunting" aria-hidden="true"><svg></svg></div>
+<div class="ticker" aria-hidden="true"><div class="ticker-track"><div><span>New Year</span><i>✦</i><span>Lunar New Year</span><i>✦</i><span>Valentine's</span><i>✦</i><span>St. Patrick's</span><i>✦</i><span>Ramadan &amp; Eid</span><i>✦</i><span>Easter</span><i>✦</i><span>Mother's Day</span><i>✦</i><span>Graduation</span><i>✦</i><span>Father's Day</span><i>✦</i><span>Summer</span><i>✦</i><span>Back to School</span><i>✦</i><span>Diwali</span><i>✦</i><span>Halloween</span><i>✦</i><span>Thanksgiving</span><i>✦</i><span>Black Friday</span><i>✦</i><span>Cyber Monday</span><i>✦</i><span>Hanukkah</span><i>✦</i><span>Christmas</span><i>✦</i><span>Boxing Day</span><i>✦</i></div><div><span>New Year</span><i>✦</i><span>Lunar New Year</span><i>✦</i><span>Valentine's</span><i>✦</i><span>St. Patrick's</span><i>✦</i><span>Ramadan &amp; Eid</span><i>✦</i><span>Easter</span><i>✦</i><span>Mother's Day</span><i>✦</i><span>Graduation</span><i>✦</i><span>Father's Day</span><i>✦</i><span>Summer</span><i>✦</i><span>Back to School</span><i>✦</i><span>Diwali</span><i>✦</i><span>Halloween</span><i>✦</i><span>Thanksgiving</span><i>✦</i><span>Black Friday</span><i>✦</i><span>Cyber Monday</span><i>✦</i><span>Hanukkah</span><i>✦</i><span>Christmas</span><i>✦</i><span>Boxing Day</span><i>✦</i></div></div></div>
 
 <section id="features" class="stop left" data-season="newyear">
   <div class="card reveal">
@@ -67,20 +75,31 @@
   </div>
 </section>
 
-<section class="stop right" data-season="valentine" data-scrub="styles">
-  <div class="card reveal">
+<section class="stop wide styles-band" data-season="valentine">
+  <div class="band-head">
     <p class="kicker">14 styles</p>
-    <h2>Your brand, not ours.</h2>
-    <p>Choose a look that fits your store, then tweak the colours. Scroll to try them on.</p>
-    <div class="style-demo">
-      <div class="mock">
-        <div class="mock-bar"><i></i><i></i><i></i></div>
-        <div class="ribbon" data-style="flat"><span class="ribbon-text">Valentine's sale · 20% off</span></div>
-        <div class="mock-body"><b></b><b></b><b></b></div>
-      </div>
-      <p class="style-name" aria-live="off">Flat</p>
-    </div>
+    <h2 data-split>Your brand, not ours.</h2>
+    <p class="lead">Drag through the looks, pick one that fits your store, then tweak the colours.</p>
   </div>
+  <div class="strip" tabindex="0" role="region" aria-label="The 14 decoration styles (scroll sideways)">
+    <ul class="strip-track">
+        <li class="style-card"><div class="mock"><div class="mock-bar"><i></i><i></i><i></i></div><div class="ribbon" data-style="flat"><span>Valentine's sale · 20% off</span></div><div class="mock-body"><b></b><b></b><b></b></div></div><p>Flat</p></li>
+        <li class="style-card"><div class="mock"><div class="mock-bar"><i></i><i></i><i></i></div><div class="ribbon" data-style="doodle"><span>Valentine's sale · 20% off</span></div><div class="mock-body"><b></b><b></b><b></b></div></div><p>Doodle</p></li>
+        <li class="style-card"><div class="mock"><div class="mock-bar"><i></i><i></i><i></i></div><div class="ribbon" data-style="classic"><span>Valentine's sale · 20% off</span></div><div class="mock-body"><b></b><b></b><b></b></div></div><p>Classic</p></li>
+        <li class="style-card"><div class="mock"><div class="mock-bar"><i></i><i></i><i></i></div><div class="ribbon" data-style="minimal"><span>Valentine's sale · 20% off</span></div><div class="mock-body"><b></b><b></b><b></b></div></div><p>Minimal</p></li>
+        <li class="style-card"><div class="mock"><div class="mock-bar"><i></i><i></i><i></i></div><div class="ribbon" data-style="kawaii"><span>Valentine's sale · 20% off</span></div><div class="mock-body"><b></b><b></b><b></b></div></div><p>Cute / Kawaii</p></li>
+        <li class="style-card"><div class="mock"><div class="mock-bar"><i></i><i></i><i></i></div><div class="ribbon" data-style="watercolor"><span>Valentine's sale · 20% off</span></div><div class="mock-body"><b></b><b></b><b></b></div></div><p>Watercolor</p></li>
+        <li class="style-card"><div class="mock"><div class="mock-bar"><i></i><i></i><i></i></div><div class="ribbon" data-style="retro"><span>Valentine's sale · 20% off</span></div><div class="mock-body"><b></b><b></b><b></b></div></div><p>Retro</p></li>
+        <li class="style-card"><div class="mock"><div class="mock-bar"><i></i><i></i><i></i></div><div class="ribbon" data-style="pixel"><span>Valentine's sale · 20% off</span></div><div class="mock-body"><b></b><b></b><b></b></div></div><p>Pixel Art</p></li>
+        <li class="style-card"><div class="mock"><div class="mock-bar"><i></i><i></i><i></i></div><div class="ribbon" data-style="cartoon"><span>Valentine's sale · 20% off</span></div><div class="mock-body"><b></b><b></b><b></b></div></div><p>Funny / Cartoon</p></li>
+        <li class="style-card"><div class="mock"><div class="mock-bar"><i></i><i></i><i></i></div><div class="ribbon" data-style="luxe"><span>Valentine's sale · 20% off</span></div><div class="mock-body"><b></b><b></b><b></b></div></div><p>Luxe</p></li>
+        <li class="style-card"><div class="mock"><div class="mock-bar"><i></i><i></i><i></i></div><div class="ribbon" data-style="papercut"><span>Valentine's sale · 20% off</span></div><div class="mock-body"><b></b><b></b><b></b></div></div><p>Paper Cut</p></li>
+        <li class="style-card"><div class="mock"><div class="mock-bar"><i></i><i></i><i></i></div><div class="ribbon" data-style="neon"><span>Valentine's sale · 20% off</span></div><div class="mock-body"><b></b><b></b><b></b></div></div><p>Neon / Glow</p></li>
+        <li class="style-card"><div class="mock"><div class="mock-bar"><i></i><i></i><i></i></div><div class="ribbon" data-style="clay"><span>Valentine's sale · 20% off</span></div><div class="mock-body"><b></b><b></b><b></b></div></div><p>3D / Clay</p></li>
+        <li class="style-card"><div class="mock"><div class="mock-bar"><i></i><i></i><i></i></div><div class="ribbon" data-style="folk"><span>Valentine's sale · 20% off</span></div><div class="mock-body"><b></b><b></b><b></b></div></div><p>Folk / Scandinavian</p></li>
+    </ul>
+  </div>
+  <div class="strip-nav"><button type="button" class="round" data-dir="-1" aria-label="Previous styles">←</button><button type="button" class="round" data-dir="1" aria-label="Next styles">→</button></div>
 </section>
 
 <section class="stop left" data-season="spring" data-scrub="calendar">
@@ -110,6 +129,27 @@
   </div>
 </section>
 
+<section class="stop wide toybox" data-season="halloween" id="playground">
+  <div class="band-head">
+    <p class="kicker">Make it yours</p>
+    <h2 data-split>Drag a decoration onto the store.</h2>
+    <p class="lead">Mix the built-in art with your own: upload shapes for falling particles, ornaments and corners.</p>
+  </div>
+  <div class="play">
+    <div class="play-store mock" aria-hidden="true">
+      <div class="mock-bar"><i></i><i></i><i></i></div>
+      <div class="play-hero">Your store</div>
+      <div class="mock-body"><b></b><b></b><b></b></div>
+    </div>
+    <div class="box" aria-hidden="true"><div class="box-lid"></div><div class="box-body"></div></div>
+    <div class="toys" aria-hidden="true"><div class="toy" data-kind="bauble" style="--t:#e63950"></div><div class="toy" data-kind="bauble" style="--t:#1f8a5b"></div><div class="toy" data-kind="pumpkin"></div><div class="toy" data-kind="heart"></div><div class="toy" data-kind="gift"></div><div class="toy" data-kind="star"></div><div class="toy" data-kind="snowflake"></div><div class="toy" data-kind="egg"></div><div class="toy" data-kind="shamrock"></div><div class="toy" data-kind="bauble" style="--t:#3b6fd8"></div><div class="toy" data-kind="bat"></div><div class="toy" data-kind="star"></div></div>
+    <div class="play-ui">
+      <p class="play-count" aria-live="polite">Drop decorations on the store.</p>
+      <button type="button" class="btn btn-ghost btn-sm shuffle">Tip the box again</button>
+    </div>
+  </div>
+</section>
+
 <section class="stop left" data-season="halloween">
   <div class="card reveal">
     <p class="kicker">Fast and polite</p>
@@ -127,7 +167,7 @@
 <section id="pricing" class="stop wide" data-season="blackfriday">
   <div class="reveal">
     <p class="kicker center">Pricing</p>
-    <h2 class="center">Cheaper than one Black Friday sale.</h2>
+    <h2 class="center" data-split>Cheaper than one Black Friday sale.</h2>
     <div class="plans">
       <article class="plan">
         <h3>Free</h3>
@@ -162,9 +202,38 @@
   </div>
 </section>
 
+<section class="globe-scene" data-season="christmas">
+  <div class="globe-pin">
+    <div class="globe-copy">
+      <p class="kicker">Two minutes</p>
+      <h2 data-split>Switch it on. Watch it land.</h2>
+      <p class="lead">Turn on the app embed, pick a collection, and your store is dressed. Switch it off and it's gone, as if it was never there.</p>
+    </div>
+    <div class="globe-stage" aria-hidden="true">
+      <div class="mock big-mock">
+        <div class="mock-bar"><i></i><i></i><i></i></div>
+        <div class="bm-ribbon">Christmas sale · free gift wrap</div>
+        <div class="bm-head"><b class="bm-logo"></b><span></span><span></span><span></span><svg class="bm-garland" viewBox="0 0 400 40" preserveAspectRatio="none"><path d="M0 6Q100 34 200 6T400 6" fill="none" stroke="#7a5634" stroke-width="2"/></svg></div>
+        <div class="bm-hero"><span class="bm-corner l"></span><span class="bm-corner r"></span><p>Winter collection</p></div>
+        <div class="mock-body"><b><em class="bm-badge">-20%</em></b><b><em class="bm-badge">New</em></b><b><em class="bm-badge">Gift</em></b></div>
+        <div class="bm-snow"></div>
+      </div>
+      <svg class="globe" viewBox="-60 -70 120 140" width="180" height="210">
+        <defs><radialGradient id="gl" cx=".35" cy=".3"><stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset=".6" stop-color="#bfe3ff" stop-opacity=".18"/><stop offset="1" stop-color="#7fb8ff" stop-opacity=".35"/></radialGradient></defs>
+        <circle r="50" cy="-8" fill="#0b3b6b"/>
+        <path d="M-50 10Q0 30 50 10L50 30-50 30Z" fill="#eef6ff"/>
+        <g transform="translate(-22 -30) scale(.1)"><image href="/site/img/glintfox-icon-color.svg" width="447" height="444"/></g>
+        <g class="globe-flakes" fill="#fff"><circle cx="-25" cy="-30" r="2"/><circle cx="15" cy="-40" r="1.6"/><circle cx="30" cy="-15" r="2.2"/><circle cx="-35" cy="-5" r="1.5"/><circle cx="5" cy="-22" r="1.3"/></g>
+        <circle r="50" cy="-8" fill="url(#gl)" stroke="#d9ecff" stroke-width="2"/>
+        <path d="M-40 34H40L48 62H-48Z" fill="#b3202a"/><path d="M-48 62H48" stroke="#e6c068" stroke-width="4"/><rect x="-42" y="30" width="84" height="8" rx="3" fill="#e6c068"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
 <section class="finale" data-season="christmas">
   <div class="reveal">
-    <h2>Ready to light up your store?</h2>
+    <h2 data-split>Ready to light up your store?</h2>
     <p class="lead">Free to start. Takes about two minutes.</p>
     <a class="btn btn-big" href="%APP_STORE_URL%">Add Glintfox to Shopify</a>
   </div>
@@ -185,6 +254,12 @@
   <p>© <span data-year>2026</span> Glintfox</p>
 </footer>
 
+<script src="/site/vendor/gsap.min.js" defer></script>
+<script src="/site/vendor/ScrollTrigger.min.js" defer></script>
+<script src="/site/vendor/Draggable.min.js" defer></script>
+<script src="/site/vendor/InertiaPlugin.min.js" defer></script>
+<script src="/site/vendor/SplitText.min.js" defer></script>
 <script src="/site/site.js" defer></script>
+<script src="/site/fun.js" defer></script>
 </body>
 </html>
