@@ -11,6 +11,7 @@ import { publish } from "../lib/publish.server";
 import { upliftResults } from "../lib/uplift.server";
 import { PlanBadge, UpgradeBanner } from "../components/PlanGate";
 import { useI18n, type MsgKey } from "../i18n";
+import { Mascot } from "../components/Brand";
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
   const { admin, session } = await authenticate.admin(request);
@@ -99,14 +100,20 @@ export default function BoostersPage() {
         )}
 
         <Layout.Section>
-          <Banner tone="info" title={t("boost.fair")}>
-            <List>
-              <List.Item>{t("boost.fair1")}</List.Item>
-              <List.Item>{t("boost.fair2")}</List.Item>
-              <List.Item>{t("boost.fair3")}</List.Item>
-            </List>
-            <Button variant="plain" url="/legal/promotions" target="_blank">{t("boost.fairLink")}</Button>
-          </Banner>
+          <Card>
+            <InlineStack gap="400" wrap={false} blockAlign="center">
+              <Mascot width={104} className="gf-hide-narrow" />
+              <BlockStack gap="200" inlineAlign="start">
+                <Text as="h2" variant="headingMd">{t("boost.fair")}</Text>
+                <List>
+                  <List.Item>{t("boost.fair1")}</List.Item>
+                  <List.Item>{t("boost.fair2")}</List.Item>
+                  <List.Item>{t("boost.fair3")}</List.Item>
+                </List>
+                <Button variant="plain" url="/legal/promotions" target="_blank">{t("boost.fairLink")}</Button>
+              </BlockStack>
+            </InlineStack>
+          </Card>
         </Layout.Section>
 
         <Layout.AnnotatedSection title={t("boost.freeShip")} description={t("boost.freeShipHelp")}>
