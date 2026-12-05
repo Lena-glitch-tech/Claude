@@ -1,0 +1,52 @@
+{
+  "embed": {
+    "name": "Dekoracje Festoon",
+    "enabled": {
+      "label": "Pokaż dekoracje",
+      "info": "Główny przełącznik. Pakiety, harmonogram i rozmieszczenie wybierasz w aplikacji Festoon."
+    }
+  },
+  "countdown": {
+    "name": "Pasek odliczania Festoon",
+    "message": {
+      "label": "Wiadomość",
+      "default": "Świąteczna wyprzedaż – 20% na wszystko"
+    },
+    "ends_at": {
+      "label": "Kończy się",
+      "info": "Data i godzina ISO ze strefą czasową, np. 2026-12-24T23:59:00+01:00. Pozostaw puste, aby nie pokazywać odliczania."
+    },
+    "code": {
+      "label": "Kod rabatowy"
+    },
+    "link": {
+      "label": "Link"
+    },
+    "link_label": {
+      "label": "Tekst linku",
+      "default": "Kup teraz"
+    },
+    "text": {
+      "info": "Zachowaj kontrast co najmniej 4,5:1 względem tła."
+    }
+  },
+  "common": {
+    "background": "Tło",
+    "text": "Tekst"
+  },
+  "badge": {
+    "name": "Plakietka Festoon",
+    "mode": {
+      "label": "Pokaż",
+      "discount": "Rabat względem ceny porównawczej",
+      "custom": "Własna etykieta"
+    },
+    "label": {
+      "default": "Świąteczny wybór"
+    }
+  },
+  "hero": {
+    "name": "Ramka banera Festoon",
+    "content": "Festoon rysuje świąteczną ramkę wokół tej sekcji, dopóki aktywny jest pakiet z ramką banera."
+  }
+}

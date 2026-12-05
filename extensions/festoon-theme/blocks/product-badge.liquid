@@ -16,14 +16,14 @@
 
 {% schema %}
 {
-  "name": "Festoon badge",
+  "name": "t:badge.name",
   "target": "section",
   "stylesheet": "festoon-blocks.css",
   "settings": [
-    { "type": "select", "id": "mode", "label": "Show", "default": "discount", "options": [ { "value": "discount", "label": "Discount from compare-at price" }, { "value": "label", "label": "Custom label" } ] },
-    { "type": "text", "id": "label", "label": "Custom label", "default": "Holiday Pick" },
-    { "type": "color", "id": "background", "label": "Background", "default": "#b3202a" },
-    { "type": "color", "id": "text", "label": "Text", "default": "#ffffff" }
+    { "type": "select", "id": "mode", "label": "t:badge.mode.label", "default": "discount", "options": [ { "value": "discount", "label": "t:badge.mode.discount" }, { "value": "label", "label": "t:badge.mode.custom" } ] },
+    { "type": "text", "id": "label", "label": "t:badge.mode.custom", "default": "t:badge.label.default" },
+    { "type": "color", "id": "background", "label": "t:common.background", "default": "#b3202a" },
+    { "type": "color", "id": "text", "label": "t:common.text", "default": "#ffffff" }
   ]
 }
 {% endschema %}

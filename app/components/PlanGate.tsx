@@ -1,26 +1,45 @@
 import { Badge, Banner } from "@shopify/polaris";
-import type { PlanId } from "@festoon/core";
+import type { PackElements, PlanId, PlanIssue, Style } from "@festoon/core";
+import { useI18n, type MsgKey } from "../i18n";
+
+const PLAN_KEYS: Record<PlanId, MsgKey> = { free: "plans.free", season: "plans.season", pro: "plans.pro" };
 
 export function PlanBadge({ plan, daysLeft }: { plan: PlanId; daysLeft?: number | null }) {
-  if (plan === "pro") return <Badge tone="success">Pro</Badge>;
-  if (plan === "season") return <Badge tone="info">{`Season Pass${daysLeft != null ? ` · ${daysLeft} days left` : ""}`}</Badge>;
-  return <Badge>Free</Badge>;
+  const { t } = useI18n();
+  if (plan === "pro") return <Badge tone="success">{t("plans.pro")}</Badge>;
+  if (plan === "season") return <Badge tone="info">{daysLeft != null ? t("plans.badgeSeasonLeft", { days: daysLeft }) : t("plans.badgeSeason")}</Badge>;
+  return <Badge>{t("plans.free")}</Badge>;
 }
 
 export function LockBadge() {
-  return <Badge tone="attention" size="small">Paid</Badge>;
+  const { t } = useI18n();
+  return <Badge tone="attention" size="small">{t("common.paid")}</Badge>;
 }
 
-export function UpgradeBanner({ violations, title = "Some settings need a paid plan" }: { violations: string[]; title?: string }) {
-  if (!violations.length) return null;
+/** One plan issue (from core's planIssues) in the admin's language. */
+export function useIssueText() {
+  const { t, style } = useI18n();
+  return ({ k, v = {} }: PlanIssue) => {
+    if (k === "packs") return t("issue.packs", { ...v, plan: t(PLAN_KEYS[v.plan as PlanId] ?? "plans.free") });
+    if (k === "style") return t("issue.style", { ...v, style: style(v.style as Style) });
+    if (k === "element") return t("issue.element", { ...v, element: t(`el.${v.element as keyof PackElements}` as MsgKey) });
+    return t(`issue.${k}` as MsgKey, v);
+  };
+}
+
+export function UpgradeBanner({ issues, title }: { issues: PlanIssue[]; title?: string }) {
+  const { t } = useI18n();
+  const text = useIssueText();
+  if (!issues.length) return null;
+  const lines = [...new Set(issues.map(text))];
   return (
-    <Banner tone="warning" title={title} action={{ content: "See plans", url: "/app/billing" }}>
+    <Banner tone="warning" title={title ?? t("upgrade.title")} action={{ content: t("common.seePlans"), url: "/app/billing" }}>
       <ul style={{ margin: 0, paddingLeft: 18 }}>
-        {violations.slice(0, 6).map((v) => (
+        {lines.slice(0, 6).map((v) => (
           <li key={v}>{v}</li>
         ))}
       </ul>
-      <p>Until you upgrade, your storefront shows the closest free version.</p>
+      <p>{t("upgrade.footer")}</p>
     </Banner>
   );
 }

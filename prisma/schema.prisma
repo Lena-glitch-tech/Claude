@@ -37,6 +37,8 @@ model Shop {
   timezone      String    @default("UTC")
   publishedAt   DateTime?
   publishedHash String?
+  /// Admin language chosen in Settings ("de"); null follows the Shopify admin.
+  adminLang     String?
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
 }

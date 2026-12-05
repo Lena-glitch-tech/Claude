@@ -5,7 +5,8 @@
  * Reads <script type="application/json" id="festoon-data">{cfg, ctx}</script>
  * written by blocks/festoon-embed.liquid: no network request for config.
  */
-import { enforcePlan, matchesPage, parseConfig, planAt, resolveActivePack, type Pack } from "@festoon/core";
+import { enforcePlan, localizePack, matchesPage, parseConfig, planAt, resolveActivePack, type Pack } from "@festoon/core";
+import { setUi, type UiKey } from "./i18n";
 import { whenIdle } from "./env";
 import { Scene } from "./scene";
 import type { StyleKit } from "./styles/types";
@@ -19,6 +20,8 @@ interface EmbedData {
     /** request.design_mode */ d?: boolean;
     /** URL of festoon.js; style and art chunks sit next to it. */ b?: string;
     /** texture → image URL */ x?: Record<string, string>;
+    /** request.locale.iso_code */ l?: string;
+    /** UI strings from the theme extension's locale files (shopper's language). */ i?: Partial<Record<UiKey, string>>;
   };
 }
 
@@ -104,7 +107,8 @@ function boot(): void {
     until = res.until;
   }
   if (!matchesPage(pack.targeting, { template: ctx.t, path: ctx.p })) return;
-  const chosen = pack;
+  setUi(ctx.l, ctx.i);
+  const chosen = localizePack(pack, ctx.l);
 
   // Chunks sit next to festoon.js: festoon-style-<style>.js and festoon-art-<occasion>.js.
   const url = (file: string) => ctx.b && ctx.b.replace(/festoon\.js(?=[?#]|$)/, file);

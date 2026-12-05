@@ -1,10 +1,11 @@
 import type { ActionFunctionArgs, LoaderFunctionArgs } from "@remix-run/node";
 import { useFetcher, useLoaderData } from "@remix-run/react";
 import { Badge, Banner, BlockStack, Box, Button, Card, InlineGrid, Layout, List, Page, Text } from "@shopify/polaris";
-import { BILLING, daysLeft, PLANS, PRICES } from "@festoon/core";
+import { BILLING, daysLeft, PRICES, type PlanId } from "@festoon/core";
 import { authenticate, isTestBilling } from "../shopify.server";
 import { getBilling } from "../lib/billing.server";
 import { publish } from "../lib/publish.server";
+import { useI18n, type MsgKey } from "../i18n";
 
 type PlanName = (typeof BILLING)[keyof typeof BILLING];
 const PLAN_NAMES = Object.values(BILLING) as string[];
@@ -44,11 +45,12 @@ export const action = async ({ request }: ActionFunctionArgs) => {
   return Response.json({ ok: true });
 };
 
-const FEATURES = {
-  free: ["1 decoration pack", "Flat and Doodle styles", "Falling particles, header decor and corners", "“Decorations by Festoon” credit"],
-  season: ["Every style and element, 60 days", "Sale ribbons, countdowns and product badges", "Calendar scheduling and “queue my year”", "Your own images", "Hide the credit", "One-time charge — no subscription"],
-  pro: ["Everything in the Season Pass, all year", "Geo-targeting by country", "Up to 50 live packs", "7-day free trial"],
+const FEATURES: Record<PlanId, MsgKey[]> = {
+  free: ["plans.f.free1", "plans.f.free2", "plans.f.free3", "plans.f.free4"],
+  season: ["plans.f.season1", "plans.f.season2", "plans.f.season3", "plans.f.season4", "plans.f.season5", "plans.f.season6"],
+  pro: ["plans.f.pro1", "plans.f.pro2", "plans.f.pro3", "plans.f.pro4"],
 };
+const PLAN_KEYS: Record<PlanId, MsgKey> = { free: "plans.free", season: "plans.season", pro: "plans.pro" };
 
 export default function Billing() {
   const { billing, daysLeft: left, confirmed, test } = useLoaderData<typeof loader>();
@@ -56,48 +58,51 @@ export default function Billing() {
   const busy = (plan: string) => fetcher.state !== "idle" && fetcher.formData?.get("plan") === plan;
   const buy = (plan: string) => fetcher.submit({ intent: "subscribe", plan }, { method: "post" });
   const current = billing.plan;
+  const { t, lang } = useI18n();
+  const money = (n: number) => new Intl.NumberFormat(lang, { style: "currency", currency: "USD", minimumFractionDigits: n % 1 ? 2 : 0 }).format(n);
+  const features = (p: PlanId) => FEATURES[p].map((k) => t(k));
 
   return (
-    <Page title="Plans" backAction={{ url: "/app" }}>
+    <Page title={t("plans.title")} backAction={{ url: "/app" }}>
       <Layout>
         {confirmed && (
           <Layout.Section>
             <Banner tone={current === "free" ? "warning" : "success"}>
-              {current === "free" ? "The charge wasn't approved, so you're still on the Free plan." : `Thanks! ${PLANS[current].label} is active and your storefront has been updated.`}
+              {current === "free" ? t("plans.declined") : t("plans.thanks", { plan: t(PLAN_KEYS[current]) })}
             </Banner>
           </Layout.Section>
         )}
         {test && (
           <Layout.Section>
-            <Banner tone="info">Development store: charges are created as test charges and you won't be billed.</Banner>
+            <Banner tone="info">{t("plans.test")}</Banner>
           </Layout.Section>
         )}
         <Layout.Section>
           <InlineGrid columns={{ xs: 1, md: 3 }} gap="400">
-            <PlanCard title="Free" price="$0" features={FEATURES.free} current={current === "free"} />
+            <PlanCard title={t("plans.free")} price={money(0)} features={features("free")} current={current === "free"} />
             <PlanCard
-              title="Season Pass"
-              price={`$${PRICES.seasonPass.amount}`}
-              cadence={`one-time · ${PRICES.seasonPass.days} days`}
-              features={FEATURES.season}
+              title={t("plans.season")}
+              price={money(PRICES.seasonPass.amount)}
+              cadence={t("plans.oneTime", { days: PRICES.seasonPass.days })}
+              features={features("season")}
               current={current === "season"}
-              note={current === "season" && left !== null ? `${left} days left. Buying again adds another ${PRICES.seasonPass.days} days.` : undefined}
-              action={current === "pro" ? undefined : <Button variant={current === "free" ? "primary" : "secondary"} loading={busy(BILLING.SEASON_PASS)} onClick={() => buy(BILLING.SEASON_PASS)}>{current === "season" ? "Extend 60 days" : "Get the Season Pass"}</Button>}
+              note={current === "season" && left !== null ? t("plans.daysLeftNote", { days: left, more: PRICES.seasonPass.days }) : undefined}
+              action={current === "pro" ? undefined : <Button variant={current === "free" ? "primary" : "secondary"} loading={busy(BILLING.SEASON_PASS)} onClick={() => buy(BILLING.SEASON_PASS)}>{current === "season" ? t("plans.extend") : t("plans.getSeason")}</Button>}
             />
             <PlanCard
-              title="Pro"
-              price={`$${PRICES.proMonthly.amount}/mo`}
-              cadence={`or $${PRICES.proAnnual.amount}/yr`}
-              features={FEATURES.pro}
+              title={t("plans.pro")}
+              price={t("plans.perMonth", { price: money(PRICES.proMonthly.amount) })}
+              cadence={t("plans.orYear", { price: money(PRICES.proAnnual.amount) })}
+              features={features("pro")}
               current={current === "pro"}
-              note={current === "pro" ? `Billed as ${billing.subscriptionName}.` : undefined}
+              note={current === "pro" ? t("plans.billedAs", { name: billing.subscriptionName ?? "" }) : undefined}
               action={
                 current === "pro" ? (
-                  <Button tone="critical" variant="plain" loading={fetcher.state !== "idle" && fetcher.formData?.get("intent") === "cancel"} onClick={() => fetcher.submit({ intent: "cancel" }, { method: "post" })}>Cancel subscription</Button>
+                  <Button tone="critical" variant="plain" loading={fetcher.state !== "idle" && fetcher.formData?.get("intent") === "cancel"} onClick={() => fetcher.submit({ intent: "cancel" }, { method: "post" })}>{t("plans.cancel")}</Button>
                 ) : (
                   <BlockStack gap="200">
-                    <Button variant="primary" loading={busy(BILLING.PRO_MONTHLY)} onClick={() => buy(BILLING.PRO_MONTHLY)}>Start monthly trial</Button>
-                    <Button loading={busy(BILLING.PRO_ANNUAL)} onClick={() => buy(BILLING.PRO_ANNUAL)}>Yearly — save 35%</Button>
+                    <Button variant="primary" loading={busy(BILLING.PRO_MONTHLY)} onClick={() => buy(BILLING.PRO_MONTHLY)}>{t("plans.monthly")}</Button>
+                    <Button loading={busy(BILLING.PRO_ANNUAL)} onClick={() => buy(BILLING.PRO_ANNUAL)}>{t("plans.yearly")}</Button>
                   </BlockStack>
                 )
               }
@@ -106,7 +111,7 @@ export default function Billing() {
         </Layout.Section>
         <Layout.Section>
           <Text as="p" tone="subdued">
-            All charges are billed by Shopify on your regular invoice. When a Season Pass ends, your store keeps one Flat or Doodle pack running on the Free plan — nothing breaks.
+            {t("plans.footer")}
           </Text>
         </Layout.Section>
       </Layout>
@@ -115,11 +120,12 @@ export default function Billing() {
 }
 
 function PlanCard(props: { title: string; price: string; cadence?: string; features: string[]; current: boolean; note?: string; action?: React.ReactNode }) {
+  const { t } = useI18n();
   return (
     <Card>
       <BlockStack gap="300">
         <Text as="h2" variant="headingMd">
-          {props.title} {props.current && <Badge tone="success">Current</Badge>}
+          {props.title} {props.current && <Badge tone="success">{t("plans.current")}</Badge>}
         </Text>
         <BlockStack gap="050">
           <Text as="p" variant="headingXl">{props.price}</Text>

@@ -17,6 +17,22 @@
         "c": {{ festoon_country | json }},
         "d": {{ request.design_mode | json }},
         "b": {{ 'festoon.js' | asset_url | json }},
+        "l": {{ request.locale.iso_code | json }},
+        "i": {
+          "pause": {{ 'festoon.ui.pause' | t | json }},
+          "play": {{ 'festoon.ui.play' | t | json }},
+          "sound": {{ 'festoon.ui.sound' | t | json }},
+          "stop": {{ 'festoon.ui.stop' | t | json }},
+          "credit": {{ 'festoon.ui.credit' | t | json }},
+          "promo": {{ 'festoon.ui.promo' | t | json }},
+          "copy": {{ 'festoon.ui.copy' | t | json }},
+          "copied": {{ 'festoon.ui.copied' | t | json }},
+          "copiedSr": {{ 'festoon.ui.copied_sr' | t | json }},
+          "shop": {{ 'festoon.ui.shop' | t | json }},
+          "dismiss": {{ 'festoon.ui.dismiss' | t | json }},
+          "ends": {{ 'festoon.ui.ends' | t | json }},
+          "soon": {{ 'festoon.ui.soon' | t | json }}
+        },
         "x": {
           "pine": {{ 'festoon-pine.png' | asset_url | json }},
           "bokeh": {{ 'festoon-bokeh.png' | asset_url | json }}
@@ -34,15 +50,15 @@
 
 {% schema %}
 {
-  "name": "Festoon decorations",
+  "name": "t:embed.name",
   "target": "body",
   "settings": [
     {
       "type": "checkbox",
       "id": "enabled",
-      "label": "Show decorations",
+      "label": "t:embed.enabled.label",
       "default": true,
-      "info": "Master switch. Choose packs, schedule and placement in the Festoon app."
+      "info": "t:embed.enabled.info"
     }
   ]
 }

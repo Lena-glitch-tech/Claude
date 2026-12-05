@@ -23,7 +23,7 @@ uninstalling, removes every decoration at once.
 * **Storefront**: one `<canvas>` of particles plus SVG header decor, corners,
   page frame, hero frame, sale ribbon or bar with a countdown and copyable
   discount code, product badges, an optional cursor trail and opt-in synthesized
-  chimes. The core runtime is **under 15 KB gzipped** and loads on idle. It adds
+  chimes. The core runtime is **under 16 KB gzipped** and loads on idle. It adds
   zero layout shift and never sits over the cart, nav or add-to-cart.
 * **Admin** (embedded, Polaris):
   * onboarding in three steps
@@ -34,6 +34,15 @@ uninstalling, removes every decoration at once.
   * image uploads
   * calendar and list scheduling with timezones, "queue my year" and geo-targeting
   * settings and plans
+* **13 languages**: English, German, French, Spanish, Italian, Dutch,
+  Portuguese (European wording), Polish, Swedish, Danish, Norwegian Bokmål,
+  Finnish and Czech.
+  * Shoppers see controls, countdowns and promo text in the store language
+    they are browsing in. Festoon's default ribbon and badge texts are translated
+    automatically; merchants can write their own per language in the pack editor.
+  * The admin follows the merchant's Shopify admin language, with an override
+    in **Settings → Language**.
+  * Theme editor labels for the app embed and blocks are translated too.
 * **Plans** (Shopify Billing API):
 
   | Plan | Price | What you get |
@@ -82,6 +91,10 @@ server, and prints an install link for your dev store. Then:
 The storefront runtime is prebuilt into `extensions/festoon-theme/assets`. After
 changing anything in `packages/runtime` or `packages/core`, run
 `npm run build:runtime`; `npm run size` also enforces the size budgets.
+
+Access scopes: `read_locales` was added so Festoon can see which languages
+your store publishes. After pulling this change, open the app on your dev store
+and approve the updated permissions when Shopify asks.
 
 Billing in development: charges are created as **test charges** whenever
 `NODE_ENV !== "production"`, or when `BILLING_TEST=true` is set. Use this on
@@ -219,5 +232,10 @@ Safeguards:
 * Badge rules (tag, collection, on sale) are resolved when you publish, up to
   250 products. Re-publish after big catalog changes. Billing webhooks also
   republish automatically.
+* Automatic promo-text translations cover Festoon's own default texts only.
+  Text a merchant writes is shown as written unless they add their own
+  translation in the pack editor's **Languages** card. Languages outside the
+  13 supported ones fall back to English for controls, and units like "3 days"
+  still come from the shopper's browser in their own language.
 * The fixture-based e2e and Lighthouse runs are approximations. See the
   real-theme checklist above.

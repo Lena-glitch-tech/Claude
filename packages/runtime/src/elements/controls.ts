@@ -1,6 +1,7 @@
 import { intersects } from "../safezones";
 import { Chimes } from "./sound";
 import { el, type SceneCtx } from "./types";
+import { UI } from "../i18n";
 
 const PAUSE = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1" fill="currentColor"/><rect x="9.5" y="2" width="3.5" height="12" rx="1" fill="currentColor"/></svg>';
 const PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>';
@@ -45,8 +46,8 @@ export function mountControls(s: SceneCtx, o: ControlsOpts): { destroy(): void; 
     const sync = () => {
       b.innerHTML = paused ? PLAY : PAUSE;
       b.setAttribute("aria-pressed", String(paused));
-      b.setAttribute("aria-label", paused ? "Play decorations" : "Pause decorations");
-      b.title = paused ? "Play decorations" : "Pause decorations";
+      b.title = paused ? UI.play : UI.pause;
+      b.setAttribute("aria-label", b.title);
     };
     sync();
     b.addEventListener("click", () => {
@@ -60,14 +61,13 @@ export function mountControls(s: SceneCtx, o: ControlsOpts): { destroy(): void; 
     b.type = "button";
     b.innerHTML = NOTE;
     b.setAttribute("aria-pressed", "false");
-    b.setAttribute("aria-label", "Play festive sound");
-    b.title = "Play festive sound";
+    b.setAttribute("aria-label", (b.title = UI.sound));
     b.addEventListener("click", () => {
       chimes ??= new Chimes(o.sound.volume);
       if (chimes.playing) chimes.stop();
       else chimes.start();
       b.setAttribute("aria-pressed", String(chimes.playing));
-      b.setAttribute("aria-label", chimes.playing ? "Stop festive sound" : "Play festive sound");
+      b.setAttribute("aria-label", chimes.playing ? UI.stop : UI.sound);
     });
   }
   if (o.poweredBy) {
@@ -76,7 +76,7 @@ export function mountControls(s: SceneCtx, o: ControlsOpts): { destroy(): void; 
     a.target = "_blank";
     a.rel = "noopener nofollow";
     a.textContent = "✦ Festoon";
-    a.setAttribute("aria-label", "Decorations powered by Festoon (opens in a new tab)");
+    a.setAttribute("aria-label", UI.credit);
   }
   if (!wrap.childElementCount) wrap.remove();
   const update = () => {

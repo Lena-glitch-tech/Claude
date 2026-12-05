@@ -2,21 +2,29 @@ import { useState } from "react";
 import type { ActionFunctionArgs, LoaderFunctionArgs } from "@remix-run/node";
 import { Form, useActionData, useLoaderData } from "@remix-run/react";
 import { AppProvider as PolarisAppProvider, Button, Card, FormLayout, Page, Text, TextField } from "@shopify/polaris";
-import polarisTranslations from "@shopify/polaris/locales/en.json";
 import polarisStyles from "@shopify/polaris/build/esm/styles.css?url";
 import { LoginErrorType } from "@shopify/shopify-app-remix/server";
+import { langFromAcceptLanguage } from "@festoon/core";
 import { login } from "../../shopify.server";
+import { messagesFor, polarisFor } from "../../i18n/lang.server";
+import type { Messages } from "../../i18n/en";
 
 export const links = () => [{ rel: "stylesheet", href: polarisStyles }];
 
-function errorMessage(loginErrors: { shop?: LoginErrorType } | null) {
-  if (loginErrors?.shop === LoginErrorType.MissingShop) return "Please enter your shop domain to log in";
-  if (loginErrors?.shop === LoginErrorType.InvalidShop) return "Please enter a valid shop domain to log in";
+function errorMessage(loginErrors: { shop?: LoginErrorType } | null, m: Messages) {
+  if (loginErrors?.shop === LoginErrorType.MissingShop) return m["login.missing"];
+  if (loginErrors?.shop === LoginErrorType.InvalidShop) return m["login.invalid"];
   return undefined;
 }
 
-export const loader = async ({ request }: LoaderFunctionArgs) => ({ error: errorMessage(await login(request)), polarisTranslations });
-export const action = async ({ request }: ActionFunctionArgs) => ({ error: errorMessage(await login(request)) });
+const langOfRequest = (request: Request) => langFromAcceptLanguage(request.headers.get("accept-language")) ?? "en";
+
+export const loader = async ({ request }: LoaderFunctionArgs) => {
+  const lang = langOfRequest(request);
+  const m = messagesFor(lang);
+  return { error: errorMessage(await login(request), m), polarisTranslations: polarisFor(lang), text: { title: m["login.title"], shop: m["login.shop"], submit: m["login.submit"] } };
+};
+export const action = async ({ request }: ActionFunctionArgs) => ({ error: errorMessage(await login(request), messagesFor(langOfRequest(request))) });
 
 export default function Auth() {
   const loaderData = useLoaderData<typeof loader>();
@@ -29,9 +37,9 @@ export default function Auth() {
         <Card>
           <Form method="post">
             <FormLayout>
-              <Text variant="headingMd" as="h2">Log in</Text>
-              <TextField type="text" name="shop" label="Shop domain" helpText="example.myshopify.com" value={shop} onChange={setShop} autoComplete="on" error={error} />
-              <Button submit>Log in</Button>
+              <Text variant="headingMd" as="h2">{loaderData.text.title}</Text>
+              <TextField type="text" name="shop" label={loaderData.text.shop} helpText="example.myshopify.com" value={shop} onChange={setShop} autoComplete="on" error={error} />
+              <Button submit>{loaderData.text.submit}</Button>
             </FormLayout>
           </Form>
         </Card>

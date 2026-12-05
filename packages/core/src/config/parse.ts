@@ -95,6 +95,16 @@ function listOf<T extends string>(v: unknown, list: readonly T[]): T[] {
   return out;
 }
 
+/** Per-language texts: up to 30 "de" / "pt-br" keys. */
+function trMap(v: unknown, max: number): Record<string, string> | undefined {
+  let out: Record<string, string> | undefined;
+  for (const [k, s] of Object.entries(asObj(v)).slice(0, 30)) {
+    const t = str(s, "", max).trim();
+    if (/^[a-z]{2}(-[a-z]{2})?$/i.test(k) && t) (out ??= {})[k.toLowerCase()] = t;
+  }
+  return out;
+}
+
 /** Only https:// URLs (merchant uploads live on cdn.shopify.com). */
 export function safeImageUrl(v: unknown): string {
   if (typeof v !== "string" || v.length > LIMITS.url) return "";
@@ -225,6 +235,7 @@ export function parsePack(input: unknown, warn: Warn = () => {}, defaults: Parse
         endsAt,
         code: str(r.code, "", LIMITS.code).replace(/\s/g, ""),
         link: safeLink(r.link),
+        tr: trMap(r.tr, 80),
       },
       badges: {
         on: bool(b.on, d.badges.on),
@@ -235,6 +246,7 @@ export function parsePack(input: unknown, warn: Warn = () => {}, defaults: Parse
           value: str(rule.value, "", 255),
         },
         items,
+        tr: trMap(b.tr, 40),
       },
       cursor: { on: bool(asObj(el.cursor).on, false) },
       sound: { on: bool(asObj(el.sound).on, false), volume: num(asObj(el.sound).volume, 0, 100, 40) },

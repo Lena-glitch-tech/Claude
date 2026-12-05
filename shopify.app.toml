@@ -14,7 +14,8 @@ include_config_on_deploy = true
 # read_themes: palette suggestions + "is the app embed on?" check (settings_data.json)
 # read_products: product-card badges by tag, collection or sale price
 # write_files: merchant uploads for custom particles and ornaments
-scopes = "read_themes,read_products,write_files"
+# read_locales: the store's published languages, to translate ribbon and badge text
+scopes = "read_themes,read_products,write_files,read_locales"
 
 [auth]
 redirect_urls = [ "https://example.com/auth/callback", "https://example.com/auth/shopify/callback" ]

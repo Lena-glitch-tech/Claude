@@ -1,12 +1,14 @@
 import { useMemo, useState } from "react";
 import { BlockStack, Button, InlineStack, Text } from "@shopify/polaris";
 import { entryWindow, wallToUtc, type Pack, type ScheduleEntry } from "@festoon/core";
-
-const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+import { useI18n } from "../i18n";
 
 /** Month grid showing which pack runs on which day, in the shop's timezone. */
 export function ScheduleCalendar({ entries, packs, tz, onSelect }: { entries: ScheduleEntry[]; packs: Pack[]; tz: string; onSelect(e: ScheduleEntry): void }) {
   const today = new Date();
+  const { t, date } = useI18n();
+  // Monday-first short weekday names in the admin's language (Jan 5, 2026 was a Monday).
+  const DAYS = Array.from({ length: 7 }, (_, i) => date(Date.UTC(2026, 0, 5 + i), { weekday: "short", timeZone: "UTC" }));
   const [month, setMonth] = useState({ y: today.getFullYear(), m: today.getMonth() });
   const packById = useMemo(() => new Map(packs.map((p) => [p.id, p])), [packs]);
   const first = new Date(Date.UTC(month.y, month.m, 1));
@@ -24,17 +26,17 @@ export function ScheduleCalendar({ entries, packs, tz, onSelect }: { entries: Sc
     });
   };
 
-  const label = first.toLocaleDateString(undefined, { month: "long", year: "numeric", timeZone: "UTC" });
+  const label = date(first, { month: "long", year: "numeric", timeZone: "UTC" });
   const shift = (n: number) => setMonth(({ y, m }) => ({ y: m + n < 0 ? y - 1 : m + n > 11 ? y + 1 : y, m: (m + n + 12) % 12 }));
 
   return (
     <BlockStack gap="300">
       <InlineStack align="space-between" blockAlign="center">
-        <Button onClick={() => shift(-1)} accessibilityLabel="Previous month">‹</Button>
+        <Button onClick={() => shift(-1)} accessibilityLabel={t("cal.prev")}>‹</Button>
         <Text as="h3" variant="headingMd">{label}</Text>
-        <Button onClick={() => shift(1)} accessibilityLabel="Next month">›</Button>
+        <Button onClick={() => shift(1)} accessibilityLabel={t("cal.next")}>›</Button>
       </InlineStack>
-      <div role="grid" aria-label={`Schedule for ${label}`} style={{ display: "grid", gridTemplateColumns: "repeat(7, 1fr)", gap: 4 }}>
+      <div role="grid" aria-label={t("cal.gridLabel", { month: label })} style={{ display: "grid", gridTemplateColumns: "repeat(7, 1fr)", gap: 4 }}>
         {DAYS.map((d) => (
           <div key={d} role="columnheader" style={{ fontSize: 12, color: "#616161", textAlign: "center" }}>{d}</div>
         ))}
@@ -43,7 +45,7 @@ export function ScheduleCalendar({ entries, packs, tz, onSelect }: { entries: Sc
           const list = valid ? onDay(d) : [];
           const isToday = valid && today.getFullYear() === month.y && today.getMonth() === month.m && today.getDate() === d;
           return (
-            <div key={i} role="gridcell" aria-label={valid ? `${d}: ${list.map((e) => packById.get(e.packId)?.name).join(", ") || "nothing scheduled"}` : undefined} style={{ minHeight: 74, border: "1px solid #ebebeb", borderRadius: 6, padding: 4, background: valid ? "#fff" : "#fafafa", outline: isToday ? "2px solid #005bd3" : undefined }}>
+            <div key={i} role="gridcell" aria-label={valid ? `${d}: ${list.map((e) => packById.get(e.packId)?.name).join(", ") || t("cal.nothing")}` : undefined} style={{ minHeight: 74, border: "1px solid #ebebeb", borderRadius: 6, padding: 4, background: valid ? "#fff" : "#fafafa", outline: isToday ? "2px solid #005bd3" : undefined }}>
               {valid && <div style={{ fontSize: 12, color: "#616161" }}>{d}</div>}
               {list.slice(0, 3).map((e) => {
                 const pack = packById.get(e.packId);
@@ -55,7 +57,7 @@ export function ScheduleCalendar({ entries, packs, tz, onSelect }: { entries: Sc
                   </button>
                 );
               })}
-              {list.length > 3 && <div style={{ fontSize: 11, color: "#616161" }}>+{list.length - 3} more</div>}
+              {list.length > 3 && <div style={{ fontSize: 11, color: "#616161" }}>{t("cal.more", { count: list.length - 3 })}</div>}
             </div>
           );
         })}

@@ -2,7 +2,7 @@ import type { ActionFunctionArgs, LoaderFunctionArgs } from "@remix-run/node";
 import { useFetcher, useLoaderData, useNavigate } from "@remix-run/react";
 import { BlockStack, Box, Button, Card, InlineStack, Layout, Page, Text, Badge, Banner, List, Icon } from "@shopify/polaris";
 import { CheckCircleIcon } from "@shopify/polaris-icons";
-import { DATED_OCCASIONS, daysLeft, embedDeepLink, nextOccasionWindow, OCCASION_META, resolveActivePack, upcomingOccurrences } from "@festoon/core";
+import { DATED_OCCASIONS, daysLeft, embedDeepLink, nextOccasionWindow, resolveActivePack, upcomingOccurrences } from "@festoon/core";
 import { authenticate } from "../shopify.server";
 import { loadShop, updateConfig } from "../lib/shop.server";
 import { getBilling } from "../lib/billing.server";
@@ -10,6 +10,7 @@ import { getThemeInfo } from "../lib/theme.server";
 import { publish } from "../lib/publish.server";
 import { PackPreview } from "../components/PackPreview";
 import { PlanBadge, UpgradeBanner } from "../components/PlanGate";
+import { useI18n } from "../i18n";
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
   const { admin, session } = await authenticate.admin(request);
@@ -29,7 +30,7 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
       .filter((x) => x.win)
       .sort((a, b) => (a.win!.start < b.win!.start ? -1 : 1))
       .slice(0, 4)
-      .map((x) => ({ label: OCCASION_META[x.o].label, start: x.win!.start })),
+      .map((x) => ({ o: x.o, start: x.win!.start })),
     publishedAt: publishedAt?.toISOString() ?? null,
     shop: session.shop,
   };
@@ -44,20 +45,21 @@ export const action = async ({ request }: ActionFunctionArgs) => {
     });
   }
   const result = await publish(admin, session.shop);
-  return { ok: true, violations: result.violations };
+  return { ok: true, issues: result.issues };
 };
 
 export default function Dashboard() {
   const data = useLoaderData<typeof loader>();
   const fetcher = useFetcher<typeof action>();
   const navigate = useNavigate();
+  const { t, occ, date, dateTime } = useI18n();
   const { config, theme, active } = data;
   const enabled = fetcher.formData ? fetcher.formData.get("enabled") === "true" : config.enabled;
   const hasPack = config.packs.length > 0;
   const steps = [
-    { done: hasPack, title: "Pick a decoration pack", action: <Button url="/app/gallery">Open gallery</Button> },
-    { done: theme.embedEnabled, title: "Turn on the Festoon app embed in your theme", action: <Button url={data.deepLink} target="_blank">Open theme editor</Button> },
-    { done: enabled && hasPack, title: "Publish decorations", action: <Button variant="primary" onClick={() => fetcher.submit({ intent: "toggle", enabled: "true" }, { method: "post" })}>Publish</Button> },
+    { done: hasPack, title: t("home.step.pack"), action: <Button url="/app/gallery">{t("home.openGallery")}</Button> },
+    { done: theme.embedEnabled, title: t("home.step.embed"), action: <Button url={data.deepLink} target="_blank">{t("common.openThemeEditor")}</Button> },
+    { done: enabled && hasPack, title: t("home.step.publish"), action: <Button variant="primary" onClick={() => fetcher.submit({ intent: "toggle", enabled: "true" }, { method: "post" })}>{t("home.publish")}</Button> },
   ];
   const doneCount = steps.filter((s) => s.done).length;
   const packName = (id: string) => config.packs.find((p) => p.id === id)?.name ?? id;
@@ -65,9 +67,9 @@ export default function Dashboard() {
   return (
     <Page title="Festoon" titleMetadata={<PlanBadge plan={data.plan} daysLeft={data.daysLeft} />}>
       <Layout>
-        {fetcher.data?.violations?.length ? (
+        {fetcher.data?.issues?.length ? (
           <Layout.Section>
-            <UpgradeBanner violations={fetcher.data.violations} />
+            <UpgradeBanner issues={fetcher.data.issues} />
           </Layout.Section>
         ) : null}
         {doneCount < steps.length && (
@@ -75,8 +77,8 @@ export default function Dashboard() {
             <Card>
               <BlockStack gap="300">
                 <InlineStack align="space-between">
-                  <Text as="h2" variant="headingMd">Get set up</Text>
-                  <Text as="span" tone="subdued">{`${doneCount} of ${steps.length} done`}</Text>
+                  <Text as="h2" variant="headingMd">{t("home.setup")}</Text>
+                  <Text as="span" tone="subdued">{t("home.setupProgress", { done: doneCount, total: steps.length })}</Text>
                 </InlineStack>
                 {steps.map((s, i) => (
                   <InlineStack key={s.title} align="space-between" blockAlign="center" gap="300">
@@ -89,7 +91,7 @@ export default function Dashboard() {
                 ))}
                 {!theme.embedEnabled && (
                   <Text as="p" tone="subdued">
-                    The app embed is how Festoon appears on your store. Turning it off, or uninstalling Festoon, removes every decoration instantly — no theme code is ever changed.
+                    {t("home.embedExplain")}
                   </Text>
                 )}
               </BlockStack>
@@ -101,9 +103,9 @@ export default function Dashboard() {
             <BlockStack gap="400">
               <InlineStack align="space-between" blockAlign="center">
                 <BlockStack gap="100">
-                  <Text as="h2" variant="headingMd">Decorations are {enabled ? "on" : "off"}</Text>
+                  <Text as="h2" variant="headingMd">{t(enabled ? "home.statusOn" : "home.statusOff")}</Text>
                   <Text as="p" tone="subdued">
-                    {active ? `${active.source === "schedule" ? "Scheduled" : "Showing"}: ${active.pack.name}` : "No pack is active right now."}
+                    {active ? t(active.source === "schedule" ? "home.scheduled" : "home.showing", { name: active.pack.name }) : t("home.noActive")}
                   </Text>
                 </BlockStack>
                 <Button
@@ -111,27 +113,27 @@ export default function Dashboard() {
                   tone={enabled ? "critical" : undefined}
                   loading={fetcher.state !== "idle"}
                   onClick={() => fetcher.submit({ intent: "toggle", enabled: String(!enabled) }, { method: "post" })}
-                  accessibilityLabel={enabled ? "Turn decorations off" : "Turn decorations on"}
+                  accessibilityLabel={t(enabled ? "home.turnOffLabel" : "home.turnOnLabel")}
                 >
-                  {enabled ? "Turn off" : "Turn on"}
+                  {t(enabled ? "home.turnOff" : "home.turnOn")}
                 </Button>
               </InlineStack>
               {active ? (
                 <>
                   <PackPreview pack={active.pack} height={260} />
                   <InlineStack gap="200">
-                    <Button onClick={() => navigate(`/app/packs/${active.pack.id}`)}>Edit pack</Button>
-                    <Button url={`https://${data.shop}/?festoon_preview=${active.pack.id}`} target="_blank">View on store</Button>
+                    <Button onClick={() => navigate(`/app/packs/${active.pack.id}`)}>{t("home.editPack")}</Button>
+                    <Button url={`https://${data.shop}/?festoon_preview=${active.pack.id}`} target="_blank">{t("common.viewOnStore")}</Button>
                   </InlineStack>
                 </>
               ) : (
                 <Box paddingBlock="400">
-                  <Button url="/app/gallery" variant="primary">Choose a pack</Button>
+                  <Button url="/app/gallery" variant="primary">{t("home.choosePack")}</Button>
                 </Box>
               )}
               {!theme.embedEnabled && enabled && (
-                <Banner tone="warning" title="The app embed is off in your live theme" action={{ content: "Turn it on", url: data.deepLink, target: "_blank" }}>
-                  Shoppers won't see decorations until it's on{theme.name ? ` in “${theme.name}”` : ""}.
+                <Banner tone="warning" title={t("home.embedOffTitle")} action={{ content: t("home.embedOffAction"), url: data.deepLink, target: "_blank" }}>
+                  {theme.name ? t("home.embedOffBodyTheme", { theme: theme.name }) : t("home.embedOffBody")}
                 </Banner>
               )}
             </BlockStack>
@@ -141,37 +143,37 @@ export default function Dashboard() {
           <BlockStack gap="400">
             <Card>
               <BlockStack gap="200">
-                <Text as="h2" variant="headingMd">Coming up</Text>
+                <Text as="h2" variant="headingMd">{t("home.comingUp")}</Text>
                 {data.next.length ? (
                   <List>
                     {data.next.map((n) => (
                       <List.Item key={n.id}>
-                        {packName(n.packId)} — {new Date(n.start).toLocaleDateString(undefined, { month: "short", day: "numeric" })}
+                        {packName(n.packId)} — {date(n.start)}
                       </List.Item>
                     ))}
                   </List>
                 ) : (
-                  <Text as="p" tone="subdued">Nothing scheduled. Queue the whole year in one click.</Text>
+                  <Text as="p" tone="subdued">{t("home.nothingScheduled")}</Text>
                 )}
-                <Button url="/app/schedule">Open schedule</Button>
+                <Button url="/app/schedule">{t("home.openSchedule")}</Button>
               </BlockStack>
             </Card>
             <Card>
               <BlockStack gap="200">
-                <Text as="h2" variant="headingMd">Upcoming occasions</Text>
+                <Text as="h2" variant="headingMd">{t("home.upcoming")}</Text>
                 <List>
                   {data.occasions.map((o) => (
-                    <List.Item key={o.label}>
-                      {o.label} — from {new Date(o.start + ":00Z").toLocaleDateString(undefined, { month: "short", day: "numeric", timeZone: "UTC" })}
+                    <List.Item key={o.o}>
+                      {t("home.from", { label: occ(o.o), date: date(Date.parse(o.start + ":00Z"), { month: "short", day: "numeric", timeZone: "UTC" }) })}
                     </List.Item>
                   ))}
                 </List>
-                <Button url="/app/gallery">Browse packs</Button>
+                <Button url="/app/gallery">{t("home.browse")}</Button>
               </BlockStack>
             </Card>
             {data.publishedAt && (
               <Text as="p" tone="subdued" variant="bodySm">
-                Last published {new Date(data.publishedAt).toLocaleString()}
+                {t("common.lastPublished", { date: dateTime(Date.parse(data.publishedAt)) })}
               </Text>
             )}
           </BlockStack>

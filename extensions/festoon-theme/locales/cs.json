@@ -1,0 +1,22 @@
+{
+  "festoon": {
+    "ui": {
+      "pause": "Pozastavit dekorace",
+      "play": "Přehrát dekorace",
+      "sound": "Přehrát sváteční hudbu",
+      "stop": "Zastavit sváteční hudbu",
+      "credit": "Dekorace od Festoon (otevře se na nové kartě)",
+      "promo": "Akce",
+      "copy": "Kopírovat slevový kód {code}",
+      "copied": "Zkopírováno!",
+      "copied_sr": "Slevový kód {code} zkopírován",
+      "shop": "Nakupovat",
+      "dismiss": "Zavřít akci",
+      "ends": "Končí za {time}",
+      "soon": "Končí za méně než minutu"
+    },
+    "countdown": {
+      "ended": "Tato nabídka skončila"
+    }
+  }
+}

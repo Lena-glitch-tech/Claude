@@ -22,7 +22,7 @@ const STYLES = core.STYLES;
 const EXTRA_ART = { christmas: ["stockingKnit", "stockingDots"] };
 // Style chunks load on idle after `load`, one per page; the ornament art is split out per occasion.
 // Art chunks hold one occasion's ornaments and load in parallel with the style.
-const BUDGET = { core: 15 * 1024, style: 12 * 1024, art: 8 * 1024 };
+const BUDGET = { core: 16 * 1024, style: 12 * 1024, art: 8 * 1024 };
 const version = JSON.parse(readFileSync(join(repo, "package.json"), "utf8")).version;
 
 const common = {

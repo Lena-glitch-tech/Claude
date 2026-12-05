@@ -2,6 +2,7 @@ import { readableOn, type RibbonEl } from "@festoon/core";
 import { intersects } from "../safezones";
 import { countdown, type Countdown } from "./countdown";
 import { el, type Mounted, type SceneCtx, at } from "./types";
+import { tx, UI } from "../i18n";
 
 /**
  * Sale ribbon: a diagonal corner ribbon hanging under the header (decor only),
@@ -19,7 +20,7 @@ export function mountRibbon(s: SceneCtx, cfg: RibbonEl): Mounted {
     if (s.storage?.getItem(key) === "1") return { update() {}, destroy() {} };
     const bar = el(s.doc, "div", `fe-bar ${styleCls}`, s.ui);
     bar.setAttribute("role", "region");
-    bar.setAttribute("aria-label", "Promotion");
+    bar.setAttribute("aria-label", UI.promo);
     bar.style.background = bg;
     bar.style.color = fg;
     const text = el(s.doc, "span", "", bar);
@@ -32,7 +33,7 @@ export function mountRibbon(s: SceneCtx, cfg: RibbonEl): Mounted {
       const btn = el(s.doc, "button", "fe-code", bar);
       btn.type = "button";
       btn.textContent = cfg.code;
-      btn.setAttribute("aria-label", `Copy discount code ${cfg.code}`);
+      btn.setAttribute("aria-label", tx("copy", cfg.code));
       const status = el(s.doc, "span", "fe-sr", bar);
       status.setAttribute("role", "status");
       btn.addEventListener("click", async () => {
@@ -51,19 +52,19 @@ export function mountRibbon(s: SceneCtx, cfg: RibbonEl): Mounted {
           ok = s.doc.execCommand?.("copy") ?? false;
           ta.remove();
         }
-        btn.textContent = ok ? "Copied!" : cfg.code;
-        status.textContent = ok ? `Discount code ${cfg.code} copied` : "";
+        btn.textContent = ok ? UI.copied : cfg.code;
+        status.textContent = ok ? tx("copiedSr", cfg.code) : "";
         setTimeout(() => (btn.textContent = cfg.code), 2000);
       });
     }
     if (cfg.link) {
       const a = el(s.doc, "a", "", bar);
       a.href = cfg.link;
-      a.textContent = "Shop now";
+      a.textContent = UI.shop;
     }
     const close = el(s.doc, "button", "fe-x", bar);
     close.type = "button";
-    close.setAttribute("aria-label", "Dismiss promotion");
+    close.setAttribute("aria-label", UI.dismiss);
     close.textContent = "×";
     close.addEventListener("click", () => {
       s.storage?.setItem(key, "1");

@@ -1,10 +1,22 @@
 {
   "festoon": {
-    "countdown": {
-      "region": "Promotion",
-      "ended": "This offer has ended",
+    "ui": {
+      "pause": "Pause decorations",
+      "play": "Play decorations",
+      "sound": "Play festive sound",
+      "stop": "Stop festive sound",
+      "credit": "Decorations powered by Festoon (opens in a new tab)",
+      "promo": "Promotion",
+      "copy": "Copy discount code {code}",
       "copied": "Copied!",
-      "copy": "Copy discount code {{ code }}"
+      "copied_sr": "Discount code {code} copied",
+      "shop": "Shop now",
+      "dismiss": "Dismiss promotion",
+      "ends": "Ends in {time}",
+      "soon": "Ends in less than a minute"
+    },
+    "countdown": {
+      "ended": "This offer has ended"
     }
   }
 }

@@ -108,6 +108,8 @@ export interface RibbonEl {
   /** Discount code shown with a copy button; empty = none. */
   code: string;
   link: string;
+  /** Text per language ("de" → "Frohe Weihnachten"); the shopper's language wins over `text`. */
+  tr?: Record<string, string>;
 }
 
 export interface BadgesEl {
@@ -119,6 +121,8 @@ export interface BadgesEl {
   rule: { mode: "manual" | "tag" | "collection" | "on-sale"; value: string };
   /** handle → badge text ("-30%", "Holiday Pick"). Filled at publish time. */
   items: Record<string, string>;
+  /** Badge text per language, like `RibbonEl.tr`. */
+  tr?: Record<string, string>;
 }
 
 export interface CursorEl {

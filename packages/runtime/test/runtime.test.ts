@@ -142,3 +142,20 @@ describe("ornament library", () => {
     expect(() => KITS.flat.svg(KITS.flat.motif("no-such-motif"), ["#000000", "#ffffff"], { w: 10, h: 10 })).not.toThrow();
   });
 });
+
+describe("countdown language", () => {
+  it("formats units in the shopper's language", async () => {
+    const i18n = await import("../src/i18n");
+    const cd = await import("../src/elements/countdown");
+    const saved = { ...i18n.UI };
+    try {
+      i18n.setUi("de", { ends: "Endet in {time}" });
+      const ms = (2 * 86400 + 3 * 3600 + 5 * 60) * 1000;
+      expect(cd.formatSpoken(ms)).toBe("Endet in 2 Tage, 3 Stunden, 5 Minuten");
+      i18n.setUi("en", saved);
+      expect(cd.spokenTime(ms)).toBe("2 days, 3 hours, 5 minutes");
+    } finally {
+      i18n.setUi(undefined, saved);
+    }
+  });
+});

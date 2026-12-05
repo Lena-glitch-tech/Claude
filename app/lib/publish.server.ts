@@ -1,10 +1,11 @@
 import { createHash } from "node:crypto";
-import { compileForStorefront, livePackIds, planViolations, type FestoonConfig } from "@festoon/core";
+import { compileForStorefront, livePackIds, planIssues, withDefaultTranslations, type FestoonConfig, type PlanIssue } from "@festoon/core";
 import prisma from "../db.server";
 import { assertNoUserErrors, gql, type AdminGraphql } from "./admin.server";
 import { resolveBadgeItems } from "./badges.server";
 import { getBilling, type BillingInfo } from "./billing.server";
 import { loadShop, saveConfig } from "./shop.server";
+import { getShopLanguages } from "./theme.server";
 
 export const METAFIELD = { namespace: "festoon", key: "config" } as const;
 
@@ -17,7 +18,7 @@ export interface PublishResult {
   ok: true;
   bytes: number;
   plan: BillingInfo["plan"];
-  violations: string[];
+  issues: PlanIssue[];
   changed: boolean;
 }
 
@@ -44,7 +45,10 @@ export async function publish(admin: AdminGraphql, shop: string, now = Date.now(
   const draft: FestoonConfig = { ...config, plan: billing.plan, planExpiresAt: billing.expiresAt };
   await saveConfig(shop, draft);
 
-  const snapshot = compileForStorefront(draft, { plan: billing.plan, planExpiresAt: billing.expiresAt, now });
+  // Default ribbon and badge texts travel in every language the store sells in.
+  const langs = await getShopLanguages(admin);
+  const localized: FestoonConfig = langs.length > 1 ? { ...draft, packs: draft.packs.map((p) => (live.has(p.id) ? withDefaultTranslations(p, langs) : p)) } : draft;
+  const snapshot = compileForStorefront(localized, { plan: billing.plan, planExpiresAt: billing.expiresAt, now });
   const value = JSON.stringify(snapshot);
   const hash = createHash("sha256").update(value).digest("hex");
   const row = await prisma.shop.findUnique({ where: { shop }, select: { publishedHash: true } });
@@ -57,5 +61,5 @@ export async function publish(admin: AdminGraphql, shop: string, now = Date.now(
     assertNoUserErrors(data.metafieldsSet.userErrors, "metafieldsSet");
     await prisma.shop.update({ where: { shop }, data: { publishedAt: new Date(now), publishedHash: hash } });
   }
-  return { ok: true, bytes: Buffer.byteLength(value), plan: billing.plan, violations: planViolations(draft, billing.plan), changed };
+  return { ok: true, bytes: Buffer.byteLength(value), plan: billing.plan, issues: planIssues(draft, billing.plan), changed };
 }

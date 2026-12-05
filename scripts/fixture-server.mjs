@@ -36,7 +36,18 @@ export function buildConfig(q) {
   const cfg = { ...core.defaultConfig(), enabled: true, plan: "pro", poweredBy: !q.has("nocredit"), packs: [pack], activePackId: pack.id };
   if (q.get("motion") === "static") cfg.a11y.motion = "always-static";
   if (q.get("perf")) cfg.perf = q.get("perf");
+  // Like publish(): fill default translations for the store's languages.
+  if (q.get("lang")) cfg.packs = cfg.packs.map((p) => core.withDefaultTranslations(p, ["en", q.get("lang")]));
   return core.compileForStorefront(cfg, { plan: "pro", planExpiresAt: 0, now: Date.now() });
+}
+
+/** The storefront strings Liquid's `| t` would put in ctx.i for this language. */
+function uiStrings(lang) {
+  const base = lang.split("-")[0];
+  const file = [lang, base].map((l) => join(repo, `extensions/festoon-theme/locales/${l}.json`)).find((f) => existsSync(f));
+  if (!file) return {};
+  const { copied_sr, ...ui } = JSON.parse(readFileSync(file, "utf8")).festoon.ui;
+  return { ...ui, copiedSr: copied_sr };
 }
 
 function embed(q, file) {
@@ -50,6 +61,7 @@ function embed(q, file) {
       c: q.get("country") || "US",
       d: false,
       b: "/assets/festoon.js",
+      ...(q.get("lang") ? { l: q.get("lang"), i: uiStrings(q.get("lang")) } : {}),
       x: { pine: "/assets/festoon-pine.png", bokeh: "/assets/festoon-bokeh.png" },
     },
   };

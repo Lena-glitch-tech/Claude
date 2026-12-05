@@ -4,26 +4,17 @@ import { can, CORNERS, HEADER_KINDS, PARTICLE_SHAPES, type Devices, type Pack, t
 import { useState } from "react";
 import { ImageUpload } from "./ImageUpload";
 import { LockBadge } from "./PlanGate";
+import { useI18n, type MsgKey } from "../i18n";
 
 type Els = PackElements;
 type Update = <K extends keyof Els>(key: K, patch: Partial<Els[K]>) => void;
 
-const TITLES: Record<keyof Els, string> = {
-  particles: "Falling particles",
-  header: "Header decor",
-  corners: "Corner ornaments & frame",
-  hero: "Hero banner frame",
-  ribbon: "Sale ribbon & countdown",
-  badges: "Product badges",
-  cursor: "Cursor trail",
-  sound: "Ambient sound",
-};
-
 function DeviceToggles({ value, onChange }: { value: Devices; onChange(d: Devices): void }) {
+  const { t } = useI18n();
   return (
     <InlineStack gap="400">
-      <Checkbox label="Desktop" checked={value.desktop} onChange={(v) => onChange({ ...value, desktop: v })} />
-      <Checkbox label="Mobile" checked={value.mobile} onChange={(v) => onChange({ ...value, mobile: v })} />
+      <Checkbox label={t("common.desktop")} checked={value.desktop} onChange={(v) => onChange({ ...value, desktop: v })} />
+      <Checkbox label={t("common.mobile")} checked={value.mobile} onChange={(v) => onChange({ ...value, mobile: v })} />
     </InlineStack>
   );
 }
@@ -31,18 +22,19 @@ function DeviceToggles({ value, onChange }: { value: Devices; onChange(d: Device
 function Section({ k, pack, plan, update, children }: { k: keyof Els; pack: Pack; plan: PlanId; update: Update; children?: ReactNode }) {
   const el = pack.elements[k];
   const [open, setOpen] = useState(el.on);
+  const { t } = useI18n();
   const locked = !can.useElement(plan, k);
   return (
     <Card padding="300">
       <BlockStack gap="200">
         <InlineStack align="space-between" blockAlign="center">
           <InlineStack gap="200" blockAlign="center">
-            <Checkbox label={TITLES[k]} checked={el.on} onChange={(v) => { update(k, { on: v } as Partial<Els[typeof k]>); if (v) setOpen(true); }} />
+            <Checkbox label={t(`el.${k}` as MsgKey)} checked={el.on} onChange={(v) => { update(k, { on: v } as Partial<Els[typeof k]>); if (v) setOpen(true); }} />
             {locked && <LockBadge />}
           </InlineStack>
           {children && (
             <Button variant="plain" onClick={() => setOpen(!open)} ariaExpanded={open} ariaControls={`el-${k}`}>
-              {open ? "Hide settings" : "Settings"}
+              {open ? t("common.hideSettings") : t("common.settings")}
             </Button>
           )}
         </InlineStack>
@@ -58,6 +50,7 @@ function Section({ k, pack, plan, update, children }: { k: keyof Els; pack: Pack
 
 export function ElementSettings({ pack, plan, onChange }: { pack: Pack; plan: PlanId; onChange(p: Pack): void }) {
   const el = pack.elements;
+  const { t } = useI18n();
   const update: Update = (key, patch) => onChange({ ...pack, elements: { ...pack.elements, [key]: { ...pack.elements[key], ...patch } } });
   const slider = (label: string, value: number, set: (n: number) => void, min = 0, max = 100) => (
     <RangeSlider label={label} value={value} min={min} max={max} onChange={(v) => set(Number(v))} output />
@@ -66,69 +59,69 @@ export function ElementSettings({ pack, plan, onChange }: { pack: Pack; plan: Pl
   return (
     <BlockStack gap="300">
       <Section k="particles" pack={pack} plan={plan} update={update}>
-        <Select label="Shape" options={PARTICLE_SHAPES.map((s) => ({ label: s === "custom" ? "Custom image" : s[0].toUpperCase() + s.slice(1), value: s }))} value={el.particles.shape} onChange={(v) => update("particles", { shape: v as Pack["elements"]["particles"]["shape"] })} />
+        <Select label={t("el.shape")} options={PARTICLE_SHAPES.map((s) => ({ label: s === "custom" ? t("el.customImage") : t(`shape.${s}` as MsgKey), value: s }))} value={el.particles.shape} onChange={(v) => update("particles", { shape: v as Pack["elements"]["particles"]["shape"] })} />
         {el.particles.shape === "custom" && (
-          <ImageUpload label="Particle image" value={el.particles.image} onChange={(url) => update("particles", { image: url })} disabled={!can.upload(plan)} />
+          <ImageUpload label={t("el.particleImage")} value={el.particles.image} onChange={(url) => update("particles", { image: url })} disabled={!can.upload(plan)} />
         )}
-        {slider("Density", el.particles.density, (n) => update("particles", { density: n }))}
-        {slider("Speed", el.particles.speed, (n) => update("particles", { speed: n }))}
-        {slider("Size", el.particles.size, (n) => update("particles", { size: n }))}
-        {slider("Wind (left ← → right)", el.particles.wind, (n) => update("particles", { wind: n }), -100, 100)}
-        {slider("Opacity", el.particles.opacity, (n) => update("particles", { opacity: n }))}
-        {slider("Mobile density (% of desktop)", el.particles.mobileDensity, (n) => update("particles", { mobileDensity: n }))}
+        {slider(t("el.density"), el.particles.density, (n) => update("particles", { density: n }))}
+        {slider(t("el.speed"), el.particles.speed, (n) => update("particles", { speed: n }))}
+        {slider(t("el.size"), el.particles.size, (n) => update("particles", { size: n }))}
+        {slider(t("el.wind"), el.particles.wind, (n) => update("particles", { wind: n }), -100, 100)}
+        {slider(t("el.opacity"), el.particles.opacity, (n) => update("particles", { opacity: n }))}
+        {slider(t("el.mobileDensity"), el.particles.mobileDensity, (n) => update("particles", { mobileDensity: n }))}
         <DeviceToggles value={el.particles.devices} onChange={(d) => update("particles", { devices: d })} />
       </Section>
 
       <Section k="header" pack={pack} plan={plan} update={update}>
-        <Select label="Type" options={HEADER_KINDS.map((k) => ({ label: { garland: "Pine garland", lights: "String lights", bunting: "Bunting", icicles: "Icicles", stockings: "Hanging stockings", vine: "Flowering vine", fans: "Patriotic fan bunting" }[k], value: k }))} value={el.header.kind} onChange={(v) => update("header", { kind: v as Pack["elements"]["header"]["kind"] })} />
-        <ChoiceList title="Hang from" choices={[{ label: "Below the header", value: "header" }, { label: "Top of the page", value: "top" }]} selected={[el.header.anchor]} onChange={([v]) => update("header", { anchor: v as "header" | "top" })} />
-        {slider("Size", el.header.size, (n) => update("header", { size: n }))}
-        <Checkbox label="Twinkle" checked={el.header.twinkle} onChange={(v) => update("header", { twinkle: v })} helpText="Stops automatically for shoppers who prefer reduced motion." />
+        <Select label={t("el.type")} options={HEADER_KINDS.map((k) => ({ label: t(`header.${k}` as MsgKey), value: k }))} value={el.header.kind} onChange={(v) => update("header", { kind: v as Pack["elements"]["header"]["kind"] })} />
+        <ChoiceList title={t("el.hangFrom")} choices={[{ label: t("el.belowHeader"), value: "header" }, { label: t("el.topOfPage"), value: "top" }]} selected={[el.header.anchor]} onChange={([v]) => update("header", { anchor: v as "header" | "top" })} />
+        {slider(t("el.size"), el.header.size, (n) => update("header", { size: n }))}
+        <Checkbox label={t("el.twinkle")} checked={el.header.twinkle} onChange={(v) => update("header", { twinkle: v })} helpText={t("el.twinkleHelp")} />
         <DeviceToggles value={el.header.devices} onChange={(d) => update("header", { devices: d })} />
       </Section>
 
       <Section k="corners" pack={pack} plan={plan} update={update}>
-        <ChoiceList allowMultiple title="Corners" choices={CORNERS.map((c) => ({ label: { tl: "Top left", tr: "Top right", bl: "Bottom left", br: "Bottom right" }[c], value: c }))} selected={el.corners.positions} onChange={(v) => update("corners", { positions: v as Pack["elements"]["corners"]["positions"] })} />
-        <Checkbox label="Thin page frame" checked={el.corners.frame} onChange={(v) => update("corners", { frame: v })} />
-        {slider("Size", el.corners.size, (n) => update("corners", { size: n }))}
-        <ImageUpload label="Custom ornament image (optional)" value={el.corners.image} onChange={(url) => update("corners", { image: url })} disabled={!can.upload(plan)} />
-        <Text as="p" tone="subdued" variant="bodySm">Corners shrink or hide automatically so they never cover your cart icon, menu or add-to-cart buttons.</Text>
+        <ChoiceList allowMultiple title={t("el.corners.title")} choices={CORNERS.map((c) => ({ label: t(`corner.${c}` as MsgKey), value: c }))} selected={el.corners.positions} onChange={(v) => update("corners", { positions: v as Pack["elements"]["corners"]["positions"] })} />
+        <Checkbox label={t("el.frame")} checked={el.corners.frame} onChange={(v) => update("corners", { frame: v })} />
+        {slider(t("el.size"), el.corners.size, (n) => update("corners", { size: n }))}
+        <ImageUpload label={t("el.cornerImage")} value={el.corners.image} onChange={(url) => update("corners", { image: url })} disabled={!can.upload(plan)} />
+        <Text as="p" tone="subdued" variant="bodySm">{t("el.cornersHelp")}</Text>
         <DeviceToggles value={el.corners.devices} onChange={(d) => update("corners", { devices: d })} />
       </Section>
 
       <Section k="hero" pack={pack} plan={plan} update={update}>
-        <TextField label="Hero element (CSS selector, optional)" value={el.hero.selector} onChange={(v) => update("hero", { selector: v })} autoComplete="off" helpText="Leave empty to detect your banner automatically, or add the “Festoon hero frame” block to a section." />
+        <TextField label={t("el.heroSelector")} value={el.hero.selector} onChange={(v) => update("hero", { selector: v })} autoComplete="off" helpText={t("el.heroHelp")} />
         <DeviceToggles value={el.hero.devices} onChange={(d) => update("hero", { devices: d })} />
       </Section>
 
       <Section k="ribbon" pack={pack} plan={plan} update={update}>
-        <ChoiceList title="Display" choices={[{ label: "Corner ribbon (under the header)", value: "corner" }, { label: "Floating promo bar", value: "bar" }]} selected={[el.ribbon.kind]} onChange={([v]) => update("ribbon", { kind: v as "corner" | "bar" })} />
-        {el.ribbon.kind === "corner" && <Select label="Side" options={[{ label: "Right", value: "tr" }, { label: "Left", value: "tl" }]} value={el.ribbon.corner} onChange={(v) => update("ribbon", { corner: v as "tl" | "tr" })} />}
-        <TextField label="Text" value={el.ribbon.text} onChange={(v) => update("ribbon", { text: v })} autoComplete="off" maxLength={80} showCharacterCount />
-        <TextField label="Countdown ends" type="datetime-local" value={el.ribbon.endsAt ? toLocalInput(el.ribbon.endsAt) : ""} onChange={(v) => update("ribbon", { endsAt: v ? new Date(v).toISOString() : "" })} autoComplete="off" helpText="In your browser's timezone. Leave empty for no countdown." />
+        <ChoiceList title={t("el.display")} choices={[{ label: t("el.cornerRibbon"), value: "corner" }, { label: t("el.promoBar"), value: "bar" }]} selected={[el.ribbon.kind]} onChange={([v]) => update("ribbon", { kind: v as "corner" | "bar" })} />
+        {el.ribbon.kind === "corner" && <Select label={t("el.side")} options={[{ label: t("el.right"), value: "tr" }, { label: t("el.left"), value: "tl" }]} value={el.ribbon.corner} onChange={(v) => update("ribbon", { corner: v as "tl" | "tr" })} />}
+        <TextField label={t("el.text")} value={el.ribbon.text} onChange={(v) => update("ribbon", { text: v })} autoComplete="off" maxLength={80} showCharacterCount />
+        <TextField label={t("el.countdownEnds")} type="datetime-local" value={el.ribbon.endsAt ? toLocalInput(el.ribbon.endsAt) : ""} onChange={(v) => update("ribbon", { endsAt: v ? new Date(v).toISOString() : "" })} autoComplete="off" helpText={t("el.countdownHelp")} />
         {el.ribbon.kind === "bar" && (
           <>
-            <TextField label="Discount code (adds a copy button)" value={el.ribbon.code} onChange={(v) => update("ribbon", { code: v.replace(/\s/g, "") })} autoComplete="off" maxLength={40} />
-            <TextField label="Link" value={el.ribbon.link} onChange={(v) => update("ribbon", { link: v })} autoComplete="off" placeholder="/collections/sale" />
+            <TextField label={t("el.code")} value={el.ribbon.code} onChange={(v) => update("ribbon", { code: v.replace(/\s/g, "") })} autoComplete="off" maxLength={40} />
+            <TextField label={t("el.link")} value={el.ribbon.link} onChange={(v) => update("ribbon", { link: v })} autoComplete="off" placeholder="/collections/sale" />
           </>
         )}
         <DeviceToggles value={el.ribbon.devices} onChange={(d) => update("ribbon", { devices: d })} />
       </Section>
 
       <Section k="badges" pack={pack} plan={plan} update={update}>
-        <TextField label="Badge text" value={el.badges.text} onChange={(v) => update("badges", { text: v })} autoComplete="off" maxLength={40} helpText="Use {discount} to show the sale percentage, e.g. “{discount} Holiday”." />
-        <Select label="Products" options={[{ label: "Products I list", value: "manual" }, { label: "Products with a tag", value: "tag" }, { label: "Products in a collection", value: "collection" }, { label: "Everything on sale (compare-at price)", value: "on-sale" }]} value={el.badges.rule.mode} onChange={(v) => update("badges", { rule: { mode: v as Pack["elements"]["badges"]["rule"]["mode"], value: "" } })} />
+        <TextField label={t("el.badgeText")} value={el.badges.text} onChange={(v) => update("badges", { text: v })} autoComplete="off" maxLength={40} helpText={t("el.badgeHelp")} />
+        <Select label={t("el.products")} options={[{ label: t("rule.manual"), value: "manual" }, { label: t("rule.tag"), value: "tag" }, { label: t("rule.collection"), value: "collection" }, { label: t("rule.onSale"), value: "on-sale" }]} value={el.badges.rule.mode} onChange={(v) => update("badges", { rule: { mode: v as Pack["elements"]["badges"]["rule"]["mode"], value: "" } })} />
         {el.badges.rule.mode !== "on-sale" && (
-          <TextField label={{ manual: "Product handles (comma separated)", tag: "Tag", collection: "Collection handle" }[el.badges.rule.mode]} value={el.badges.rule.value} onChange={(v) => update("badges", { rule: { ...el.badges.rule, value: v } })} autoComplete="off" />
+          <TextField label={t(({ manual: "rule.manualValue", tag: "rule.tagValue", collection: "rule.collectionValue" } as const)[el.badges.rule.mode])} value={el.badges.rule.value} onChange={(v) => update("badges", { rule: { ...el.badges.rule, value: v } })} autoComplete="off" />
         )}
-        <Text as="p" tone="subdued" variant="bodySm">{`Matched products are resolved when you save (up to 250). Currently ${Object.keys(el.badges.items).length} product(s).`}</Text>
+        <Text as="p" tone="subdued" variant="bodySm">{t("el.badgeCount", { count: Object.keys(el.badges.items).length })}</Text>
         <DeviceToggles value={el.badges.devices} onChange={(d) => update("badges", { devices: d })} />
       </Section>
 
       <Section k="cursor" pack={pack} plan={plan} update={update} />
       <Section k="sound" pack={pack} plan={plan} update={update}>
-        {slider("Volume", el.sound.volume, (n) => update("sound", { volume: n }))}
-        <Text as="p" tone="subdued" variant="bodySm">Never autoplays: shoppers see a small play button and choose to listen.</Text>
+        {slider(t("el.volume"), el.sound.volume, (n) => update("sound", { volume: n }))}
+        <Text as="p" tone="subdued" variant="bodySm">{t("el.soundHelp")}</Text>
       </Section>
     </BlockStack>
   );

@@ -1,0 +1,52 @@
+{
+  "embed": {
+    "name": "Festoon-Dekoration",
+    "enabled": {
+      "label": "Dekoration anzeigen",
+      "info": "Hauptschalter. Pakete, Zeitplan und Platzierung wählst du in der Festoon-App."
+    }
+  },
+  "countdown": {
+    "name": "Festoon-Countdown-Leiste",
+    "message": {
+      "label": "Nachricht",
+      "default": "Feiertags-Sale – 20 % auf alles"
+    },
+    "ends_at": {
+      "label": "Endet am",
+      "info": "ISO-Datum und -Uhrzeit mit Zeitzone, z. B. 2026-12-24T23:59:00+01:00. Leer lassen für keinen Countdown."
+    },
+    "code": {
+      "label": "Rabattcode"
+    },
+    "link": {
+      "label": "Link"
+    },
+    "link_label": {
+      "label": "Linktext",
+      "default": "Jetzt shoppen"
+    },
+    "text": {
+      "info": "Halte ein Kontrastverhältnis von mindestens 4,5:1 zum Hintergrund ein."
+    }
+  },
+  "common": {
+    "background": "Hintergrund",
+    "text": "Text"
+  },
+  "badge": {
+    "name": "Festoon-Badge",
+    "mode": {
+      "label": "Anzeigen",
+      "discount": "Rabatt aus dem Vergleichspreis",
+      "custom": "Eigenes Label"
+    },
+    "label": {
+      "default": "Festtagstipp"
+    }
+  },
+  "hero": {
+    "name": "Festoon-Hero-Rahmen",
+    "content": "Festoon zeichnet einen festlichen Rahmen um diesen Abschnitt, solange ein Paket mit dem Hero-Rahmen aktiv ist."
+  }
+}

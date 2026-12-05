@@ -57,3 +57,21 @@ export async function getShopLocale(admin: AdminGraphql): Promise<{ tz: string; 
     return { tz: "UTC", country: "" };
   }
 }
+
+/**
+ * The store's published languages ("de", "fr", "pt-BR"), primary first.
+ * Empty when the read_locales scope hasn't been granted yet.
+ */
+export async function getShopLanguages(admin: AdminGraphql): Promise<string[]> {
+  try {
+    const data = await gql<{ shopLocales: { locale: string; primary: boolean; published: boolean }[] }>(admin, `#graphql
+      query FestoonShopLocales { shopLocales { locale primary published } }`);
+    return data.shopLocales
+      .filter((l) => l.published || l.primary)
+      .sort((a, b) => Number(b.primary) - Number(a.primary))
+      .map((l) => l.locale);
+  } catch (e) {
+    console.warn("[festoon] shopLocales unavailable", e);
+    return [];
+  }
+}

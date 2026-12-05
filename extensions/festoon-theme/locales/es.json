@@ -1,0 +1,22 @@
+{
+  "festoon": {
+    "ui": {
+      "pause": "Pausar decoraciones",
+      "play": "Reproducir decoraciones",
+      "sound": "Reproducir música festiva",
+      "stop": "Detener música festiva",
+      "credit": "Decoraciones de Festoon (se abre en una pestaña nueva)",
+      "promo": "Promoción",
+      "copy": "Copiar código de descuento {code}",
+      "copied": "¡Copiado!",
+      "copied_sr": "Código de descuento {code} copiado",
+      "shop": "Comprar ahora",
+      "dismiss": "Cerrar promoción",
+      "ends": "Termina en {time}",
+      "soon": "Termina en menos de un minuto"
+    },
+    "countdown": {
+      "ended": "Esta oferta ha terminado"
+    }
+  }
+}

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type DragEvent } from "react";
 import { Banner, BlockStack, Button, ButtonGroup, InlineStack, Select, Spinner, Text } from "@shopify/polaris";
 import type { A11ySettings, Corner, Pack } from "@festoon/core";
+import { useI18n, type MsgKey } from "../i18n";
 
 type Chip = "header" | "corner" | "hero" | "ribbon" | "bar";
 type Rect = { x: number; y: number; w: number; h: number };
@@ -11,13 +12,7 @@ interface Geometry {
   h: number;
 }
 
-const CHIPS: { id: Chip; label: string }[] = [
-  { id: "header", label: "Garland / lights" },
-  { id: "corner", label: "Corner ornament" },
-  { id: "hero", label: "Hero frame" },
-  { id: "ribbon", label: "Corner ribbon" },
-  { id: "bar", label: "Promo bar" },
-];
+const CHIPS: Chip[] = ["header", "corner", "hero", "ribbon", "bar"];
 
 interface Zone {
   id: string;
@@ -33,7 +28,7 @@ const set = <K extends keyof Pack["elements"]>(p: Pack, k: K, patch: Partial<Pac
   elements: { ...p.elements, [k]: { ...p.elements[k], ...patch } },
 });
 
-function zonesFor(pack: Pack, g: Geometry, mobile: boolean): Zone[] {
+function zonesFor(pack: Pack, g: Geometry, mobile: boolean, t: (k: MsgKey) => string): Zone[] {
   const el = pack.elements;
   const dev = mobile ? "mobile" : "desktop";
   const hb = g.header ? g.header.y + g.header.h : 0;
@@ -52,7 +47,7 @@ function zonesFor(pack: Pack, g: Geometry, mobile: boolean): Zone[] {
   const zones: Zone[] = [
     {
       id: "top",
-      label: "Top of page",
+      label: t("place.zone.top"),
       accepts: "header",
       box: { x: 0, y: 0, w: g.w, h: 30 },
       filled: el.header.on && shown(el.header.devices) && el.header.anchor === "top",
@@ -60,7 +55,7 @@ function zonesFor(pack: Pack, g: Geometry, mobile: boolean): Zone[] {
     },
     {
       id: "under-header",
-      label: "Below header",
+      label: t("place.zone.underHeader"),
       accepts: "header",
       box: { x: 120, y: hb, w: Math.max(60, g.w - 240), h: 34 },
       filled: el.header.on && shown(el.header.devices) && el.header.anchor === "header",
@@ -68,7 +63,7 @@ function zonesFor(pack: Pack, g: Geometry, mobile: boolean): Zone[] {
     },
     {
       id: "ribbon-tl",
-      label: "Ribbon left",
+      label: t("place.zone.ribbonLeft"),
       accepts: "ribbon",
       box: { x: 0, y: hb, w: 110, h: 70 },
       filled: el.ribbon.on && el.ribbon.kind === "corner" && el.ribbon.corner === "tl",
@@ -76,19 +71,19 @@ function zonesFor(pack: Pack, g: Geometry, mobile: boolean): Zone[] {
     },
     {
       id: "ribbon-tr",
-      label: "Ribbon right",
+      label: t("place.zone.ribbonRight"),
       accepts: "ribbon",
       box: { x: g.w - 110, y: hb, w: 110, h: 70 },
       filled: el.ribbon.on && el.ribbon.kind === "corner" && el.ribbon.corner === "tr",
       apply: (p, on) => set(p, "ribbon", { on, kind: "corner", corner: "tr" }),
     },
-    corner("tl", "Top left", 0, 0),
-    corner("tr", "Top right", g.w - 84, 0),
-    corner("bl", "Bottom left", 0, g.h - 84),
-    corner("br", "Bottom right", g.w - 84, g.h - 84),
+    corner("tl", t("corner.tl"), 0, 0),
+    corner("tr", t("corner.tr"), g.w - 84, 0),
+    corner("bl", t("corner.bl"), 0, g.h - 84),
+    corner("br", t("corner.br"), g.w - 84, g.h - 84),
     {
       id: "bar",
-      label: "Promo bar",
+      label: t("place.chip.bar"),
       accepts: "bar",
       box: { x: g.w / 2 - 150, y: g.h - 70, w: 300, h: 56 },
       filled: el.ribbon.on && el.ribbon.kind === "bar",
@@ -98,7 +93,7 @@ function zonesFor(pack: Pack, g: Geometry, mobile: boolean): Zone[] {
   if (g.hero) {
     zones.push({
       id: "hero",
-      label: "Hero frame",
+      label: t("place.chip.hero"),
       accepts: "hero",
       box: { x: g.hero.x + 20, y: Math.max(g.hero.y, hb + 40) + 20, w: Math.max(80, g.hero.w - 40), h: Math.max(60, Math.min(g.hero.h, g.h - g.hero.y) - 60) },
       filled: el.hero.on && shown(el.hero.devices),
@@ -172,7 +167,8 @@ export function PlacementEditor({ pack, onChange, a11y, poweredBy }: PlacementEd
     return () => ro.disconnect();
   }, [W]);
 
-  const zones = useMemo(() => (geo ? zonesFor(pack, geo, mobile) : []), [geo, pack, mobile]);
+  const { t } = useI18n();
+  const zones = useMemo(() => (geo ? zonesFor(pack, geo, mobile, t) : []), [geo, pack, mobile, t]);
   const active = dragging ?? chip;
 
   const drop = (z: Zone, c: Chip | null) => {
@@ -208,16 +204,16 @@ export function PlacementEditor({ pack, onChange, a11y, poweredBy }: PlacementEd
     <BlockStack gap="300">
       <InlineStack align="space-between" blockAlign="center" gap="200" wrap>
         <ButtonGroup variant="segmented">
-          <Button pressed={!mobile} onClick={() => setMobile(false)}>Desktop</Button>
-          <Button pressed={mobile} onClick={() => setMobile(true)}>Mobile</Button>
+          <Button pressed={!mobile} onClick={() => setMobile(false)}>{t("common.desktop")}</Button>
+          <Button pressed={mobile} onClick={() => setMobile(true)}>{t("common.mobile")}</Button>
         </ButtonGroup>
         <div style={{ minWidth: 220 }}>
-          <Select label="Page" labelInline options={[{ label: "Home", value: "/" }, { label: "All products", value: "/collections/all" }, { label: "Cart", value: "/cart" }]} value={path} onChange={setPath} />
+          <Select label={t("place.page")} labelInline options={[{ label: t("place.pageHome"), value: "/" }, { label: t("place.pageAll"), value: "/collections/all" }, { label: t("place.pageCart"), value: "/cart" }]} value={path} onChange={setPath} />
         </div>
       </InlineStack>
       <InlineStack gap="200" wrap>
-        <Text as="span" tone="subdued">Drag onto the page:</Text>
-        {CHIPS.map((c) => (
+        <Text as="span" tone="subdued">{t("place.drag")}</Text>
+        {CHIPS.map((id) => ({ id, label: t(`place.chip.${id}` as MsgKey) })).map((c) => (
           <div
             key={c.id}
             draggable
@@ -228,7 +224,7 @@ export function PlacementEditor({ pack, onChange, a11y, poweredBy }: PlacementEd
             }}
             onDragEnd={() => setDragging(null)}
           >
-            <Button size="slim" pressed={chip === c.id} onClick={() => setChip(chip === c.id ? null : c.id)} accessibilityLabel={`${c.label}: select, then choose a highlighted spot on the page`}>
+            <Button size="slim" pressed={chip === c.id} onClick={() => setChip(chip === c.id ? null : c.id)} accessibilityLabel={t("place.chipLabel", { label: c.label })}>
               {c.label}
             </Button>
           </div>
@@ -237,14 +233,14 @@ export function PlacementEditor({ pack, onChange, a11y, poweredBy }: PlacementEd
       {doc?.mock && (
         <Banner tone="info">
           {doc.reason === "password"
-            ? "Your store is password protected, so this preview uses a demo storefront. Use “View on store” or the theme editor to see your real pages."
-            : "We couldn't load your storefront, so this preview uses a demo storefront."}
+            ? t("place.password")
+            : t("place.unavailable")}
         </Banner>
       )}
       <div ref={outer} style={{ width: "100%", height: H * scale, position: "relative", overflow: "hidden", borderRadius: 8, border: "1px solid #ddd", background: "#f6f6f7" }}>
         {!doc && (
           <div style={{ position: "absolute", inset: 0, display: "grid", placeItems: "center" }}>
-            <Spinner accessibilityLabel="Loading your storefront" />
+            <Spinner accessibilityLabel={t("place.loading")} />
           </div>
         )}
         <div style={{ width: W, height: H, transform: `scale(${scale})`, transformOrigin: "top left", position: "absolute", left: mobile ? `calc(50% - ${(W * scale) / 2}px)` : 0, top: 0 }}>
@@ -252,7 +248,7 @@ export function PlacementEditor({ pack, onChange, a11y, poweredBy }: PlacementEd
             <iframe
               key={`${path}-${mobile}`}
               ref={frame}
-              title="Storefront preview"
+              title={t("place.frameTitle")}
               sandbox="allow-scripts"
               srcDoc={doc.html}
               style={{ width: W, height: H, border: 0, background: "#fff" }}
@@ -264,7 +260,7 @@ export function PlacementEditor({ pack, onChange, a11y, poweredBy }: PlacementEd
                 key={z.id}
                 role="button"
                 tabIndex={active === z.accepts || z.filled ? 0 : -1}
-                aria-label={z.filled ? `${z.label}: placed. Press to remove.` : `Place here: ${z.label}`}
+                aria-label={z.filled ? t("place.placed", { label: z.label }) : t("place.placeHere", { label: z.label })}
                 style={zoneStyle(z)}
                 onDragOver={(e) => {
                   if (dragging === z.accepts) e.preventDefault();
@@ -294,7 +290,7 @@ export function PlacementEditor({ pack, onChange, a11y, poweredBy }: PlacementEd
         </div>
       </div>
       <Text as="p" tone="subdued" variant="bodySm">
-        Placed spots are outlined in green — click one to remove it. Desktop and mobile placements are separate.
+        {t("place.help")}
       </Text>
     </BlockStack>
   );

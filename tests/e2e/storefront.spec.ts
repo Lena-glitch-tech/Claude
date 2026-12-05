@@ -108,6 +108,17 @@ test("countdown is announced as a timer and the code can be copied", async ({ pa
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("HOLIDAY20");
 });
 
+test("shoppers see controls, promo text and the countdown in their language", async ({ page, browserName }) => {
+  test.skip(browserName !== "chromium");
+  await open(page, `/dawn-index.html?pack=christmas-classic&els=particles,ribbon&lang=de`);
+  await expect(page.getByRole("button", { name: "Dekoration pausieren" })).toBeVisible();
+  await expect(page.getByText("Frohe Weihnachten")).toBeVisible();
+  // The promo bar (Black Friday) carries the countdown and the code.
+  await open(page, `/dawn-index.html?pack=black-friday-flat&els=ribbon&lang=de`);
+  await expect(page.getByRole("timer")).toHaveText(/Endet in 3 Tage/);
+  await expect(page.getByRole("button", { name: "Rabattcode HOLIDAY20 kopieren" })).toBeVisible();
+});
+
 test("?festoon=off disables everything", async ({ page }) => {
   await page.goto(`/dawn-index.html?pack=christmas-luxe&els=${ALL}&festoon=off`);
   await page.waitForTimeout(800);

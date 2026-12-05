@@ -1,4 +1,5 @@
-import { CARTOON_PUNS, OCCASION_META, STYLE_META } from "../occasions";
+import { OCCASION_META } from "../occasions";
+import { defaultCopy, occasionLabel, styleLabel } from "../i18n/text";
 import type { Devices, FestoonConfig, Occasion, Pack, PackElements, Style } from "../types";
 
 export const BOTH: Devices = { desktop: true, mobile: true };
@@ -17,9 +18,10 @@ export function baseElements(): PackElements {
   };
 }
 
-/** Defaults for a new pack of `occasion` (admin). */
-export function defaultElements(occasion: Occasion): PackElements {
+/** Defaults for a new pack of `occasion` (admin), with copy in `lang`. */
+export function defaultElements(occasion: Occasion, style: Style = "flat", lang?: string | null): PackElements {
   const meta = OCCASION_META[occasion];
+  const copy = defaultCopy(occasion, style, lang);
   return {
     particles: {
       on: true,
@@ -41,28 +43,28 @@ export function defaultElements(occasion: Occasion): PackElements {
       devices: { ...BOTH },
       kind: meta.sale ? "bar" : "corner",
       corner: "tr",
-      text: meta.ribbon,
+      text: copy.ribbon,
       endsAt: "",
       code: "",
       link: "",
     },
-    badges: { on: false, devices: { ...BOTH }, text: meta.badge, rule: { mode: "manual", value: "" }, items: {} },
+    badges: { on: false, devices: { ...BOTH }, text: copy.badge, rule: { mode: "manual", value: "" }, items: {} },
     cursor: { on: false },
     sound: { on: false, volume: 40 },
   };
 }
 
-export function createPack(occasion: Occasion, style: Style, id?: string): Pack {
+/** A new pack with names and default copy in `lang` (the merchant's admin language). */
+export function createPack(occasion: Occasion, style: Style, id?: string, lang?: string | null): Pack {
   const meta = OCCASION_META[occasion];
-  const els = defaultElements(occasion);
   return {
     id: id ?? `${occasion}-${style}`,
-    name: `${meta.label} · ${STYLE_META[style]?.label ?? style}`,
+    name: `${occasionLabel(occasion, lang)} · ${styleLabel(style, lang)}`,
     occasion,
     style,
     palette: [...meta.palette],
     targeting: { pages: ["all"], include: [], exclude: [] },
-    elements: style === "cartoon" ? { ...els, ribbon: { ...els.ribbon, text: CARTOON_PUNS[occasion] ?? els.ribbon.text } } : els,
+    elements: defaultElements(occasion, style, lang),
   };
 }
 

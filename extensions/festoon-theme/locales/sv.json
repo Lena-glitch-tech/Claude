@@ -1,0 +1,22 @@
+{
+  "festoon": {
+    "ui": {
+      "pause": "Pausa dekorationer",
+      "play": "Spela upp dekorationer",
+      "sound": "Spela festlig musik",
+      "stop": "Stoppa festlig musik",
+      "credit": "Dekorationer från Festoon (öppnas i en ny flik)",
+      "promo": "Kampanj",
+      "copy": "Kopiera rabattkoden {code}",
+      "copied": "Kopierad!",
+      "copied_sr": "Rabattkoden {code} har kopierats",
+      "shop": "Handla nu",
+      "dismiss": "Stäng kampanjen",
+      "ends": "Slutar om {time}",
+      "soon": "Slutar om mindre än en minut"
+    },
+    "countdown": {
+      "ended": "Erbjudandet har tagit slut"
+    }
+  }
+}

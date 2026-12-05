@@ -1,3 +1,5 @@
+import { lang, tx, UI } from "../i18n";
+
 /**
  * Accessible countdown. The visible ticking text is aria-hidden; a separate
  * role="timer" element carries a sentence that updates once a minute, so
@@ -18,16 +20,24 @@ export function split(ms: number): Parts {
 
 const p2 = (n: number) => String(n).padStart(2, "0");
 
+/** "3 days" / "3 Tage" / "3j": units in the shopper's language, with its plural rules. */
+const unit = (n: number, u: string, long?: boolean) =>
+  n ? new Intl.NumberFormat(lang, { style: "unit", unit: u, unitDisplay: long ? "long" : "narrow" }).format(n) : "";
+
 export function formatShort(ms: number): string {
   const { d, h, m, s } = split(ms);
-  return (d ? `${d}d ` : "") + `${p2(h)}:${p2(m)}:${p2(s)}`;
+  return (d ? unit(d, "day") + " " : "") + `${p2(h)}:${p2(m)}:${p2(s)}`;
+}
+
+/** "2 days, 3 hours, 5 minutes" (empty under a minute). */
+export function spokenTime(ms: number): string {
+  const { d, h, m } = split(ms);
+  return [unit(d, "day", true), unit(h, "hour", true), unit(m, "minute", true)].filter(Boolean).join(", ");
 }
 
 export function formatSpoken(ms: number): string {
-  const { d, h, m } = split(ms);
-  const part = (n: number, u: string) => (n ? `${n} ${u}${n === 1 ? "" : "s"}` : "");
-  const words = [part(d, "day"), part(h, "hour"), part(m, "minute")].filter(Boolean);
-  return words.length ? `Ends in ${words.join(", ")}` : "Ends in less than a minute";
+  const w = spokenTime(ms);
+  return w ? tx("ends", w) : UI.soon;
 }
 
 export interface Countdown {
@@ -65,7 +75,7 @@ export function countdown(doc: Document, endsAt: string, now: () => number, onEn
     }
     if (paused) {
       // Paused: no ticking seconds, just the remaining days/hours/minutes.
-      vis.textContent = formatSpoken(left).replace("Ends in ", "");
+      vis.textContent = spokenTime(left) || UI.soon;
     } else vis.textContent = formatShort(left);
   };
   tick();

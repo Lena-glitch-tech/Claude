@@ -13,7 +13,7 @@ Admin (Remix + Polaris)  ──publish──▶  AppInstallation app-data metafi
    ▼                                             ▼
 @festoon/core  ◀──── shared ────▶  Theme app extension: blocks/festoon-embed.liquid (target: body)
  parse · compile · schedule ·        ├─ inlines {cfg, ctx} as <script type="application/json">
- plans · targeting · theme           └─ <script defer> festoon.js  (core runtime, < 15 KB gz)
+ plans · targeting · theme           └─ <script defer> festoon.js  (core runtime, < 16 KB gz)
                                             └─ loads festoon-style-<style>.js on idle, on demand
 ```
 
@@ -98,7 +98,7 @@ All art is original and generated from code in this repository.
   off-screen (`IntersectionObserver`, used by admin previews).
 * `prefers-reduced-motion` means static decor only: the particle engine is
   never started and twinkle animations are disabled.
-* Budget: the core bundle must stay under 15 KB gzipped (`npm run size` fails
+* Budget: the core bundle must stay under 16 KB gzipped (`npm run size` fails
   the build otherwise).
 
 ## Never break the layout
@@ -125,6 +125,31 @@ All art is original and generated from code in this repository.
   headers don't apply. Elements are dragged onto drop zones laid over it. If
   the storefront is password-protected, a built-in demo storefront is used
   instead, and "Open in theme editor" gives the true live view.
+
+## Languages
+
+Supported: `LANGS` in `packages/core/src/i18n/langs.ts` (English plus 12
+European languages).
+
+* **Storefront controls.** The embed passes `request.locale.iso_code` as
+  `ctx.l` and the translated control strings (`festoon.ui.*` in the theme
+  extension's `locales/*.json`, via Liquid `| t`) as `ctx.i`. The runtime has
+  English defaults only (`packages/runtime/src/i18n.ts`), so no translation
+  tables ship in `festoon.js`. Countdown units use `Intl.NumberFormat` with
+  the shopper's language.
+* **Promo text.** `RibbonEl.tr` and `BadgesEl.tr` map a language to text. On
+  publish, `withDefaultTranslations` fills them for the store's published
+  languages (`shopLocales`, needs `read_locales`) while the text is still a
+  Festoon default. Merchant entries always win. The runtime picks one with
+  `localizePack` (full tag, then base language; `no`/`nn` read `nb`).
+* **Admin.** `app/i18n/en.ts` is the source catalog; `app/i18n/messages/*`
+  hold the other 12. A unit test checks every language has every key with the
+  same placeholders. The language comes from Shop.adminLang (Settings), else
+  Shopify's `locale` parameter (remembered in a cookie), else
+  Accept-Language. Only the chosen catalog and Polaris's matching
+  translations are sent to the browser. Occasion, style and collection names
+  come from `packages/core/src/i18n/content/*`, shared with pack naming.
+* **Plan warnings** are codes (`planIssues`), translated in the admin.
 
 ## Billing (Shopify Billing API only)
 

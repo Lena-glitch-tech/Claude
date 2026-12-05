@@ -1,0 +1,22 @@
+{
+  "festoon": {
+    "ui": {
+      "pause": "Dekoration pausieren",
+      "play": "Dekoration abspielen",
+      "sound": "Festliche Musik abspielen",
+      "stop": "Festliche Musik stoppen",
+      "credit": "Dekoration von Festoon (öffnet in neuem Tab)",
+      "promo": "Aktion",
+      "copy": "Rabattcode {code} kopieren",
+      "copied": "Kopiert!",
+      "copied_sr": "Rabattcode {code} kopiert",
+      "shop": "Jetzt shoppen",
+      "dismiss": "Aktion schließen",
+      "ends": "Endet in {time}",
+      "soon": "Endet in weniger als einer Minute"
+    },
+    "countdown": {
+      "ended": "Dieses Angebot ist abgelaufen"
+    }
+  }
+}

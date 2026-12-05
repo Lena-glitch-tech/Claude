@@ -1,31 +1,46 @@
-import type { HeadersFunction, LoaderFunctionArgs } from "@remix-run/node";
+import { json, type HeadersFunction, type LoaderFunctionArgs } from "@remix-run/node";
 import { isRouteErrorResponse, Link, Outlet, useLoaderData, useRouteError } from "@remix-run/react";
 import { boundary } from "@shopify/shopify-app-remix/server";
 import { AppProvider } from "@shopify/shopify-app-remix/react";
 import { NavMenu } from "@shopify/app-bridge-react";
 import polarisStyles from "@shopify/polaris/build/esm/styles.css?url";
 import { authenticate } from "../shopify.server";
+import { I18nProvider, useI18n } from "../i18n";
+import { messagesFor, polarisFor, resolveLang } from "../i18n/lang.server";
 
 export const links = () => [{ rel: "stylesheet", href: polarisStyles }];
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
-  await authenticate.admin(request);
-  return { apiKey: process.env.SHOPIFY_API_KEY || "" };
+  const { session } = await authenticate.admin(request);
+  const { lang, cookie } = await resolveLang(request, session.shop);
+  return json(
+    { apiKey: process.env.SHOPIFY_API_KEY || "", lang, messages: messagesFor(lang), polaris: polarisFor(lang) },
+    cookie ? { headers: { "Set-Cookie": cookie } } : undefined,
+  );
 };
 
 export default function App() {
-  const { apiKey } = useLoaderData<typeof loader>();
+  const { apiKey, lang, messages, polaris } = useLoaderData<typeof loader>();
   return (
-    <AppProvider isEmbeddedApp apiKey={apiKey}>
-      <NavMenu>
-        <Link to="/app" rel="home">Home</Link>
-        <Link to="/app/gallery">Gallery</Link>
-        <Link to="/app/schedule">Schedule</Link>
-        <Link to="/app/settings">Settings</Link>
-        <Link to="/app/billing">Plans</Link>
-      </NavMenu>
-      <Outlet />
+    <AppProvider isEmbeddedApp apiKey={apiKey} i18n={polaris}>
+      <I18nProvider lang={lang} messages={messages}>
+        <Nav />
+        <Outlet />
+      </I18nProvider>
     </AppProvider>
+  );
+}
+
+function Nav() {
+  const { t } = useI18n();
+  return (
+    <NavMenu>
+      <Link to="/app" rel="home">{t("nav.home")}</Link>
+      <Link to="/app/gallery">{t("nav.gallery")}</Link>
+      <Link to="/app/schedule">{t("nav.schedule")}</Link>
+      <Link to="/app/settings">{t("nav.settings")}</Link>
+      <Link to="/app/billing">{t("nav.plans")}</Link>
+    </NavMenu>
   );
 }
 
@@ -36,12 +51,22 @@ export function ErrorBoundary() {
   // Unexpected errors: show them inside the admin frame instead of a blank page.
   return (
     <div style={{ fontFamily: "system-ui, sans-serif", padding: 24, color: "#303030" }}>
-      <h1 style={{ fontSize: 20 }}>Something went wrong</h1>
-      <p>Festoon hit an error loading this page. Reload to try again. If it keeps happening, copy the details below.</p>
+      <ErrorText />
       <pre style={{ whiteSpace: "pre-wrap", fontSize: 12, background: "#f6f6f7", padding: 12, borderRadius: 8 }}>
         {error instanceof Error ? `${error.message}\n\n${error.stack ?? ""}` : String(error)}
       </pre>
     </div>
+  );
+}
+
+/** Error copy in the admin's language when the provider is still mounted (English otherwise). */
+function ErrorText() {
+  const { t } = useI18n();
+  return (
+    <>
+      <h1 style={{ fontSize: 20 }}>{t("error.title")}</h1>
+      <p>{t("error.body")}</p>
+    </>
   );
 }
 

@@ -1,0 +1,22 @@
+{
+  "festoon": {
+    "ui": {
+      "pause": "Keskeytä koristeet",
+      "play": "Toista koristeet",
+      "sound": "Soita juhlamusiikkia",
+      "stop": "Pysäytä juhlamusiikki",
+      "credit": "Koristeet: Festoon (avautuu uuteen välilehteen)",
+      "promo": "Kampanja",
+      "copy": "Kopioi alennuskoodi {code}",
+      "copied": "Kopioitu!",
+      "copied_sr": "Alennuskoodi {code} kopioitu",
+      "shop": "Osta nyt",
+      "dismiss": "Sulje kampanja",
+      "ends": "Päättyy: {time}",
+      "soon": "Päättyy alle minuutissa"
+    },
+    "countdown": {
+      "ended": "Tarjous on päättynyt"
+    }
+  }
+}

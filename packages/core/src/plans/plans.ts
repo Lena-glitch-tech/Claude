@@ -125,25 +125,55 @@ export function enforcePlan(config: FestoonConfig, plan: PlanId): FestoonConfig 
   };
 }
 
-/** Human-readable reasons a config exceeds `plan` (admin upgrade prompts). */
-export function planViolations(config: FestoonConfig, plan: PlanId): string[] {
+/**
+ * Why a config exceeds `plan`, as codes the admin translates
+ * (`k` names the reason, `v` fills its placeholders).
+ */
+export interface PlanIssue {
+  k: "packs" | "schedule" | "geo" | "credit" | "style" | "element" | "uploads";
+  v?: Record<string, string | number>;
+}
+
+export function planIssues(config: FestoonConfig, plan: PlanId): PlanIssue[] {
   const ent = PLANS[plan];
-  const out: string[] = [];
+  const out: PlanIssue[] = [];
   const live = livePackIds(config);
-  if (live.length > ent.maxLivePacks) out.push(`${ent.label} allows ${ent.maxLivePacks} live pack${ent.maxLivePacks === 1 ? "" : "s"} (you have ${live.length}).`);
-  if (!ent.scheduling && config.schedule.length) out.push("Scheduling needs the Season Pass or Pro.");
-  if (!ent.geo && config.schedule.some((e) => e.countries.length)) out.push("Geo-targeting needs Pro.");
-  if (!ent.hidePoweredBy && !config.poweredBy) out.push("Hiding “Powered by Festoon” needs a paid plan.");
+  if (live.length > ent.maxLivePacks) out.push({ k: "packs", v: { plan, max: ent.maxLivePacks, count: live.length } });
+  if (!ent.scheduling && config.schedule.length) out.push({ k: "schedule" });
+  if (!ent.geo && config.schedule.some((e) => e.countries.length)) out.push({ k: "geo" });
+  if (!ent.hidePoweredBy && !config.poweredBy) out.push({ k: "credit" });
   for (const pack of config.packs.filter((p) => live.includes(p.id))) {
-    if (!allowsStyle(ent, pack.style)) out.push(`The ${pack.style} style in “${pack.name}” needs a paid plan.`);
+    if (!allowsStyle(ent, pack.style)) out.push({ k: "style", v: { style: pack.style, pack: pack.name } });
     for (const key of ALL_ELEMENTS) {
-      if (pack.elements[key].on && !ent.elements.includes(key)) out.push(`The ${key} element in “${pack.name}” needs a paid plan.`);
+      if (pack.elements[key].on && !ent.elements.includes(key)) out.push({ k: "element", v: { element: key, pack: pack.name } });
     }
     if (!ent.uploads && (pack.elements.particles.shape === "custom" || pack.elements.particles.image || pack.elements.corners.image)) {
-      out.push(`Custom images in “${pack.name}” need a paid plan.`);
+      out.push({ k: "uploads", v: { pack: pack.name } });
     }
   }
   return out;
+}
+
+/** The same reasons in English (logs and tests). */
+export function planViolations(config: FestoonConfig, plan: PlanId): string[] {
+  return planIssues(config, plan).map(({ k, v = {} }) => {
+    switch (k) {
+      case "packs":
+        return `${PLANS[v.plan as PlanId].label} allows ${v.max} live pack${v.max === 1 ? "" : "s"} (you have ${v.count}).`;
+      case "schedule":
+        return "Scheduling needs the Season Pass or Pro.";
+      case "geo":
+        return "Geo-targeting needs Pro.";
+      case "credit":
+        return "Hiding “Powered by Festoon” needs a paid plan.";
+      case "style":
+        return `The ${v.style} style in “${v.pack}” needs a paid plan.`;
+      case "element":
+        return `The ${v.element} element in “${v.pack}” needs a paid plan.`;
+      default:
+        return `Custom images in “${v.pack}” need a paid plan.`;
+    }
+  });
 }
 
 function structuredCloneish<T>(v: T): T {

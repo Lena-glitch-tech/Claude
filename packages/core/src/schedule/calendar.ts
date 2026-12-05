@@ -87,6 +87,8 @@ export function mothersDay(year: number, country = ""): YMD {
       return [year, 5, 10];
     case "PL":
       return [year, 5, 26];
+    case "NO":
+      return sunday(year, 2, 2);
     case "EG": case "AE": case "SA": case "JO": case "LB": case "SY": case "IQ": case "KW": case "OM": case "BH": case "PS":
       return [year, 3, 21];
     case "AR":
