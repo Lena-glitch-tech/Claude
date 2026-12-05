@@ -7,6 +7,9 @@
   assign ends = block.settings.ends_at | strip
   assign bg = block.settings.background
   assign fg = block.settings.text
+  # Built here, not inside an output tag: a "}" in a string there ends the tag early.
+  assign code_token = '{code}'
+  assign copy_label = 'glintfox.ui.copy' | t | replace: code_token, block.settings.code
 -%}
 <div class="glintfox-cbar" style="--gf-bg: {{ bg }}; --gf-fg: {{ fg }};" role="region" aria-label="{{ 'glintfox.ui.promo' | t | escape }}" {{ block.shopify_attributes }}>
   <span class="glintfox-cbar__text">{{ block.settings.message | escape }}</span>
@@ -17,7 +20,7 @@
     </span>
   {%- endif -%}
   {%- if block.settings.code != blank -%}
-    <button type="button" class="glintfox-cbar__code" data-glintfox-copy="{{ block.settings.code | escape }}" data-copied="{{ 'glintfox.ui.copied' | t | escape }}" data-copied-sr="{{ 'glintfox.ui.copied_sr' | t | escape }}" aria-label="{{ 'glintfox.ui.copy' | t | replace: '{code}', block.settings.code | escape }}">{{ block.settings.code | escape }}</button>
+    <button type="button" class="glintfox-cbar__code" data-glintfox-copy="{{ block.settings.code | escape }}" data-copied="{{ 'glintfox.ui.copied' | t | escape }}" data-copied-sr="{{ 'glintfox.ui.copied_sr' | t | escape }}" aria-label="{{ copy_label | escape }}">{{ block.settings.code | escape }}</button>
     <span class="glintfox-sr" role="status"></span>
   {%- endif -%}
   {%- if block.settings.link != blank -%}
