@@ -5,7 +5,8 @@
   "type": "module",
   "description": "Seasonal, holiday and sale-event storefront decorations for Shopify, rendered only through a theme app extension.",
   "workspaces": [
-    "packages/*"
+    "packages/*",
+    "extensions/festoon-pixel"
   ],
   "scripts": {
     "build": "npm run build:runtime && remix vite:build",

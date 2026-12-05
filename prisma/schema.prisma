@@ -64,3 +64,16 @@ model Upload {
   createdAt DateTime @default(now())
   @@index([shop])
 }
+
+/// Decoration impact test: aggregate counts per shop, test, UTC day and group
+/// ("h" holdout, "d" decorated). No shopper identifiers, IPs or events are stored.
+/// Rows older than 13 months are deleted.
+model UpliftDaily {
+  shop     String
+  testId   String
+  day      String
+  group    String
+  sessions Int    @default(0)
+  atc      Int    @default(0)
+  @@id([shop, testId, day, group])
+}

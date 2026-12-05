@@ -1,10 +1,12 @@
 import { createHash } from "node:crypto";
-import { compileForStorefront, livePackIds, planIssues, withDefaultTranslations, type FestoonConfig, type PlanIssue } from "@festoon/core";
+import { can, compileForStorefront, livePackIds, planIssues, withDefaultTranslations, type FestoonConfig, type PlanIssue } from "@festoon/core";
 import prisma from "../db.server";
 import { assertNoUserErrors, gql, type AdminGraphql } from "./admin.server";
 import { resolveBadgeItems } from "./badges.server";
 import { getBilling, type BillingInfo } from "./billing.server";
+import { syncPixel } from "./pixel.server";
 import { loadShop, saveConfig } from "./shop.server";
+import { forgetRunningTest } from "./uplift.server";
 import { getShopLanguages } from "./theme.server";
 
 export const METAFIELD = { namespace: "festoon", key: "config" } as const;
@@ -20,6 +22,8 @@ export interface PublishResult {
   plan: BillingInfo["plan"];
   issues: PlanIssue[];
   changed: boolean;
+  /** The impact-test pixel after publishing; "error" when it could not be changed (e.g. scopes not yet approved). */
+  pixel: "on" | "off" | "error";
 }
 
 /**
@@ -61,5 +65,15 @@ export async function publish(admin: AdminGraphql, shop: string, now = Date.now(
     assertNoUserErrors(data.metafieldsSet.userErrors, "metafieldsSet");
     await prisma.shop.update({ where: { shop }, data: { publishedAt: new Date(now), publishedHash: hash } });
   }
-  return { ok: true, bytes: Buffer.byteLength(value), plan: billing.plan, issues: planIssues(draft, billing.plan), changed };
+
+  // The impact-test pixel runs only while a Pro shop's test is on.
+  let pixel: PublishResult["pixel"];
+  try {
+    pixel = await syncPixel(admin, can.uplift(billing.plan) && !!draft.enabled && !!draft.boost?.uplift.on && !!draft.boost.uplift.id);
+  } catch (e) {
+    console.warn("[festoon] web pixel sync failed", e);
+    pixel = "error";
+  }
+  forgetRunningTest(shop);
+  return { ok: true, bytes: Buffer.byteLength(value), plan: billing.plan, issues: planIssues(draft, billing.plan), changed, pixel };
 }

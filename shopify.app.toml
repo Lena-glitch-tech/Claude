@@ -15,7 +15,10 @@ include_config_on_deploy = true
 # read_products: product-card badges by tag, collection or sale price
 # write_files: merchant uploads for custom particles and ornaments
 # read_locales: the store's published languages, to translate ribbon and badge text
-scopes = "read_themes,read_products,write_files,read_locales"
+# write_pixels, read_customer_events: the optional impact-test web pixel (Pro). It is
+#   created only while a test runs, receives only page_viewed / product_added_to_cart,
+#   and runs only for shoppers who allowed analytics. No protected customer data.
+scopes = "read_themes,read_products,write_files,read_locales,write_pixels,read_customer_events"
 
 [auth]
 redirect_urls = [ "https://example.com/auth/callback", "https://example.com/auth/shopify/callback" ]

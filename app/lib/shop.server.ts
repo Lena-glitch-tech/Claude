@@ -53,5 +53,6 @@ export async function deleteShopData(shop: string) {
     prisma.upload.deleteMany({ where: { shop } }),
     prisma.billingEvent.deleteMany({ where: { shop } }),
     prisma.session.deleteMany({ where: { shop } }),
+    prisma.upliftDaily.deleteMany({ where: { shop } }),
   ]);
 }
