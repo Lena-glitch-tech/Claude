@@ -17,6 +17,7 @@ import {
   PAGE_TYPES,
   PARTICLE_SHAPES,
   LEGACY_STYLES,
+  SCROLL_MODES,
   type Corner,
   type Devices,
   type GlintfoxConfig,
@@ -214,6 +215,7 @@ export function parsePack(input: unknown, warn: Warn = () => {}, defaults: Parse
         anchor: oneOf(h.anchor, ["top", "header"] as const, d.header.anchor),
         twinkle: bool(h.twinkle, d.header.twinkle),
         size: num(h.size, 0, 100, d.header.size),
+        scroll: oneOf(h.scroll, SCROLL_MODES, d.header.scroll),
       },
       corners: {
         on: bool(c.on, d.corners.on),
@@ -222,6 +224,7 @@ export function parsePack(input: unknown, warn: Warn = () => {}, defaults: Parse
         frame: bool(c.frame, d.corners.frame),
         size: num(c.size, 0, 100, d.corners.size),
         image: safeImageUrl(c.image),
+        scroll: oneOf(c.scroll, SCROLL_MODES, d.corners.scroll),
       },
       hero: {
         on: bool(hero.on, d.hero.on),

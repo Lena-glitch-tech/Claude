@@ -3,6 +3,7 @@ import { corner, frame, header, heroFrame } from "../art/pieces";
 import { PARTICLE_PRIMS } from "../art/particles";
 import { addArt, ART, getMotif } from "../art/registry";
 import type { Paint, Prim } from "../art/prims";
+import { KIT_CSS } from "../css";
 import { mountCorners } from "../elements/corners";
 import { mountHeader } from "../elements/header";
 import { mountHero } from "../elements/hero";
@@ -94,7 +95,7 @@ export function makeKit(t: Treatment): StyleKit {
     id: t.id,
     snowVariant: t.snowVariant,
     textures: {},
-    css: t.css ?? "",
+    css: KIT_CSS + (t.css ?? ""),
     mount: { header: mountHeader, corners: mountCorners, hero: mountHero },
     addArt(motifs) {
       addArt(motifs);

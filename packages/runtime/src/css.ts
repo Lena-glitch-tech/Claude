@@ -9,11 +9,6 @@ export const CSS = `
 .gf-fx,.gf-pg{transition:opacity .2s}
 .gf-hide{opacity:0!important;visibility:hidden}
 .gf-pg svg,.gf-fx svg{display:block;overflow:visible}
-.gf-cn img{width:100%;height:100%;object-fit:contain}
-.gf-tw{animation:gf-tw 2.4s steps(6) infinite alternate}
-@keyframes gf-tw{to{opacity:.3}}
-.gf-paused .gf-tw,.gf-static .gf-tw{animation:none}
-@media (prefers-reduced-motion:reduce){.gf-tw{animation:none}}
 .gf-ui{position:fixed;inset:auto 0 0 0;height:0;z-index:1000;pointer-events:none;font-family:inherit}
 .gf-ctl{position:absolute;left:12px;bottom:12px;display:flex;gap:6px;align-items:center;pointer-events:auto}
 .gf-ctl button,.gf-bar button{font:inherit;cursor:pointer;color:inherit}
@@ -31,6 +26,15 @@ export const CSS = `
 .gf-rb>div{position:absolute;top:34px;left:-44px;width:210px;transform:rotate(-45deg);text-align:center;padding:6px 0;font-size:12px;line-height:1.25;font-weight:700;letter-spacing:.03em;box-shadow:0 3px 10px rgba(0,0,0,.2)}
 .gf-rb.gf-r{transform:scaleX(-1)}.gf-rb.gf-r>div>*{display:block;transform:scaleX(-1)}
 .gf-bd{padding:4px 9px;border-radius:999px;font-size:12px;line-height:1.2;font-weight:700;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+`;
+
+/** Rules only style-kit art uses (corner images, twinkling lights): shipped in the style chunks, not here. */
+export const KIT_CSS = `
+.gf-cn img{width:100%;height:100%;object-fit:contain}
+.gf-tw{animation:gf-tw 2.4s steps(6) infinite alternate}
+@keyframes gf-tw{to{opacity:.3}}
+.gf-paused .gf-tw,.gf-static .gf-tw{animation:none}
+@media (prefers-reduced-motion:reduce){.gf-tw{animation:none}}
 `;
 
 export function injectCss(doc: Document = document, id = "glintfox-css", css = CSS): void {

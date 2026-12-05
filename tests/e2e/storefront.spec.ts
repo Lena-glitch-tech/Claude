@@ -126,6 +126,51 @@ test("garland spans the full width and top corners show below the header", async
   await check();
 });
 
+test("on screen: garland and top corners keep up with a sticky header every frame", async ({ page }) => {
+  await open(page, `/dawn-index.html?pack=christmas-flat&els=header,corners&mobile-all`);
+  const worst = await page.evaluate(async () => {
+    const frame = () => new Promise((r) => requestAnimationFrame(r));
+    const top = (sel: string) => document.querySelector(sel)!.getBoundingClientRect().top;
+    let worst = 0;
+    for (let i = 0; i < 30; i++) {
+      scrollBy(0, 37);
+      await frame();
+      await frame();
+      const hb = document.querySelector("sticky-header")!.getBoundingClientRect().bottom;
+      worst = Math.max(worst, Math.abs(top(".gf-hd") - hb), Math.abs(top(".gf-cn[data-pos=tl]") - hb));
+    }
+    return worst;
+  });
+  expect(worst).toBeLessThanOrEqual(1);
+});
+
+test("scroll away: garland and corners stay at the top of the page", async ({ page }) => {
+  await open(page, `/dawn-index.html?pack=christmas-flat&els=header,corners&mobile-all&scroll=away`);
+  const at = () =>
+    page.evaluate(() => ({
+      header: Math.round(document.querySelector("sticky-header")!.getBoundingClientRect().bottom),
+      garland: Math.round(document.querySelector(".gf-hd")!.getBoundingClientRect().top),
+      corners: [...document.querySelectorAll<HTMLElement>(".gf-cn")].map((n) => Math.round(n.getBoundingClientRect().top)),
+    }));
+  const start = await at();
+  expect(start.garland).toBe(start.header);
+  expect(start.corners).toEqual([start.header, start.header]);
+  await page.evaluate(() => scrollTo(0, 400));
+  await page.waitForTimeout(400);
+  const later = await at();
+  expect(later.garland).toBe(start.header - 400);
+  expect(later.corners).toEqual([start.header - 400, start.header - 400]);
+  // Loaded already scrolled (back button): nothing shows under the stuck header; at the top it is in place.
+  await page.reload();
+  await page.waitForSelector(".gf-hd", { state: "attached" });
+  await page.waitForTimeout(800);
+  const reloaded = await page.evaluate(() => ({ y: scrollY, hidden: getComputedStyle(document.querySelector(".gf-hd")!).visibility === "hidden" }));
+  if (reloaded.y > 1) expect(reloaded.hidden).toBe(true);
+  await page.evaluate(() => scrollTo(0, 0));
+  await page.waitForTimeout(400);
+  expect((await at()).garland).toBe(start.header);
+});
+
 test("countdown is announced as a timer and the code can be copied", async ({ page, context, browserName }) => {
   test.skip(browserName !== "chromium");
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);

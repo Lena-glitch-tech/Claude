@@ -7,6 +7,7 @@
 //   http://localhost:4173/dawn-index.html?pack=christmas-classic  default Christmas pack
 //   ...&els=particles,header,corners,hero,ribbon,badges         choose elements
 //   ...&motion=static  &perf=saver  &country=IN  &cfg=<base64 JSON config>
+//   ...&scroll=away                                              garland and corners scroll off with the page
 //   ...&boost=ship,catch,advent,deadline,south,test  &cart=<cents in cart>  boosters
 import { build } from "esbuild";
 import { createServer } from "node:http";
@@ -33,7 +34,10 @@ export function buildConfig(q) {
   if (pack.elements.ribbon.on && !q.has("noends")) pack.elements.ribbon.endsAt = new Date(Date.now() + 3 * 864e5 + 3723e3).toISOString();
   if (pack.elements.ribbon.on) pack.elements.ribbon.code = "HOLIDAY20";
   pack.elements.badges.items = { "wool-scarf": "-20%", "pine-candle": pack.elements.badges.text, "gift-box": pack.elements.badges.text };
-  for (const k of ["header", "corners"]) if (q.has("mobile-all")) pack.elements[k].devices.mobile = true;
+  for (const k of ["header", "corners"]) {
+    if (q.has("mobile-all")) pack.elements[k].devices.mobile = true;
+    if (q.get("scroll")) pack.elements[k].scroll = q.get("scroll");
+  }
   const cfg = { ...core.defaultConfig(), enabled: true, plan: "pro", poweredBy: !q.has("nocredit"), packs: [pack], activePackId: pack.id };
   if (q.get("motion") === "static") cfg.a11y.motion = "always-static";
   if (q.get("perf")) cfg.perf = q.get("perf");

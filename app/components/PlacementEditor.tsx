@@ -40,7 +40,10 @@ function zonesFor(pack: Pack, g: Geometry, mobile: boolean, t: (k: MsgKey) => st
     box: { x, y, w: 84, h: 84 },
     filled: el.corners.on && shown(el.corners.devices) && el.corners.positions.includes(c),
     apply: (p, on) => {
-      const positions = on ? [...new Set([...p.elements.corners.positions, c])] : p.elements.corners.positions.filter((x) => x !== c);
+      // Placing the first corner adds its mirror too (top pair or bottom pair); click one to remove it.
+      const pair: Corner[] = c[0] === "t" ? ["tl", "tr"] : ["bl", "br"];
+      const from = p.elements.corners.on ? p.elements.corners.positions : [];
+      const positions = on ? [...new Set([...from, ...(p.elements.corners.on ? [c] : pair)])] : p.elements.corners.positions.filter((x) => x !== c);
       return set(p, "corners", { on: positions.length > 0, positions, devices: { ...p.elements.corners.devices, [dev]: true } });
     },
   });

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { BlockStack, Card, Checkbox, ChoiceList, Collapsible, InlineStack, RangeSlider, Select, Text, TextField, Button } from "@shopify/polaris";
-import { can, CORNERS, HEADER_KINDS, PARTICLE_SHAPES, type Devices, type Pack, type PackElements, type PlanId } from "@glintfox/core";
+import { can, CORNERS, HEADER_KINDS, PARTICLE_SHAPES, type Devices, type Pack, type PackElements, type PlanId, type ScrollMode } from "@glintfox/core";
 import { useState } from "react";
 import { ImageUpload } from "./ImageUpload";
 import { LockBadge } from "./PlanGate";
@@ -51,7 +51,23 @@ function Section({ k, pack, plan, update, children }: { k: keyof Els; pack: Pack
 export function ElementSettings({ pack, plan, onChange }: { pack: Pack; plan: PlanId; onChange(p: Pack): void }) {
   const el = pack.elements;
   const { t } = useI18n();
-  const update: Update = (key, patch) => onChange({ ...pack, elements: { ...pack.elements, [key]: { ...pack.elements[key], ...patch } } });
+  const update: Update = (key, patch) => {
+    const next = { ...pack.elements[key], ...patch };
+    // Switching corners on with none picked: start with the matching top pair, as most stores want.
+    if (key === "corners" && "on" in patch && patch.on && !pack.elements.corners.positions.length) (next as Els["corners"]).positions = ["tl", "tr"];
+    onChange({ ...pack, elements: { ...pack.elements, [key]: next } });
+  };
+  const scroll = (key: "header" | "corners") => (
+    <ChoiceList
+      title={t("el.scroll")}
+      choices={[
+        { label: t("el.scroll.stay"), value: "stay", helpText: t("el.scroll.stayHelp") },
+        { label: t("el.scroll.away"), value: "away", helpText: t("el.scroll.awayHelp") },
+      ]}
+      selected={[el[key].scroll]}
+      onChange={([v]) => update(key, { scroll: v as ScrollMode })}
+    />
+  );
   const slider = (label: string, value: number, set: (n: number) => void, min = 0, max = 100) => (
     <RangeSlider label={label} value={value} min={min} max={max} onChange={(v) => set(Number(v))} output />
   );
@@ -76,6 +92,7 @@ export function ElementSettings({ pack, plan, onChange }: { pack: Pack; plan: Pl
         <Select label={t("el.type")} options={HEADER_KINDS.map((k) => ({ label: t(`header.${k}` as MsgKey), value: k }))} value={el.header.kind} onChange={(v) => update("header", { kind: v as Pack["elements"]["header"]["kind"] })} />
         <ChoiceList title={t("el.hangFrom")} choices={[{ label: t("el.belowHeader"), value: "header" }, { label: t("el.topOfPage"), value: "top" }]} selected={[el.header.anchor]} onChange={([v]) => update("header", { anchor: v as "header" | "top" })} />
         {slider(t("el.size"), el.header.size, (n) => update("header", { size: n }))}
+        {scroll("header")}
         <Checkbox label={t("el.twinkle")} checked={el.header.twinkle} onChange={(v) => update("header", { twinkle: v })} helpText={t("el.twinkleHelp")} />
         <DeviceToggles value={el.header.devices} onChange={(d) => update("header", { devices: d })} />
       </Section>
@@ -84,6 +101,7 @@ export function ElementSettings({ pack, plan, onChange }: { pack: Pack; plan: Pl
         <ChoiceList allowMultiple title={t("el.corners.title")} choices={CORNERS.map((c) => ({ label: t(`corner.${c}` as MsgKey), value: c }))} selected={el.corners.positions} onChange={(v) => update("corners", { positions: v as Pack["elements"]["corners"]["positions"] })} />
         <Checkbox label={t("el.frame")} checked={el.corners.frame} onChange={(v) => update("corners", { frame: v })} />
         {slider(t("el.size"), el.corners.size, (n) => update("corners", { size: n }))}
+        {scroll("corners")}
         <ImageUpload label={t("el.cornerImage")} value={el.corners.image} onChange={(url) => update("corners", { image: url })} disabled={!can.upload(plan)} />
         <Text as="p" tone="subdued" variant="bodySm">{t("el.cornersHelp")}</Text>
         <DeviceToggles value={el.corners.devices} onChange={(d) => update("corners", { devices: d })} />

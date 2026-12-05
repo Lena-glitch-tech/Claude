@@ -8,8 +8,8 @@ export const BOTH: Devices = { desktop: true, mobile: true };
 export function baseElements(): PackElements {
   return {
     particles: { on: true, devices: { ...BOTH }, shape: "snow", image: "", density: 45, speed: 40, size: 45, wind: 10, opacity: 85, mobileDensity: 50 },
-    header: { on: true, devices: { desktop: true, mobile: false }, kind: "lights", anchor: "header", twinkle: true, size: 50 },
-    corners: { on: false, devices: { desktop: true, mobile: false }, positions: ["tl", "tr"], frame: false, size: 50, image: "" },
+    header: { on: true, devices: { desktop: true, mobile: false }, kind: "lights", anchor: "header", twinkle: true, size: 50, scroll: "stay" },
+    corners: { on: false, devices: { desktop: true, mobile: false }, positions: ["tl", "tr"], frame: false, size: 50, image: "", scroll: "stay" },
     hero: { on: false, devices: { ...BOTH }, selector: "" },
     ribbon: { on: false, devices: { ...BOTH }, kind: "corner", corner: "tr", text: "", endsAt: "", code: "", link: "" },
     badges: { on: false, devices: { ...BOTH }, text: "", rule: { mode: "manual", value: "" }, items: {} },
@@ -35,8 +35,8 @@ export function defaultElements(occasion: Occasion, style: Style = "flat", lang?
       opacity: 85,
       mobileDensity: 50,
     },
-    header: { on: true, devices: { desktop: true, mobile: false }, kind: meta.header, anchor: "header", twinkle: true, size: 50 },
-    corners: { on: false, devices: { desktop: true, mobile: false }, positions: ["tl", "tr"], frame: false, size: 50, image: "" },
+    header: { on: true, devices: { desktop: true, mobile: false }, kind: meta.header, anchor: "header", twinkle: true, size: 50, scroll: "stay" },
+    corners: { on: false, devices: { desktop: true, mobile: false }, positions: ["tl", "tr"], frame: false, size: 50, image: "", scroll: "stay" },
     hero: { on: false, devices: { ...BOTH }, selector: "" },
     ribbon: {
       on: meta.sale,

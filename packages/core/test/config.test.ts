@@ -65,6 +65,15 @@ describe("parseConfig", () => {
     expect(cfg.activePackId).toBe("x");
   });
 
+  it("reads how garland and corners behave on scroll (packs saved before the option keep showing)", () => {
+    const pack = (els: object) => parseDraft({ v: 1, packs: [{ id: "x", occasion: "christmas", style: "flat", elements: els }] }).packs[0].elements;
+    expect(pack({}).header.scroll).toBe("stay");
+    expect(pack({ corners: { on: true } }).corners.scroll).toBe("stay");
+    const away = pack({ header: { scroll: "away" }, corners: { scroll: "away" } });
+    expect([away.header.scroll, away.corners.scroll]).toEqual(["away", "away"]);
+    expect(pack({ header: { scroll: "sideways" } }).header.scroll).toBe("stay");
+  });
+
   it("falls back for unknown enums and reports warnings (admin)", () => {
     const warnings: string[] = [];
     const cfg = parseDraft({ v: 1, packs: [{ id: "a", occasion: "arbor-day", style: "baroque" }], perf: "turbo" }, warnings);

@@ -35,6 +35,8 @@ export type HeaderKind = (typeof HEADER_KINDS)[number];
 export const CORNERS = ["tl", "tr", "bl", "br"] as const;
 export type Corner = (typeof CORNERS)[number];
 
+export const SCROLL_MODES = ["stay", "away"] as const;
+
 export const PAGE_TYPES = ["all", "home", "collection", "product", "cart", "page", "blog", "search", "other"] as const;
 export type PageType = (typeof PAGE_TYPES)[number];
 
@@ -76,6 +78,7 @@ export interface HeaderEl {
   twinkle: boolean;
   /** 0–100 → scales the decor height */
   size: number;
+  scroll: ScrollMode;
 }
 
 export interface CornersEl {
@@ -87,7 +90,15 @@ export interface CornersEl {
   /** 0–100 */
   size: number;
   image: string;
+  scroll: ScrollMode;
 }
+
+/**
+ * While shoppers scroll: "stay" keeps the decor on screen (below the header while it
+ * shows, else at the top of the screen); "away" leaves it where it started, so it
+ * scrolls off with the top of the page.
+ */
+export type ScrollMode = (typeof SCROLL_MODES)[number];
 
 export interface HeroEl {
   on: boolean;
