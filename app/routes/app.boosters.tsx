@@ -5,6 +5,7 @@ import { useFetcher, useLoaderData } from "@remix-run/react";
 import { Banner, BlockStack, Button, Card, Checkbox, Divider, InlineGrid, InlineStack, Layout, List, Page, Select, Text, TextField, Thumbnail } from "@shopify/polaris";
 import { BOOST_LIMITS, can, defaultBoost, newTestId, parseBoost, type AdventDoor, type Boosters, type PlanIssue, type StatKey, type UpliftResult } from "@glintfox/core";
 import { authenticate } from "../shopify.server";
+import { fetchShopTimezone } from "../lib/theme.server";
 import { loadShop, updateConfig } from "../lib/shop.server";
 import { getBilling } from "../lib/billing.server";
 import { gql } from "../lib/admin.server";
@@ -18,9 +19,10 @@ import { Mascot } from "../components/Brand";
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
   const { admin, session } = await authenticate.admin(request);
-  const [{ config }, billing, shop] = await Promise.all([
+  const [{ config }, billing, tz, shop] = await Promise.all([
     loadShop(session.shop),
     getBilling(admin),
+    fetchShopTimezone(admin),
     gql<{ shop: { currencyCode: string } }>(admin, `#graphql
       query GlintfoxCurrency { shop { currencyCode } }`).catch(() => ({ shop: { currencyCode: "USD" } })),
   ]);
@@ -30,7 +32,7 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
     plan: billing.plan,
     results: await upliftResults(session.shop, boost.uplift.id),
     numbers: await toolNumbers(session.shop),
-    tz: config.tz,
+    tz: tz ?? config.tz,
   };
 };
 

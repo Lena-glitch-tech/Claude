@@ -47,6 +47,18 @@ export async function getShopTimezone(admin: AdminGraphql): Promise<string> {
   return (await getShopLocale(admin)).tz;
 }
 
+/** The shop's IANA timezone, or null when it could not be read (keep the stored one then). */
+export async function fetchShopTimezone(admin: AdminGraphql): Promise<string | null> {
+  try {
+    const data = await gql<{ shop: { ianaTimezone: string } }>(admin, `#graphql
+      query GlintfoxShopTimezone { shop { ianaTimezone } }`);
+    return data.shop.ianaTimezone || null;
+  } catch (e) {
+    console.warn("[glintfox] timezone lookup failed", e);
+    return null;
+  }
+}
+
 /** The shop's timezone and country (its billing address): picks local Mother's and Father's Day dates. */
 export async function getShopLocale(admin: AdminGraphql): Promise<{ tz: string; country: string }> {
   try {

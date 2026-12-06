@@ -5,11 +5,11 @@ import { assertNoUserErrors, gql, type AdminGraphql } from "./admin.server";
 import { resolveBadgeItems } from "./badges.server";
 import { getBilling, type BillingInfo } from "./billing.server";
 import { syncPixel } from "./pixel.server";
-import { loadShop, saveConfig } from "./shop.server";
+import { loadShop, saveConfig, setTimezone } from "./shop.server";
 import { forgetRunningTest } from "./uplift.server";
 import { forgetStats } from "./stats.server";
 import { resolveAdventProducts } from "./advent.server";
-import { getShopLanguages } from "./theme.server";
+import { fetchShopTimezone, getShopLanguages } from "./theme.server";
 
 /** Where storefronts send booster numbers; empty without an app URL (tests, local builds). */
 export const statsEndpoint = (shop: string, appUrl = process.env.SHOPIFY_APP_URL ?? "") =>
@@ -38,8 +38,11 @@ export interface PublishResult {
  * write when nothing changed.
  */
 export async function publish(admin: AdminGraphql, shop: string, now = Date.now()): Promise<PublishResult> {
-  const { config } = await loadShop(shop);
-  const billing = await getBilling(admin, now);
+  const [{ config, timezone }, billing, tz] = await Promise.all([loadShop(shop), getBilling(admin, now), fetchShopTimezone(admin)]);
+  // Schedules, the shipping cut-off, advent days and repeating countdowns all run on shop time:
+  // take it from Shopify on every publish (merchants can change it in their settings).
+  if (tz && tz !== config.tz) config.tz = tz;
+  if (tz && tz !== timezone) await setTimezone(shop, tz);
 
   // Resolve badge rules into product handles for live packs.
   const live = new Set(livePackIds(config));

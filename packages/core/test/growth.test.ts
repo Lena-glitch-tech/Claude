@@ -7,8 +7,9 @@ describe("repeating countdowns", () => {
     expect(withRepeat(at, "daily")).toBe(`${at}/1`);
     expect(withRepeat(at, "weekly")).toBe(`${at}/7`);
     expect(withRepeat(at, "none")).toBe(at);
-    expect(repeatOf(`${at}/7`)).toEqual({ at, every: "weekly" });
-    expect(repeatOf(at)).toEqual({ at, every: "none" });
+    expect(repeatOf(`${at}/7`)).toEqual({ at, every: "weekly", tz: "" });
+    expect(repeatOf(`${at}/1/America/Argentina/Buenos_Aires`)).toEqual({ at, every: "daily", tz: "America/Argentina/Buenos_Aires" });
+    expect(repeatOf(at)).toEqual({ at, every: "none", tz: "" });
   });
 
   it("count down to the next end after now", () => {
@@ -24,9 +25,24 @@ describe("repeating countdowns", () => {
   it("keep the shop's time of day across daylight saving at publish", () => {
     // 18:00 in Berlin in October (UTC+2), published after the clocks went back (UTC+1).
     const out = anchorRepeat("2026-10-20T16:00:00.000Z/1", "Europe/Berlin", Date.parse("2026-11-10T12:00:00Z"));
-    expect(out).toBe("2026-11-10T17:00:00.000Z/1");
+    expect(out).toBe("2026-11-10T17:00:00.000Z/1/Europe/Berlin");
     expect(anchorRepeat("2027-01-01T00:00:00.000Z/1", "UTC", Date.parse("2026-12-01T00:00:00Z"))).toBe("2027-01-01T00:00:00.000Z/1"); // still ahead
+    expect(anchorRepeat("2027-01-01T00:00:00.000Z/7", "Asia/Tokyo", Date.parse("2026-12-01T00:00:00Z"))).toBe("2027-01-01T00:00:00.000Z/7/Asia/Tokyo");
     expect(anchorRepeat("2026-01-01T00:00:00.000Z", "UTC", Date.parse("2026-12-01T00:00:00Z"))).toBe("2026-01-01T00:00:00.000Z"); // one-off untouched
+  });
+
+  it("keep the shop's time of day across daylight saving on the storefront, without a republish", () => {
+    // Published in September: every day at 18:00 Berlin (16:00 UTC in summer).
+    const endsAt = anchorRepeat("2026-09-01T16:00:00.000Z/1", "Europe/Berlin", Date.parse("2026-09-10T08:00:00Z"));
+    expect(endsAt).toBe("2026-09-10T16:00:00.000Z/1/Europe/Berlin");
+    // Clocks went back on 25 October: 18:00 Berlin is now 17:00 UTC.
+    expect(new Date(nextEnd(endsAt, Date.parse("2026-11-20T09:00:00Z"))!).toISOString()).toBe("2026-11-20T17:00:00.000Z");
+    expect(new Date(nextEnd(endsAt, Date.parse("2026-11-20T17:30:00Z"))!).toISOString()).toBe("2026-11-21T17:00:00.000Z");
+    // And forward again in spring: 16:00 UTC.
+    expect(new Date(nextEnd(endsAt, Date.parse("2027-04-15T09:00:00Z"))!).toISOString()).toBe("2027-04-15T16:00:00.000Z");
+    // Weekly, and an unknown zone falls back to plain periods.
+    expect(new Date(nextEnd("2026-09-10T16:00:00.000Z/7/Europe/Berlin", Date.parse("2026-11-20T09:00:00Z"))!).toISOString()).toBe("2026-11-26T17:00:00.000Z");
+    expect(new Date(nextEnd("2026-09-10T16:00:00.000Z/1/Mars/Base", Date.parse("2026-11-20T09:00:00Z"))!).toISOString()).toBe("2026-11-20T16:00:00.000Z");
   });
 
   it("survive parsing on the storefront and anchor at publish", () => {
