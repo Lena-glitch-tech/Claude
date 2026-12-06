@@ -16,7 +16,7 @@
     "deploy": "npm run build:runtime && shopify app deploy",
     "generate:textures": "node scripts/generate-textures.mjs",
     "setup": "prisma generate && prisma migrate deploy",
-    "start": "remix-serve ./build/server/index.js",
+    "start": "node server.mjs",
     "setup:production": "prisma migrate deploy --schema prisma/postgres/schema.prisma",
     "docker-start": "npm run setup:production && npm run start",
     "db:postgres-schema": "node scripts/postgres-schema.mjs",
@@ -31,6 +31,7 @@
   "dependencies": {
     "@prisma/client": "^6.19.0",
     "@remix-run/dev": "2.17.5",
+    "@remix-run/express": "^2.17.5",
     "@remix-run/fs-routes": "2.17.5",
     "@remix-run/node": "2.17.5",
     "@remix-run/react": "2.17.5",
@@ -41,7 +42,10 @@
     "@shopify/shopify-api": "^15.1.3",
     "@shopify/shopify-app-remix": "^6.0.7",
     "@shopify/shopify-app-session-storage-prisma": "^11.0.5",
+    "compression": "^1.8.2",
+    "express": "^4.22.3",
     "isbot": "^5.1.0",
+    "morgan": "^1.12.1",
     "prisma": "^6.19.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
@@ -62,5 +66,10 @@
   },
   "engines": {
     "node": ">=20.19"
+  },
+  "overrides": {
+    "react-router": "6.30.6",
+    "react-router-dom": "6.30.6",
+    "@remix-run/router": "1.23.4"
   }
 }
