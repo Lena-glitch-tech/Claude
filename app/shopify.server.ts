@@ -9,25 +9,28 @@ export const API_VERSION = ApiVersion.October26;
 
 /**
  * Billing API plans. Pure entitlement logic lives in @glintfox/core (plans.ts);
- * these names must match core's BILLING constants.
+ * these names must match core's BILLING constants. Charges from the first price
+ * list (core's LEGACY_BILLING) are not offered any more: Shopify keeps billing
+ * them at their approved price, and core still reads them.
  */
-const seasonPass: BillingConfigOneTimePlan = {
-    amount: PRICES.seasonPass.amount,
-    currencyCode: PRICES.seasonPass.currencyCode,
-    interval: BillingInterval.OneTime,
-};
-const proMonthly: BillingConfigSubscriptionLineItemPlan = {
-    trialDays: PRICES.proMonthly.trialDays,
-    lineItems: [{ amount: PRICES.proMonthly.amount, currencyCode: PRICES.proMonthly.currencyCode, interval: BillingInterval.Every30Days }],
-};
-const proAnnual: BillingConfigSubscriptionLineItemPlan = {
-    trialDays: PRICES.proAnnual.trialDays,
-    lineItems: [{ amount: PRICES.proAnnual.amount, currencyCode: PRICES.proAnnual.currencyCode, interval: BillingInterval.Annual }],
-};
+const oneTime = (p: { amount: number; currencyCode: string }): BillingConfigOneTimePlan => ({
+  amount: p.amount,
+  currencyCode: p.currencyCode,
+  interval: BillingInterval.OneTime,
+});
+const recurring = (
+  p: { amount: number; currencyCode: string; trialDays: number },
+  interval: BillingInterval.Every30Days | BillingInterval.Annual,
+): BillingConfigSubscriptionLineItemPlan => ({
+  trialDays: p.trialDays,
+  lineItems: [{ amount: p.amount, currencyCode: p.currencyCode, interval }],
+});
 export const billingConfig = {
-  [BILLING.SEASON_PASS]: seasonPass,
-  [BILLING.PRO_MONTHLY]: proMonthly,
-  [BILLING.PRO_ANNUAL]: proAnnual,
+  [BILLING.HOLIDAY_PASS]: oneTime(PRICES.holidayPass),
+  [BILLING.DECOR_MONTHLY]: recurring(PRICES.decorMonthly, BillingInterval.Every30Days),
+  [BILLING.DECOR_ANNUAL]: recurring(PRICES.decorAnnual, BillingInterval.Annual),
+  [BILLING.GROWTH_MONTHLY]: recurring(PRICES.growthMonthly, BillingInterval.Every30Days),
+  [BILLING.GROWTH_ANNUAL]: recurring(PRICES.growthAnnual, BillingInterval.Annual),
 };
 
 const shopify = shopifyApp({

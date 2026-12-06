@@ -54,7 +54,7 @@ describe("repeating countdowns", () => {
     cfg.tz = "UTC";
     expect(parseConfig(JSON.parse(JSON.stringify(cfg))).packs[0].elements.ribbon.endsAt).toBe("2026-12-01T17:00:00.000Z/1");
     expect(parseConfig({ ...cfg, packs: [{ ...pack, elements: { ...pack.elements, ribbon: { ...pack.elements.ribbon, endsAt: "2026-12-01T17:00:00Z/3" } } }] }).packs[0].elements.ribbon.endsAt).toBe("");
-    const out = compileForStorefront(cfg, { plan: "pro", planExpiresAt: 0, now: Date.parse("2026-12-05T18:00:00Z") });
+    const out = compileForStorefront(cfg, { plan: "growth", planExpiresAt: 0, now: Date.parse("2026-12-05T18:00:00Z") });
     expect(out.packs[0].elements.ribbon.endsAt).toBe("2026-12-06T17:00:00.000Z/1");
   });
 });
@@ -81,7 +81,7 @@ describe("shipping cut-off", () => {
     const cfg = defaultConfig();
     cfg.boost = parseBoost({ cutoff: { on: true }, stats: true });
     expect(enforcePlan(cfg, "free").boost).toMatchObject({ cutoff: { on: false }, stats: false });
-    expect(enforcePlan(cfg, "season").boost).toMatchObject({ cutoff: { on: true }, stats: true });
+    expect(enforcePlan(cfg, "growth").boost).toMatchObject({ cutoff: { on: true }, stats: true });
   });
 });
 
@@ -118,18 +118,18 @@ describe("booster numbers in the snapshot", () => {
     const url = "https://app.example/api/stats?s=a.myshopify.com";
     const cfg = base();
     cfg.boost = parseBoost({ freeShip: { on: true } });
-    expect(compileForStorefront(cfg, { plan: "season", planExpiresAt: now + 864e5, now, statsUrl: url }).boost?.ep).toBe(url);
+    expect(compileForStorefront(cfg, { plan: "growth", planExpiresAt: now + 864e5, now, statsUrl: url }).boost?.ep).toBe(url);
     cfg.boost = parseBoost({ freeShip: { on: true }, stats: false });
-    expect(compileForStorefront(cfg, { plan: "season", planExpiresAt: now + 864e5, now, statsUrl: url }).boost?.ep).toBeUndefined();
+    expect(compileForStorefront(cfg, { plan: "growth", planExpiresAt: now + 864e5, now, statsUrl: url }).boost?.ep).toBeUndefined();
     // Nothing shows and no ribbon: no booster chunk at all.
     cfg.boost = parseBoost({});
-    expect(compileForStorefront(cfg, { plan: "season", planExpiresAt: now + 864e5, now, statsUrl: url }).boost).toBeUndefined();
+    expect(compileForStorefront(cfg, { plan: "growth", planExpiresAt: now + 864e5, now, statsUrl: url }).boost).toBeUndefined();
     // A promo bar alone is worth counting.
     cfg.packs[0].elements.ribbon.on = true;
-    expect(compileForStorefront(cfg, { plan: "season", planExpiresAt: now + 864e5, now, statsUrl: url }).boost?.ep).toBe(url);
+    expect(compileForStorefront(cfg, { plan: "growth", planExpiresAt: now + 864e5, now, statsUrl: url }).boost?.ep).toBe(url);
     // A merchant cannot point it elsewhere through the draft.
     cfg.boost = { ...parseBoost({ freeShip: { on: true } }), ep: "https://evil.example/x" };
-    expect(compileForStorefront(cfg, { plan: "season", planExpiresAt: now + 864e5, now }).boost?.ep).toBeUndefined();
+    expect(compileForStorefront(cfg, { plan: "growth", planExpiresAt: now + 864e5, now }).boost?.ep).toBeUndefined();
   });
 });
 

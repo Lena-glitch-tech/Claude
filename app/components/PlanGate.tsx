@@ -2,12 +2,12 @@ import { Badge, Banner } from "@shopify/polaris";
 import type { PackElements, PlanId, PlanIssue, Style } from "@glintfox/core";
 import { useI18n, type MsgKey } from "../i18n";
 
-const PLAN_KEYS: Record<PlanId, MsgKey> = { free: "plans.free", season: "plans.season", pro: "plans.pro" };
+export const PLAN_KEYS: Record<PlanId, MsgKey> = { free: "plans.free", holiday: "plans.holiday", decor: "plans.decor", growth: "plans.growth" };
 
 export function PlanBadge({ plan, daysLeft }: { plan: PlanId; daysLeft?: number | null }) {
   const { t } = useI18n();
-  if (plan === "pro") return <Badge tone="success">{t("plans.pro")}</Badge>;
-  if (plan === "season") return <Badge tone="info">{daysLeft != null ? t("plans.badgeSeasonLeft", { days: daysLeft }) : t("plans.badgeSeason")}</Badge>;
+  if (plan === "holiday") return <Badge tone="info">{daysLeft != null ? t("plans.badgeHolidayLeft", { days: daysLeft }) : t("plans.holiday")}</Badge>;
+  if (plan !== "free") return <Badge tone="success">{t(PLAN_KEYS[plan])}</Badge>;
   return <Badge>{t("plans.free")}</Badge>;
 }
 

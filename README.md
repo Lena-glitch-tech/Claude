@@ -19,7 +19,7 @@ corners, frames, ribbons and the merchant's own images. The numbers come from
   Autumn, Sale (Black Friday, Cyber Monday, Boxing Day, January sales…) and
   more celebrations (Lunar New Year, Ramadan & Eid, Diwali). That is 29
   occasions in all. Mother's and Father's Day follow the store's country, for
-  example March in the UK or March 19 in Spain and Italy, and Pro stores can
+  example March in the UK or March 19 in Spain and Italy, and Growth stores can
   add one entry per market.
 * **Styles:** Funny / Cartoon (googly faces and puns), Doodle, Classic, Minimal,
   Cute / Kawaii, Watercolor, Retro, Pixel Art, Flat, Luxe (gold foil, dark
@@ -32,7 +32,7 @@ uninstalling, removes every decoration at once.
   weekly) and copyable discount code (in a lazy promo chunk), product badges, an optional cursor trail and opt-in synthesized
   chimes. The core runtime is **under 16 KB gzipped** and loads on idle. It adds
   zero layout shift and never sits over the cart, nav or add-to-cart.
-* **Boosters** (Season Pass and Pro), in a lazy 8 KB chunk:
+* **Boosters** (Growth plan), in a lazy 8 KB chunk:
   * free-shipping lights that fill up as the cart nears the threshold, then
     towards an optional second goal (a free gift or discount the merchant set up)
   * shipping cut-off: "Order within 2h 13m to ship today", with shipping days
@@ -45,7 +45,7 @@ uninstalling, removes every decoration at once.
   * booster numbers: per tool, how many visits saw it and what share used it
     (promo bar views and code copies, door opens, gifts caught, goals reached);
     consent-gated, daily totals only
-  * decoration impact test (Pro): consent-gated A/B test with a web pixel that
+  * decoration impact test (Growth): consent-gated A/B test with a web pixel that
     stores only daily totals: add-to-cart rate, orders per visit and revenue per
     visit, with significance checks in the admin
 * **Legal and privacy**: privacy policy, terms, DPA, subprocessors, storage
@@ -75,8 +75,11 @@ uninstalling, removes every decoration at once.
   | Plan | Price | What you get |
   |---|---|---|
   | Free | $0 | 1 pack, Flat, Doodle and Minimal styles, particles, header and corners |
-  | Season Pass | $9.99 one-time | 60 days of everything incl. boosters; passes stack |
-  | Pro | $4.99/month or $39/year | Everything all year, plus geo-targeting and the impact test; 7-day trial |
+  | Holiday Pass | $14.99 one-time | 120 days of every style and element, scheduling and uploads; passes stack |
+  | Decor | $5.99/month or $49/year | The same all year; 7-day trial |
+  | Growth | $19.99/month or $199/year | Decor plus boosters, the impact test and per-country decorations; 7-day trial |
+
+  Earlier Season Pass and Pro charges keep working at their old price (Pro gets Growth).
 
 * **Landing page** at `/` (visitors without `?shop=`; merchants still go straight to the admin): one scroll
   is one year. A string of lights is hung down the page as you scroll, the mascot carries its end,

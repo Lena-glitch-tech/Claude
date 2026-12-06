@@ -1,17 +1,51 @@
 import { type GlintfoxConfig, type PackElements, type PlanId, type Style } from "../types";
 
-/** Billing plan names as registered with the Shopify Billing API. */
+/** Billing plan names as registered with the Shopify Billing API (what a merchant can buy now). */
 export const BILLING = {
+  HOLIDAY_PASS: "Holiday Pass",
+  DECOR_MONTHLY: "Decor Monthly",
+  DECOR_ANNUAL: "Decor Annual",
+  GROWTH_MONTHLY: "Growth Monthly",
+  GROWTH_ANNUAL: "Growth Annual",
+} as const;
+
+/**
+ * Charges from the first price list, no longer sold. Shopify keeps billing an
+ * existing subscription at the price it was approved at, so these merchants
+ * keep their price; they get the plan named here.
+ */
+export const LEGACY_BILLING = {
   SEASON_PASS: "Season Pass",
   PRO_MONTHLY: "Pro Monthly",
   PRO_ANNUAL: "Pro Annual",
 } as const;
 
 export const PRICES = {
-  seasonPass: { amount: 9.99, currencyCode: "USD", days: 60 },
-  proMonthly: { amount: 4.99, currencyCode: "USD", trialDays: 7 },
-  proAnnual: { amount: 39, currencyCode: "USD", trialDays: 7 },
+  holidayPass: { amount: 14.99, currencyCode: "USD", days: 120 },
+  decorMonthly: { amount: 5.99, currencyCode: "USD", trialDays: 7 },
+  decorAnnual: { amount: 49, currencyCode: "USD", trialDays: 7 },
+  growthMonthly: { amount: 19.99, currencyCode: "USD", trialDays: 7 },
+  growthAnnual: { amount: 199, currencyCode: "USD", trialDays: 7 },
 } as const;
+
+/** One-time passes: how many days each adds. */
+export const PASS_DAYS: Record<string, number> = {
+  [BILLING.HOLIDAY_PASS]: PRICES.holidayPass.days,
+  [LEGACY_BILLING.SEASON_PASS]: 60,
+};
+
+/** Subscriptions and the plan each gives. */
+export const SUBSCRIPTION_PLANS: Record<string, PlanId> = {
+  [BILLING.DECOR_MONTHLY]: "decor",
+  [BILLING.DECOR_ANNUAL]: "decor",
+  [BILLING.GROWTH_MONTHLY]: "growth",
+  [BILLING.GROWTH_ANNUAL]: "growth",
+  [LEGACY_BILLING.PRO_MONTHLY]: "growth",
+  [LEGACY_BILLING.PRO_ANNUAL]: "growth",
+};
+
+/** Percent saved by paying yearly, rounded (Decor 32, Growth 17). */
+export const yearlySaving = (monthly: number, annual: number) => Math.round((1 - annual / (monthly * 12)) * 100);
 
 export type ElementKey = keyof PackElements;
 
@@ -49,9 +83,9 @@ export const PLANS: Record<PlanId, Entitlements> = {
     boosters: false,
     uplift: false,
   },
-  season: {
-    id: "season",
-    label: "Season Pass",
+  holiday: {
+    id: "holiday",
+    label: "Holiday Pass",
     styles: null,
     maxLivePacks: 10,
     elements: ALL_ELEMENTS,
@@ -59,12 +93,25 @@ export const PLANS: Record<PlanId, Entitlements> = {
     geo: false,
     uploads: true,
     hidePoweredBy: true,
-    boosters: true,
+    boosters: false,
     uplift: false,
   },
-  pro: {
-    id: "pro",
-    label: "Pro",
+  decor: {
+    id: "decor",
+    label: "Decor",
+    styles: null,
+    maxLivePacks: 25,
+    elements: ALL_ELEMENTS,
+    scheduling: true,
+    geo: false,
+    uploads: true,
+    hidePoweredBy: true,
+    boosters: false,
+    uplift: false,
+  },
+  growth: {
+    id: "growth",
+    label: "Growth",
     styles: null,
     maxLivePacks: 50,
     elements: ALL_ELEMENTS,
@@ -90,7 +137,7 @@ export const can = {
   uplift: (plan: PlanId) => PLANS[plan].uplift,
 };
 
-/** The plan the storefront should apply right now (season pass expiry is enforced client-side too). */
+/** The plan the storefront should apply right now (Holiday Pass expiry is enforced client-side too). */
 export function planAt(config: Pick<GlintfoxConfig, "plan" | "planExpiresAt">, now: number): PlanId {
   if (config.plan !== "free" && config.planExpiresAt > 0 && now >= config.planExpiresAt) return "free";
   return config.plan;
@@ -106,7 +153,7 @@ export function livePackIds(config: Pick<GlintfoxConfig, "activePackId" | "sched
 
 /**
  * Returns a copy of `config` downgraded to what `plan` allows. Used when
- * publishing, and by the storefront when a season pass has expired, so
+ * publishing, and by the storefront when a Holiday Pass has expired, so
  * decorations degrade gracefully instead of disappearing or staying paid.
  */
 export function enforcePlan(config: GlintfoxConfig, plan: PlanId): GlintfoxConfig {
@@ -188,17 +235,17 @@ export function planViolations(config: GlintfoxConfig, plan: PlanId): string[] {
       case "packs":
         return `${PLANS[v.plan as PlanId].label} allows ${v.max} live pack${v.max === 1 ? "" : "s"} (you have ${v.count}).`;
       case "schedule":
-        return "Scheduling needs the Season Pass or Pro.";
+        return "Scheduling needs a paid plan.";
       case "geo":
-        return "Geo-targeting needs Pro.";
+        return "Geo-targeting needs Growth.";
       case "style":
         return `The ${v.style} style in “${v.pack}” needs a paid plan.`;
       case "element":
         return `The ${v.element} element in “${v.pack}” needs a paid plan.`;
       case "boosters":
-        return "Boosters need the Season Pass or Pro.";
+        return "Boosters need Growth.";
       case "uplift":
-        return "The decoration impact test needs Pro.";
+        return "The decoration impact test needs Growth.";
       default:
         return `Custom images in “${v.pack}” need a paid plan.`;
     }

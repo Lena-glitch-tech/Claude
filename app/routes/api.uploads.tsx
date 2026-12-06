@@ -27,7 +27,7 @@ const ALLOWED = /^image\/(png|webp|gif|svg\+xml|jpeg)$/;
 export const action = async ({ request }: ActionFunctionArgs) => {
   const { admin, session } = await authenticate.admin(request);
   const billing = await getBilling(admin);
-  if (!can.upload(billing.plan)) return Response.json({ error: "Custom images need the Season Pass or Pro." }, { status: 402 });
+  if (!can.upload(billing.plan)) return Response.json({ error: "Custom images need a paid plan." }, { status: 402 });
   const body = await request.json();
 
   if (body.step === "stage") {

@@ -166,7 +166,7 @@ describe("compileForStorefront", () => {
     ];
     cfg.packs[0].elements.badges.rule = { mode: "tag", value: "holiday" };
     cfg.packs[0].elements.badges.items = { "red-scarf": "-30%" };
-    const out = compileForStorefront(cfg, { plan: "pro", planExpiresAt: 0, now });
+    const out = compileForStorefront(cfg, { plan: "growth", planExpiresAt: 0, now });
     expect(out.schedule.map((e) => e.id)).toEqual(["next"]);
     expect(out.packs.map((p) => p.id).sort()).toEqual(["christmas-luxe", "halloween-doodle"]);
     expect(out.packs[0].elements.badges.rule.value).toBe("");
@@ -189,13 +189,13 @@ describe("compileForStorefront", () => {
     const items: Record<string, string> = {};
     for (let i = 0; i < 250; i++) items[`product-handle-that-is-rather-long-${i}-${"x".repeat(180)}`] = "Holiday Pick";
     cfg.packs[0].elements.badges.items = items;
-    const out = compileForStorefront(cfg, { plan: "pro", planExpiresAt: 0, now });
+    const out = compileForStorefront(cfg, { plan: "growth", planExpiresAt: 0, now });
     expect(new TextEncoder().encode(JSON.stringify(out)).length).toBeLessThanOrEqual(MAX_SNAPSHOT_BYTES);
     expect(Object.keys(out.packs[0].elements.badges.items).length).toBeGreaterThan(0);
   });
 
   it("output re-parses to itself (storefront sees exactly what was published)", () => {
-    const out = compileForStorefront(sample(), { plan: "season", planExpiresAt: now + 864e5, now });
+    const out = compileForStorefront(sample(), { plan: "holiday", planExpiresAt: now + 864e5, now });
     const json = JSON.parse(JSON.stringify(out));
     // The storefront core parses everything except boosters and southern patches,
     // which the booster chunk and storefront read from the raw snapshot.
@@ -204,9 +204,18 @@ describe("compileForStorefront", () => {
     expect(boost).toBeUndefined(); // nothing on → not published
     const cfg = sample();
     cfg.boost = { ...parseBoost({}), freeShip: { on: true, threshold: 40, gift: 0, giftText: "" } };
-    const withBoost = compileForStorefront(cfg, { plan: "season", planExpiresAt: now + 864e5, now });
+    const withBoost = compileForStorefront(cfg, { plan: "growth", planExpiresAt: now + 864e5, now });
     expect(parseBoost(JSON.parse(JSON.stringify(withBoost.boost)))).toEqual(withBoost.boost);
     expect(json.south).toEqual(south);
+  });
+});
+
+describe("plan ids", () => {
+  it("snapshots from the first price list map to today's plans", () => {
+    expect(parseConfig({ ...defaultConfig(), plan: "season" }).plan).toBe("holiday");
+    expect(parseConfig({ ...defaultConfig(), plan: "pro" }).plan).toBe("growth");
+    expect(parseConfig({ ...defaultConfig(), plan: "decor" }).plan).toBe("decor");
+    expect(parseConfig({ ...defaultConfig(), plan: "constructor" }).plan).toBe("free");
   });
 });
 

@@ -38,7 +38,7 @@ The free-shipping booster reads the cart total from the store's own `/cart.js` a
 
 The store's country and language, which Shopify knows, are used in the browser to show the right language, deadline and season. Glintfox does not determine the shopper's location itself.
 
-### 3.2 The optional decoration impact test (Pro plan)
+### 3.2 The optional decoration impact test (Growth plan)
 
 If the merchant turns on the impact test:
 

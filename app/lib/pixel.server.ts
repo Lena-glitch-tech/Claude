@@ -2,7 +2,7 @@ import { assertNoUserErrors, gql, type AdminGraphql } from "./admin.server";
 
 /**
  * The impact-test web pixel (extensions/glintfox-pixel). It exists only while a
- * Pro shop runs an impact test; otherwise it is deleted, so no pixel code runs
+ * Growth shop runs an impact test; otherwise it is deleted, so no pixel code runs
  * on the shop's storefront or checkout.
  */
 const READ = `#graphql

@@ -61,8 +61,9 @@ Use `BILLING_TEST=true` only for this pass, then remove it and redeploy.
 - [ ] Install, open the app: the home page loads inside the admin, no login screen.
 - [ ] Turn on the app embed from the in-app button; decorations appear on the storefront.
 - [ ] Garland, both top corners and the ribbon show and follow the header while scrolling.
-- [ ] Buy each plan with a test charge: Season Pass, Pro monthly, Pro yearly; then
-      downgrade to Free. Each switch works without reinstalling.
+- [ ] Buy each plan with a test charge: Holiday Pass, Decor monthly and yearly,
+      Growth monthly and yearly (also Decor → Growth and back); then downgrade to
+      Free. Each switch works without reinstalling.
 - [ ] Boosters: free-shipping lights with a second goal, the shipping cut-off showing
       the shop's own time, advent door with a product, a daily repeating countdown.
 - [ ] Impact test: start it, place a test order, and check orders show in the results
@@ -78,8 +79,9 @@ Use `BILLING_TEST=true` only for this pass, then remove it and redeploy.
    storefront with placeholder products. Shots from your own demo store with real
    products convert better; add at least one of the admin (Gallery or Boosters page).
    `scripts/listing-shots.mjs` lists each draft's alt text.
-4. ★ Pricing must match the app: Free; Season Pass $9.99 once for 60 days; Pro $4.99
-   every 30 days or $39 a year, both with a 7-day free trial.
+4. ★ Pricing must match the app: Free; Holiday Pass $14.99 once for 120 days;
+   Decor $5.99 every 30 days or $49 a year; Growth $19.99 every 30 days or $199 a
+   year. Both subscriptions have a 7-day free trial.
 5. ★ Privacy policy URL: `https://<app>.fly.dev/legal/privacy`. Support email from A.2.
 6. ★ Data and privacy answers, consistent with `/legal/privacy`:
    * Protected customer data: **not requested**. The impact-test pixel reads only the
@@ -93,8 +95,8 @@ Use `BILLING_TEST=true` only for this pass, then remove it and redeploy.
 8. ★ Testing instructions for reviewers, for example:
    > Install on any development store. On Home, "Turn it on" enables the app embed
    > in the live theme. In Gallery, choose a look and click "Use", then "Publish" on
-   > Home: the decorations show on the online store at once. Paid features (all styles, Schedule, Boosters, impact
-   > test) unlock with a test charge on the Plans page. Nothing needs a login or
+   > Home: the decorations show on the online store at once. Paid features (all styles and Schedule with any
+   > paid plan; Boosters and the impact test with Growth) unlock with a test charge on the Plans page. Nothing needs a login or
    > theme code.
 9. Demo store URL (optional): a password-free store with a live pack is the best sales page.
 

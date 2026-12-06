@@ -140,12 +140,13 @@ section{position:relative;padding:0 clamp(16px,5vw,56px)}
 .stats span{font-size:.92rem;color:var(--muted)}
 
 /* pricing */
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:2em 0 1.4em}
+.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:2em 0 1.4em}
+@media (max-width:1100px){.plans{grid-template-columns:repeat(2,1fr)}}
 .plan{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .plan ul{padding-left:1.1em;margin:0;color:var(--muted)}
 .plan li{margin:.3em 0}
 .price{font-size:2.4rem;font-weight:1000;margin:.1em 0 .5em}
-.price small{font-size:1rem;font-weight:700;color:var(--muted)}
+.price small{font-size:1rem;font-weight:700;color:var(--muted);white-space:nowrap}
 .plan-hot{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent),0 30px 80px -30px var(--accent)}
 .tag{position:absolute;top:-14px;left:24px;margin:0;background:var(--accent);color:var(--navy);font-weight:900;font-size:.8rem;padding:.25em .8em;border-radius:999px}
 

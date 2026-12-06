@@ -4,7 +4,7 @@
  * test; app/lib/billing.server.ts does the GraphQL and calls into this.
  */
 import type { PlanId } from "../types";
-import { BILLING, PRICES } from "./plans";
+import { PASS_DAYS, SUBSCRIPTION_PLANS } from "./plans";
 
 export interface SubscriptionInfo {
   name: string;
@@ -22,42 +22,45 @@ export interface OneTimePurchaseInfo {
 
 export interface BillingState {
   plan: PlanId;
-  /** Epoch ms when access ends (season pass), 0 = open-ended. */
+  /** Epoch ms when access ends (Holiday Pass), 0 = open-ended. */
   expiresAt: number;
-  source: "subscription" | "season-pass" | "none";
+  source: "subscription" | "pass" | "none";
   subscriptionName?: string;
 }
 
 const DAY = 864e5;
 
 /**
- * Season Pass windows stack: buying another pass while one is running adds
- * 60 days to the end of the current one instead of overlapping it.
+ * Pass windows stack: buying another pass while one is running adds its days
+ * to the end of the current one instead of overlapping it. Counts Holiday
+ * Passes (120 days) and the earlier Season Passes (60 days).
  */
-export function seasonPassExpiry(purchases: OneTimePurchaseInfo[], allowTest: boolean): number {
+export function passExpiry(purchases: OneTimePurchaseInfo[], allowTest: boolean): number {
   const valid = purchases
-    .filter((p) => p.name === BILLING.SEASON_PASS && p.status === "ACTIVE" && (allowTest || !p.test))
-    .map((p) => Date.parse(p.createdAt))
-    .filter((t) => Number.isFinite(t))
-    .sort((a, b) => a - b);
+    .filter((p) => PASS_DAYS[p.name] && p.status === "ACTIVE" && (allowTest || !p.test))
+    .map((p) => ({ t: Date.parse(p.createdAt), days: PASS_DAYS[p.name] }))
+    .filter((p) => Number.isFinite(p.t))
+    .sort((a, b) => a.t - b.t);
   let expiry = 0;
-  for (const t of valid) expiry = Math.max(expiry, t) + PRICES.seasonPass.days * DAY;
+  for (const p of valid) expiry = Math.max(expiry, p.t) + p.days * DAY;
   return expiry;
 }
+
+const RANK: Record<PlanId, number> = { free: 0, holiday: 1, decor: 2, growth: 3 };
 
 export function computeBillingState(
   input: { subscriptions: SubscriptionInfo[]; oneTimePurchases: OneTimePurchaseInfo[] },
   now: number,
   allowTest = false,
 ): BillingState {
-  const proNames: string[] = [BILLING.PRO_MONTHLY, BILLING.PRO_ANNUAL];
-  const sub = input.subscriptions.find(
-    (s) => proNames.includes(s.name) && s.status === "ACTIVE" && (allowTest || !s.test),
-  );
-  if (sub) return { plan: "pro", expiresAt: 0, source: "subscription", subscriptionName: sub.name };
+  // Shopify allows one active subscription per app; if two ever show (mid-switch), the higher plan wins.
+  const sub = input.subscriptions
+    .filter((s) => SUBSCRIPTION_PLANS[s.name] && s.status === "ACTIVE" && (allowTest || !s.test))
+    .sort((a, b) => RANK[SUBSCRIPTION_PLANS[b.name]] - RANK[SUBSCRIPTION_PLANS[a.name]])[0];
+  if (sub) return { plan: SUBSCRIPTION_PLANS[sub.name], expiresAt: 0, source: "subscription", subscriptionName: sub.name };
 
-  const expiry = seasonPassExpiry(input.oneTimePurchases, allowTest);
-  if (expiry > now) return { plan: "season", expiresAt: expiry, source: "season-pass" };
+  const expiry = passExpiry(input.oneTimePurchases, allowTest);
+  if (expiry > now) return { plan: "holiday", expiresAt: expiry, source: "pass" };
 
   return { plan: "free", expiresAt: 0, source: "none" };
 }

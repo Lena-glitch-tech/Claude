@@ -83,7 +83,7 @@ export async function publish(admin: AdminGraphql, shop: string, now = Date.now(
     await prisma.shop.update({ where: { shop }, data: { publishedAt: new Date(now), publishedHash: hash } });
   }
 
-  // The impact-test pixel runs only while a Pro shop's test is on.
+  // The impact-test pixel runs only while a Growth shop's test is on.
   let pixel: PublishResult["pixel"];
   try {
     pixel = await syncPixel(admin, can.uplift(billing.plan) && !!draft.enabled && !!draft.boost?.uplift.on && !!draft.boost.uplift.id);

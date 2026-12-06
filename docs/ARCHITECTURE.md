@@ -27,8 +27,8 @@ Admin (Remix + Polaris)  ──publish──▶  AppInstallation app-data metafi
   shopper's clock with the merchant's timezone (or the shopper's own clock for
   "local" entries such as New Year at midnight).
 * **Geo-targeting** uses `localization.country.iso_code` from Liquid.
-* **Plan expiry is enforced on both sides.** A Season Pass is a one-time
-  charge that Shopify never expires, so the app tracks its 60 days. The
+* **Plan expiry is enforced on both sides.** A Holiday Pass is a one-time
+  charge that Shopify never expires, so the app tracks its 120 days. The
   snapshot carries `planExpiresAt`; after it, the runtime applies
   `enforcePlan(cfg, "free")` itself, so expiry needs no cron job.
 
@@ -155,9 +155,15 @@ European languages).
 
 | Plan | Charge | Includes |
 | --- | --- | --- |
-| Free | n/a | 1 live pack; Flat and Doodle styles; particles, header and corners; "Powered by Glintfox" |
-| Season Pass | `appPurchaseOneTimeCreate`, $9.99, 60 days (stacks) | All styles and elements, scheduling, uploads, boosters |
-| Pro | `appSubscriptionCreate`, $4.99/mo or $39/yr, 7-day trial | Everything, including geo-targeting |
+| Free | n/a | 1 live pack; Flat, Doodle and Minimal styles; particles, header and corners |
+| Holiday Pass | `appPurchaseOneTimeCreate`, $14.99, 120 days (stacks) | All styles and elements, scheduling, uploads; 10 live packs |
+| Decor | `appSubscriptionCreate`, $5.99/mo or $49/yr, 7-day trial | The same all year; 25 live packs |
+| Growth | `appSubscriptionCreate`, $19.99/mo or $199/yr, 7-day trial | Decor plus boosters, the impact test and geo-targeting; 50 live packs |
+
+Charges from the first price list (`LEGACY_BILLING`: Season Pass, Pro Monthly,
+Pro Annual) are no longer offered but still recognised: Shopify keeps billing
+a subscription at its approved price, so those merchants keep their price. Pro
+gives Growth; a Season Pass gives its 60 days as a Holiday Pass.
 
 The pure logic (`core/plans`) decides entitlements and is unit-tested. The
 server code (`app/lib/billing.server.ts`) only fetches billing state and

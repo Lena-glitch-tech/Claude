@@ -46,3 +46,19 @@ Dress your store for 29 occasions, from Christmas and Halloween to Diwali and Bl
 ## Search terms
 
 holiday decorations, christmas decorations, snow effect, halloween theme, seasonal banner, free shipping bar, countdown timer, advent calendar
+
+## Pricing (Partner Dashboard → Pricing)
+
+Must match `PRICES` in `packages/core/src/plans/plans.ts`. Prices in USD; both
+subscriptions have a 7-day free trial; the yearly price is shown as an option.
+
+| Plan | Price | Listed features |
+|---|---|---|
+| Free | Free | 1 decoration pack · Flat, Doodle and Minimal styles · Falling effects, garland and corners |
+| Holiday Pass | $14.99 one-time (120 days) | All 14 styles and every element · Scheduling · Your own images |
+| Decor | $5.99/month or $49/year | Every look, all year · Scheduling · Your own images · Up to 25 live packs |
+| Growth | $19.99/month or $199/year | Everything in Decor · Free-shipping lights, cut-off timer, advent calendar, flash-sale countdowns · Impact test · Different decorations per country |
+
+If the pricing form takes only recurring plans, list Free, Decor and Growth, and
+mention the Holiday Pass under "Additional charges": "Holiday Pass: $14.99 once
+for 120 days of all decorations, no subscription."

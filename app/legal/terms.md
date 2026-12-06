@@ -13,8 +13,11 @@ Glintfox shows seasonal decorations and optional sales features ("boosters") on 
 ## 2. Your account and plan
 
 * **Free plan:** no charge, with limited features.
-* **Season Pass:** a one-time charge for 60 days of paid features. Passes can be stacked.
-* **Pro:** a monthly or yearly subscription. It may start with a free trial.
+* **Holiday Pass:** a one-time charge for 120 days of decoration features. Passes can be stacked.
+* **Decor:** a monthly or yearly subscription for decoration features. It may start with a free trial.
+* **Growth:** a monthly or yearly subscription for decoration features plus sales features (boosters, the impact test and per-country decorations). It may start with a free trial.
+
+The features in each plan are listed on the Plans page in the app. If we change our prices, the new prices apply to new purchases; an active subscription keeps the price you approved for as long as it stays active, unless we tell you at least 30 days in advance and you approve the new price in Shopify.
 
 Shopify bills all charges on your Shopify invoice through the Shopify Billing API. Prices are shown in the app before you confirm, and taxes are added where they apply. A subscription renews until you cancel it. You can cancel by choosing another plan in Glintfox or by uninstalling the app; cancellation takes effect as Shopify's billing rules describe. Except where the law requires otherwise, or as stated in section 1, charges are not refundable. If you think a charge is wrong, contact us at {{EMAIL}} within 60 days.
 

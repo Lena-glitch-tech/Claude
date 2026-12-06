@@ -7,7 +7,7 @@ vi.mock("../../db.server", () => ({
     shop: {
       findUnique: async ({ where }: { where: { shop: string } }) =>
         where.shop === "a.myshopify.com"
-          ? { config: JSON.stringify({ v: 1, plan: "season", boost: { uplift: { on: true, id: "t1" }, currency: "EUR" } }) }
+          ? { config: JSON.stringify({ v: 1, plan: "growth", boost: { uplift: { on: true, id: "t1" }, currency: "EUR" } }) }
           : where.shop === "c.myshopify.com"
             ? { config: JSON.stringify({ v: 1, plan: "free", boost: {} }) }
             : null,

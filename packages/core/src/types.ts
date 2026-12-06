@@ -44,7 +44,7 @@ export const PAGE_TYPES = ["all", "home", "collection", "product", "cart", "page
 export type PageType = (typeof PAGE_TYPES)[number];
 
 export type PerfMode = "auto" | "saver" | "full";
-export type PlanId = "free" | "season" | "pro";
+export type PlanId = "free" | "holiday" | "decor" | "growth";
 
 /** Which devices an element shows on. */
 export interface Devices {

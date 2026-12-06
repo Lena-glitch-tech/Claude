@@ -117,9 +117,9 @@ describe("boosters", () => {
     const cfg = defaultConfig();
     cfg.boost = parseBoost({ freeShip: { on: true }, uplift: { on: true, id: "a1" } });
     expect(enforcePlan(cfg, "free").boost?.freeShip.on).toBe(false);
-    expect(enforcePlan(cfg, "season").boost?.freeShip.on).toBe(true);
-    expect(enforcePlan(cfg, "season").boost?.uplift.on).toBe(false);
-    expect(enforcePlan(cfg, "pro").boost?.uplift.on).toBe(true);
+    expect(enforcePlan(cfg, "decor").boost?.freeShip.on).toBe(false);
+    expect(enforcePlan(cfg, "decor").boost?.uplift.on).toBe(false);
+    expect(enforcePlan(cfg, "growth").boost?.uplift.on).toBe(true);
     expect(planIssues(cfg, "free").map((i) => i.k)).toEqual(expect.arrayContaining(["boosters", "uplift"]));
   });
 });

@@ -329,7 +329,8 @@ export function parseConfig(input: unknown, warnings?: string[], defaults: Parse
   return {
     v: 1,
     enabled: bool(raw.enabled, def.enabled),
-    plan: oneOf(raw.plan, ["free", "season", "pro"] as const, "free"),
+    // Snapshots published before the 2026 price list say "season" or "pro".
+    plan: oneOf(raw.plan == "season" ? "holiday" : raw.plan == "pro" ? "growth" : raw.plan, ["free", "holiday", "decor", "growth"] as const, "free"),
     planExpiresAt: num(raw.planExpiresAt, 0, Number.MAX_SAFE_INTEGER, 0),
     poweredBy: bool(raw.poweredBy, false),
     perf: oneOf(raw.perf, ["auto", "saver", "full"] as const, "auto"),
