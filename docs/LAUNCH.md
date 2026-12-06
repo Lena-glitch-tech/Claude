@@ -10,7 +10,7 @@ Last full check: 6 December 2026, branch `claude/festoon-shopify-app-plan-2rb3ll
 | Storefront end-to-end tests | 68 pass, desktop and mobile (`npm run test:e2e`) |
 | Real-theme check | 54 of 54 checks pass on Shopify's free themes (`npm run compat`) |
 | Storefront bundle budgets | all 47 within budget (`npm run size`); core 14.7 KB gzip of 16 |
-| Storefront speed | Lighthouse before/after in `reports/lighthouse.md` (Shopify allows at most 10 points lost) |
+| Storefront speed | Lighthouse mobile, before/after: every scenario scores 100, 0 points lost, layout shift 0, including every booster at once (`reports/lighthouse.md`; Shopify allows at most 10 points lost) |
 | Type check and production build | pass |
 | Production image | `Dockerfile` built and booted on Node 24 against PostgreSQL 16: migrations applied, pages served, runs as a non-root user |
 | Database | PostgreSQL schema and migrations (`prisma/postgres/`), tested with 60 concurrent counter writes; SQLite for development |

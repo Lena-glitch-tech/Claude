@@ -4,14 +4,14 @@ Local Dawn-like fixture (tests/fixtures), served by scripts/fixture-server.mjs �
 
 | Scenario | Score | Δ | FCP | LCP | TBT | CLS |
 |---|---:|---:|---:|---:|---:|---:|
-| baseline: no Glintfox | 100 | — | 1297 ms | 1368 ms | 0 ms | 0.000 |
-| Christmas · Luxe · all elements | 100 | 0 | 1306 ms | 1371 ms | 28 ms | 0.000 |
-| Christmas · Classic · all elements | 100 | 0 | 1298 ms | 1366 ms | 12 ms | 0.000 |
-| Christmas · Flat · particles+header+corners | 100 | 0 | 1309 ms | 1387 ms | 28 ms | 0.000 |
-| Christmas · Kawaii · all elements + every booster | 99 | -1 | 1296 ms | 1374 ms | 50 ms | 0.046 |
-| Halloween · Cartoon · bats + ribbon (daily countdown) | 100 | 0 | 1287 ms | 1384 ms | 16 ms | 0.000 |
-| Black Friday · Retro · ribbon+badges | 100 | 0 | 1313 ms | 1376 ms | 30 ms | 0.000 |
-| Product page · Christmas · Luxe | 100 | 0 | 1288 ms | 1288 ms | 29 ms | 0.000 |
-| baseline: /dawn-product.html | 100 | — | 1298 ms | 1298 ms | 0 ms | 0.000 |
+| baseline: no Glintfox | 100 | — | 1327 ms | 1421 ms | 0 ms | 0.000 |
+| Christmas · Luxe · all elements | 100 | 0 | 1337 ms | 1418 ms | 38 ms | 0.000 |
+| Christmas · Classic · all elements | 100 | 0 | 1325 ms | 1424 ms | 35 ms | 0.000 |
+| Christmas · Flat · particles+header+corners | 100 | 0 | 1330 ms | 1422 ms | 42 ms | 0.000 |
+| Christmas · Kawaii · all elements + every booster | 100 | 0 | 1311 ms | 1385 ms | 65 ms | 0.000 |
+| Halloween · Cartoon · bats + ribbon (daily countdown) | 100 | 0 | 1297 ms | 1361 ms | 30 ms | 0.000 |
+| Black Friday · Retro · ribbon+badges | 100 | 0 | 1322 ms | 1390 ms | 21 ms | 0.000 |
+| Product page · Christmas · Luxe | 100 | 0 | 1304 ms | 1304 ms | 38 ms | 0.000 |
+| baseline: /dawn-product.html | 100 | — | 1288 ms | 1288 ms | 0 ms | 0.000 |
 
-Budget: at most 2 points lost. Worst: -1. ✅ within budget
+Budget: at most 2 points lost. Worst: 0. ✅ within budget
