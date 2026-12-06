@@ -217,7 +217,8 @@ export function mountBoost(o: BoostOpts): { destroy(): void } | null {
   const dock = doc.createElement("div");
   dock.className = "gf-dock gf-root";
   dock.style.setProperty("--gf-lit", lit);
-  doc.body.appendChild(dock);
+  /** First results the dock waits for before it appears (the cart total). */
+  const waits: Promise<unknown>[] = [];
 
   const pill = (cls = "", tag: "div" | "button" = "div") => {
     const n = doc.createElement(tag);
@@ -404,7 +405,7 @@ export function mountBoost(o: BoostOpts): { destroy(): void } | null {
         n.hidden = true;
       }
     };
-    refresh();
+    waits.push(refresh());
     // Themes add to cart in many ways; Resource Timing sees all of them without patching fetch.
     let timer: ReturnType<typeof setTimeout> | undefined;
     const po =
@@ -617,9 +618,17 @@ export function mountBoost(o: BoostOpts): { destroy(): void } | null {
     }
   }
 
-  place();
+  // The dock appears in one piece once the cart total is known (at most 3 s later), so a
+  // pill filling in late never moves the others: on a slow phone that was layout shift.
+  let gone = false;
+  Promise.race([Promise.all(waits), new Promise((r) => setTimeout(r, 3000))]).then(() => {
+    if (gone) return;
+    doc.body.appendChild(dock);
+    place();
+  });
   return {
     destroy() {
+      gone = true;
       cleanups.forEach((f) => f());
       dock.remove();
     },

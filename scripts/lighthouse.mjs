@@ -44,6 +44,8 @@ const scenarios = REAL
       { name: "Christmas · Luxe · all elements", url: `http://localhost:${PORT}/dawn-index.html?pack=christmas-luxe&els=${ALL}` },
       { name: "Christmas · Classic · all elements", url: `http://localhost:${PORT}/dawn-index.html?pack=christmas-classic&els=${ALL}` },
       { name: "Christmas · Flat · particles+header+corners", url: `http://localhost:${PORT}/dawn-index.html?pack=christmas-flat&els=particles,header,corners` },
+      { name: "Christmas · Kawaii · all elements + every booster", url: `http://localhost:${PORT}/dawn-index.html?pack=christmas-kawaii&els=${ALL}&boost=ship,gift,cutoff,advent,deadline,catch,stats&cart=6000` },
+      { name: "Halloween · Cartoon · bats + ribbon (daily countdown)", url: `http://localhost:${PORT}/dawn-index.html?pack=halloween-cartoon&els=particles,header,corners,ribbon&repeat=1` },
       { name: "Black Friday · Retro · ribbon+badges", url: `http://localhost:${PORT}/dawn-index.html?pack=black-friday-retro&els=ribbon,badges,particles` },
       { name: "Product page · Christmas · Luxe", url: `http://localhost:${PORT}/dawn-product.html?pack=christmas-luxe&els=${ALL}`, compareTo: `http://localhost:${PORT}/dawn-product.html` },
     ];
