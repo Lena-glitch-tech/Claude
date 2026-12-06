@@ -13,9 +13,11 @@ Glintfox shows seasonal decorations and optional sales features ("boosters") on 
 ## 2. Your account and plan
 
 * **Free plan:** no charge, with limited features.
-* **Holiday Pass:** a one-time charge for 120 days of decoration features. Passes can be stacked.
+* **Holiday Pass:** a one-time charge for 120 days of decoration features. It does not renew. Passes can be stacked.
 * **Decor:** a monthly or yearly subscription for decoration features. It may start with a free trial.
 * **Growth:** a monthly or yearly subscription for decoration features plus sales features (boosters, the impact test and per-country decorations). It may start with a free trial.
+
+A free trial turns into the paid subscription automatically at its end unless you cancel during the trial. Shopify shows the trial length and the price before you approve.
 
 The features in each plan are listed on the Plans page in the app. If we change our prices, the new prices apply to new purchases; an active subscription keeps the price you approved for as long as it stays active, unless we tell you at least 30 days in advance and you approve the new price in Shopify.
 
@@ -57,7 +59,7 @@ We aim for Glintfox to be available at all times but do not guarantee it. Glintf
 
 ## 6. Disclaimers
 
-To the extent the law allows, Glintfox is provided "as is" and "as available". We make no warranty that it will meet a particular business result.
+To the extent the law allows, Glintfox is provided "as is" and "as available". **We disclaim all implied warranties, including merchantability, fitness for a particular purpose and non-infringement.** We make no warranty that it will meet a particular business result.
 
 * **Impact test results** are statistical estimates. They are not a guarantee of future sales.
 * **Our guides** and the messages in the app are not legal advice.
@@ -67,7 +69,9 @@ To the extent the law allows, Glintfox is provided "as is" and "as available". W
 To the extent the law allows:
 
 * Neither party is liable for indirect or consequential losses, or for loss of profit, revenue, goodwill or data.
-* Each party's total liability under these terms is limited to the amounts you paid us in the 12 months before the claim.
+* Each party's total liability under these terms is limited to the greater of the amounts you paid us in the 12 months before the claim and USD 100.
+
+These limits do not apply to your obligations under section 8 (Indemnity) or to amounts you owe for Glintfox.
 
 Nothing in these terms limits liability for:
 
@@ -80,24 +84,30 @@ Nothing in these terms limits liability for:
 
 You will defend and indemnify us against claims by third parties, including shoppers and authorities, that arise from your promotions, your content, or your breach of section 3.
 
-## 9. Term and termination
+## 9. Events outside our control
 
-These terms apply while Glintfox is installed on your store. You can stop at any time by uninstalling it, which removes every decoration from your storefront at once. We can end them with 30 days' notice, or immediately if you seriously breach them. After uninstall, Shopify asks us to delete your store's data and we do so (see the [Privacy policy](/legal/privacy)).
+Neither party is responsible for a delay or failure caused by events beyond its reasonable control, such as an outage at Shopify, our hosting provider or the internet, natural disasters, war, strikes or government action. This does not excuse paying for Glintfox.
 
-The following sections survive the end of these terms: 4 (feedback), 6, 7, 8, 10 and 11.
+## 10. Term and termination
 
-## 10. Governing law and disputes
+These terms apply while Glintfox is installed on your store. You can stop at any time by uninstalling it, which removes every decoration from your storefront at once. We can end them with 30 days' notice, or immediately if you seriously breach them. If we end them with notice while you have a prepaid yearly subscription or a Holiday Pass running, we refund the unused part. After uninstall, Shopify asks us to delete your store's data and we do so (see the [Privacy policy](/legal/privacy)).
+
+The following sections survive the end of these terms: 4 (feedback), 6, 7, 8, 11 and 12.
+
+## 11. Governing law and disputes
 
 These terms are governed by the laws of {{GOVERNING_LAW}}, without regard to conflict-of-law rules. The courts of {{COURTS}} have exclusive jurisdiction, except that either party may seek urgent injunctive relief anywhere. Mandatory rules that protect you under the law of your own country are not affected.
 
-## 11. General
+## 12. General
+
+* **Notices:** we send notices to the contact email registered for your store in Shopify, and important ones also appear in the app. You can send notices to {{EMAIL}}.
 
 * **Changes to these terms:** we will post changes here. If a change is significant, we will give at least 30 days' notice in the app; using Glintfox after that means you accept it.
 * **Transfers:** you may not transfer these terms without our consent. We may transfer them as part of a sale or reorganisation of our business.
 * **Invalid terms:** if a term is invalid, the rest remains in force.
 * **No waiver:** not enforcing a term is not a waiver of it.
 * **Entire agreement:** these terms are the entire agreement about Glintfox.
-* **Language:** if they are translated, the English version governs.
+* **Language:** if they are translated, the English version governs to the extent the law allows.
 
 ## Contact
 

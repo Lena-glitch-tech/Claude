@@ -84,8 +84,12 @@ Use `BILLING_TEST=true` only for this pass, then remove it and redeploy.
    year. Both subscriptions have a 7-day free trial.
 5. ★ Privacy policy URL: `https://<app>.fly.dev/legal/privacy`. Support email from A.2.
 6. ★ Data and privacy answers, consistent with `/legal/privacy`:
-   * Protected customer data: **not requested**. The impact-test pixel reads only the
-     order total and currency of a completed checkout, never names, emails or addresses.
+   * Protected customer data: Shopify counts "total order value" as protected customer
+     data, and the impact-test pixel reads it from completed checkouts. Check Partner
+     Dashboard → API access → Protected customer data. If it asks, request **level 1
+     only** (no name, email, phone or address fields), reason: "aggregate A/B
+     measurement of revenue per visit; only daily totals are stored, no identifiers".
+     The pixel never reads names, emails or addresses.
    * The app stores shop settings, daily aggregate counts and billing events; no
      shopper personal data.
 7. ★ Demo screencast (required): about 2 minutes, English or subtitled. Suggested order:

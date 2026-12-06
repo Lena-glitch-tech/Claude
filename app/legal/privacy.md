@@ -21,10 +21,11 @@ Glintfox adds seasonal decorations and optional sales features ("boosters") to S
 | Images you upload | You | To use them in your decorations. The files are stored in your own Shopify Files; we keep only their addresses | Contract | As above |
 | Public storefront pages, fetched when you open the placement editor | Your public storefront | To show a live preview. They are not stored | Contract | Not stored |
 | A preference cookie `glintfox_lang` in the admin | You, when you pick an admin language | To remember your language | Legitimate interest (Art. 6(1)(f)); strictly necessary for a function you asked for | 1 year |
-| Server logs (time, path, status, IP address) | Your browser and Shopify's servers | Security, abuse prevention and fixing errors | Legitimate interest | {{LOG_RETENTION}} |
+| Server logs (time, path, status and, in our hosting provider's access logs, IP address) | Your browser and Shopify's servers | Security, abuse prevention and fixing errors | Legitimate interest | {{LOG_RETENTION}} |
 | Emails you send us | You | To answer you | Legitimate interest / contract | Up to 2 years after the conversation ends |
+| Your store's contact email, as registered with Shopify | Shopify, only when we need it | To send you notices we must give (for example a data breach notice or a change to these documents) | Contract; legal obligation | Not stored; read from Shopify each time |
 
-We do not ask Shopify for staff names or email addresses. Glintfox uses only store-level ("offline") access, not staff-level ("online") sessions.
+We do not ask Shopify for staff names or staff email addresses. Glintfox uses only store-level ("offline") access, not staff-level ("online") sessions.
 
 ## 3. Data about shoppers
 
@@ -32,7 +33,7 @@ Glintfox runs on stores **for the merchant**. For shopper data, the merchant is 
 
 ### 3.1 Decorations and boosters
 
-The decorations and boosters run in the shopper's browser. Apart from the optional counts in sections 3.2 and 3.3, which need the shopper's analytics consent, Glintfox **does not send shopper data to our servers** for them. To work, they store a few small values in the shopper's browser (`localStorage`), listed in [Cookies and browser storage](/legal/storage). Examples are "the shopper paused the animations", "the shopper closed this message" and "the shopper already caught today's gift". These values never leave the browser. They serve only functions the shopper used, so they are exempt from consent under Art. 5(3) of the ePrivacy Directive and the equivalent national rules (for example PECR in the UK).
+The decorations and boosters run in the shopper's browser. Apart from the optional counts in sections 3.2 and 3.3, which run only when analytics is allowed for the shopper, Glintfox **does not send shopper data to our servers** for them. To work, they store a few small values in the shopper's browser (`localStorage`), listed in [Cookies and browser storage](/legal/storage). Examples are "the shopper paused the animations", "the shopper closed this message" and "the shopper already caught today's gift". These values never leave the browser. They serve only functions the shopper used, so they are exempt from consent under Art. 5(3) of the ePrivacy Directive and the equivalent national rules (for example PECR in the UK).
 
 The free-shipping booster reads the cart total from the store's own `/cart.js` address, in the shopper's browser, and does not send it anywhere.
 
@@ -42,29 +43,33 @@ The store's country and language, which Shopify knows, are used in the browser t
 
 If the merchant turns on the impact test:
 
-* It applies **only to shoppers who have allowed analytics** through the store's cookie or consent banner (Shopify's Customer Privacy API). Shoppers who decline, or who have not decided, are not part of the test and are not counted.
+* It applies only when the store **allows analytics for that shopper** under the store's consent settings (Shopify's Customer Privacy API). Where the law requires consent, for example in the EU, EEA, UK and Switzerland, that means only after the shopper agrees in the store's cookie or consent banner. Shoppers who decline, or who have not decided where a decision is required, are not part of the test and are not counted.
 * A participating shopper's browser randomly gets a group: "with decorations" or "without decorations". The group and a test number are stored in `localStorage` under `glintfox_ab`. The value is deleted if the shopper withdraws consent.
-* A Shopify web pixel from Glintfox, which Shopify runs only with analytics consent, sends our server a few short messages per browsing session. They say that a session in group X of test Y on store Z took place, whether it added something to the cart and whether it completed an order, with that order's total and currency. The messages contain **no** identifier, order number, name, email, address, product or cart contents.
-* Our server stores only **daily totals per store, test and group** (for example, "12 December, test 7, group 'with decorations': 812 visits, 61 added to cart, 19 orders, 1,140.00 USD"). Every receiving server inevitably sees the IP address of the request. We use it briefly in memory to limit abuse, and we neither store nor log it with these messages.
+* A Shopify web pixel from Glintfox, which Shopify runs only when analytics is allowed as above, sends our server a few short messages per browsing session. They say that a session in group X of test Y on store Z took place, whether it added something to the cart and whether it completed an order, with that order's total and currency. The messages contain **no** identifier, order number, name, email, address, product or cart contents. To count each order only once, the pixel keeps the order's ID in the browser's session storage, inside Shopify's sandbox; the ID is never sent.
+* Our server stores only **daily totals per store, test and group** (for example, "12 December, test 7, group 'with decorations': 812 visits, 61 added to cart, 19 orders, 1,140.00 USD"). Every receiving server inevitably sees the IP address of the request. Glintfox uses it briefly in memory to limit abuse and does not store it or write it to its logs. Our hosting provider's access logs may record it for {{LOG_RETENTION}} (see section 2).
 * Totals are deleted after 13 months, or 48 hours after the merchant uninstalls Glintfox.
 
-Legal basis: the shopper's consent, collected by the merchant (Art. 6(1)(a) GDPR; Art. 5(3) ePrivacy Directive). Withdrawing consent in the store's banner stops participation at once.
+Legal basis: where consent is required, the shopper's consent, collected by the merchant (Art. 6(1)(a) GDPR; Art. 5(3) ePrivacy Directive); elsewhere, the merchant's legitimate interest in measuring its store, as the merchant decides. Withdrawing consent in the store's banner stops participation at once.
 
 ### 3.3 Optional booster numbers (paid plans)
 
 If the merchant leaves booster numbers on, the store's pages count how often shoppers see and use the boosters and the promotion bar (for example "saw the free-shipping lights", "opened an advent door", "copied the discount code"):
 
-* Only for **shoppers who have allowed analytics** through the store's consent banner (Shopify's Customer Privacy API). For everyone else nothing is sent.
+* Only when the store **allows analytics for that shopper** under the store's consent settings (Shopify's Customer Privacy API). Where the law requires consent, for example in the EU, EEA, UK and Switzerland, that means only after the shopper agrees in the store's cookie or consent banner. For everyone else nothing is sent.
 * The browser sends our server the store's domain and short event names, each at most once per visit. It sends **no** identifier, cart contents, product, order or page address.
-* Our server stores only **daily totals per store and event** (for example, "12 December: 640 visits saw the free-shipping lights"). As in 3.2, the IP address of the request is used briefly in memory to limit abuse and is neither stored nor logged.
+* Our server stores only **daily totals per store and event** (for example, "12 December: 640 visits saw the free-shipping lights"). As in 3.2, Glintfox uses the IP address of the request briefly in memory to limit abuse and does not store or log it.
 * Totals are deleted after 13 months, or 48 hours after the merchant uninstalls Glintfox.
 
-Legal basis: the shopper's consent, collected by the merchant (Art. 6(1)(a) GDPR; Art. 5(3) ePrivacy Directive).
+Legal basis: as in 3.2.
 
-### 3.4 What Glintfox never does
+### 3.4 Privacy requests about shoppers
+
+When a shopper asks a store for their data or for its deletion, Shopify forwards the request to every app on the store (`customers/data_request` and `customers/redact`). These requests contain the shopper's contact details and order numbers. Glintfox does not store them: it holds no data linked to a shopper, so there is nothing to return or delete.
+
+### 3.5 What Glintfox never does
 
 * No cookies for tracking, advertising or profiling.
-* No reading of names, emails, addresses, payment details or customer accounts. From orders, only the impact test reads the total and currency (3.2).
+* No reading of names, emails, addresses, payment details or customer accounts. From orders, only the impact test reads the total and currency, and the order ID only to count the order once (3.2).
 * No sale or "sharing" of personal data in the sense of the CCPA/CPRA.
 * No automated decisions with legal or similarly significant effects.
 * No collection of data from children on purpose. Glintfox does not target anyone.
@@ -72,7 +77,7 @@ Legal basis: the shopper's consent, collected by the merchant (Art. 6(1)(a) GDPR
 ## 4. Who receives data
 
 * **Shopify**: the platform Glintfox runs on. Shopify's own privacy policy applies to what Shopify does.
-* **Our service providers** (processors): hosting and database, listed in [Subprocessors](/legal/subprocessors). They may use the data only to provide their services to us.
+* **Our service providers** (processors): hosting and database, listed in [Subprocessors](/legal/subprocessors), and our email provider for messages you send us. They may use the data only to provide their services to us.
 * **Authorities**, only where the law requires it.
 
 We do not sell personal data and do not give it to advertisers or data brokers.
@@ -106,7 +111,7 @@ Depending on where you live (for example under the GDPR, UK GDPR, Swiss FADP, In
 * receive it in a portable form;
 * withdraw consent.
 
-You can also complain to your data protection authority. To use these rights, email {{EMAIL}}. We answer within one month (GDPR) or 45 days (CCPA), and we will not discriminate against you for using them.
+You can also complain to your data protection authority. To use these rights, email {{EMAIL}}. We answer within one month (GDPR), 45 days (CCPA), or the shorter time Indonesia's Personal Data Protection Law sets for some requests, such as 3 × 24 hours to correct data. We will not discriminate against you for using them.
 
 * **Shoppers:** the data in our systems (sections 3.2 and 3.3) contains nothing that identifies you, so we usually cannot link it to you. The values in your browser can be deleted by clearing your site data. For anything else, contact the store you visited: it is the controller.
 * **Merchants:** uninstalling Glintfox removes its storefront code at once. Shopify then asks us to delete your store's data 48 hours later, and we do.

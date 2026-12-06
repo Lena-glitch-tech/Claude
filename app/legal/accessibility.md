@@ -2,7 +2,7 @@
 
 **Last updated:** {{EFFECTIVE_DATE}}
 
-We want everyone to be able to shop on stores that use Glintfox. Glintfox's storefront features are designed to conform to **WCAG 2.2 level AA**, the standard used by the European Accessibility Act (EN 301 549), the UK Equality Act guidance and the US ADA case law.
+We want everyone to be able to shop on stores that use Glintfox. Glintfox's storefront features are designed to conform to **WCAG 2.2 level AA**. That includes WCAG 2.1 level AA, which the European Accessibility Act's standard (EN 301 549) and the US Department of Justice's ADA rule refer to, and which the UK uses as its benchmark.
 
 ## What we do
 

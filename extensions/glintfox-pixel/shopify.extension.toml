@@ -6,7 +6,8 @@
 # - Shopify runs it only for shoppers who allowed analytics (customer_privacy).
 # - It reads the group ("h" or "d") the storefront stored in glintfox_ab; with no
 #   group it sends nothing. It never reads customer data or cart contents; from a
-#   completed checkout it reads only the order total and its currency.
+#   completed checkout it reads the order total, its currency, and the order ID
+#   (kept in session storage to count each order once; never sent).
 # - Requests carry the shop domain, test id, group, event kind and, for orders,
 #   the total and currency. Nothing else.
 type = "web_pixel_extension"

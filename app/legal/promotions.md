@@ -38,7 +38,7 @@ Glintfox's boosters help you sell. They must never mislead shoppers. This guide 
 
 ## The impact test
 
-* Use it only with a working cookie or consent banner. Glintfox includes only shoppers who allow analytics.
+* Use it only with a working cookie or consent banner. Glintfox includes only shoppers for whom your consent settings allow analytics; in the EU, EEA, UK and Switzerland that means shoppers who agreed.
 * Mention it in your privacy policy. Glintfox's Settings page has suggested text.
 * Shoppers in the "without decorations" group must get the same prices and offers. Only the decorations differ. Do not use the test to show different prices to different people.
 
