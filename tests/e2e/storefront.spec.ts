@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { alphaUnderText } from "./text-alpha";
 
 const THEMES = ["dawn-index", "dawn-product", "classic-index", "overlay-index", "minimal-index"];
 const ALL = "particles,header,corners,hero,ribbon,badges";
@@ -203,21 +204,15 @@ test("decor never lowers text contrast below AA", async ({ page }) => {
   // Text-safe mode clears particles over text boxes, so text keeps the
   // contrast the theme gave it. Sample the canvas behind visible text.
   await open(page, `/dawn-index.html?pack=christmas-flat&els=particles`);
-  await page.waitForTimeout(1500);
-  const alpha = await page.evaluate(() => {
-    const c = document.querySelector<HTMLCanvasElement>(".gf-fx canvas")!;
-    const g = c.getContext("2d")!;
-    const k = c.width / c.getBoundingClientRect().width;
-    let max = 0;
-    for (const el of document.querySelectorAll("h1, h2, h3, p, .header__menu-item, button, .price")) {
-      const r = el.getBoundingClientRect();
-      if (r.width < 4 || r.top < 0 || r.bottom > innerHeight) continue;
-      const d = g.getImageData(r.left * k, r.top * k, Math.max(1, r.width * k), Math.max(1, r.height * k)).data;
-      for (let i = 3; i < d.length; i += 4) max = Math.max(max, d[i]);
-    }
-    return max;
-  });
-  expect(alpha).toBeLessThan(3); // nothing drawn over text (allowing antialiasing at box edges)
+  const worst = await alphaUnderText(page);
+  expect(worst.alpha, `particles over ${worst.el}`).toBeLessThan(3); // nothing drawn over text (allowing antialiasing at box edges)
+});
+
+test("decor keeps text clear while the page scrolls", async ({ page }) => {
+  // The canvas is fixed and the text moves under it: the cleared boxes must follow every frame.
+  await open(page, `/dawn-index.html?pack=christmas-flat&els=particles`);
+  const worst = await alphaUnderText(page, 23);
+  expect(worst.alpha, `particles over ${worst.el} in frame ${worst.frame}`).toBeLessThan(3);
 });
 
 test("new falling effects render", async ({ page }) => {

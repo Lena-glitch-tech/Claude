@@ -90,6 +90,10 @@ export class ParticleField {
   private slowWindows = 0;
   private boxes: Box[] = [];
   private boxTime = 0;
+  /** scrollY the boxes were measured at. */
+  private boxY = 0;
+  /** Canvas position in the viewport when the boxes were measured. */
+  private org = { x: 0, y: 0 };
   running = false;
   stopped = false;
 
@@ -170,6 +174,7 @@ export class ParticleField {
     this.dpr = Math.min(devicePixelRatio || 1, this.o.dprCap);
     this.canvas.width = Math.round(w * this.dpr);
     this.canvas.height = Math.round(h * this.dpr);
+    this.boxTime = -Infinity; // layout changed (load, resize): measure text again next frame
     const area = (w * h) / 100000;
     const perArea = 1 + this.o.density * 0.12;
     const t = Math.round(area * perArea * this.o.countScale);
@@ -319,12 +324,16 @@ export class ParticleField {
     }
     ctx.globalAlpha = 1;
     if (this.o.safeBoxes) {
-      if (now - this.boxTime > 400) {
+      // Boxes are in viewport coordinates. On the storefront the canvas is fixed and text
+      // moves under it while the page scrolls, so measure again every frame the scroll changed.
+      if (now - this.boxTime > 400 || scrollY !== this.boxY) {
         this.boxes = this.o.safeBoxes();
+        this.org = this.canvas.getBoundingClientRect(); // a contained preview's canvas starts at its container
         this.boxTime = now;
+        this.boxY = scrollY;
       }
       // Text-safe: clear particles over text, navigation, buttons and price/CTA areas.
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.setTransform(dpr, 0, 0, dpr, -dpr * this.org.x, -dpr * this.org.y);
       ctx.globalCompositeOperation = "destination-out";
       ctx.fillStyle = "#000"; // fully clear: partial overlays can push AA-contrast text below 4.5:1
       for (const b of this.boxes) ctx.fillRect(b.x, b.y, b.w, b.h);
