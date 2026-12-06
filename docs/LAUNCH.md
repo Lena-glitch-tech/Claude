@@ -34,9 +34,9 @@ Do them in this order. Items marked ★ block App Store review.
 
 ### B. Hosting (Fly.io example; any Docker host works)
 
-1. `fly launch --no-deploy`. Choose the region now (`primary_region` in `fly.toml`;
-   `iad` is the US East coast; `fra` or `ams` keep data in the EU, see `docs/COMPLIANCE.md`).
-2. `fly postgres create`, then `fly postgres attach <db-app>` (sets `DATABASE_URL`).
+1. `fly launch --no-deploy`. Keep the region `fra` (Frankfurt) from `fly.toml`: the legal
+   documents say the data is in the EU.
+2. `fly postgres create --region fra`, then `fly postgres attach <db-app>` (sets `DATABASE_URL`).
    Turn on daily backups.
 3. `fly secrets set SHOPIFY_API_KEY=… SHOPIFY_API_SECRET=… SHOPIFY_APP_URL=https://<app>.fly.dev`
    plus the legal values from A.1. Do **not** set `BILLING_TEST` in production.

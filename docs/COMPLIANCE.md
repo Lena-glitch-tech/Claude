@@ -70,7 +70,7 @@ All of the roughly 570 third-party production dependencies are permissive (MIT, 
    * **Registration and tax.** In most countries you must register as self-employed and declare the income. Shopify pays partners without deducting your taxes. Check local VAT/sales-tax rules for digital services.
    * **Insurance** (item 7) matters more without a company.
 3. **Fill the placeholders** through environment variables (`.env.example` lists them: `LEGAL_COMPANY`, `LEGAL_ADDRESS`, `SUPPORT_EMAIL` and so on). Use a dedicated support address (for example support@ your own domain, or a separate mailbox just for Glintfox), not your personal email. The pages show a "Draft" notice until every value is set.
-4. **Hosting in the EU, or transfer safeguards.** `fly.toml` currently uses `primary_region = "iad"` (USA). Either move to an EU region (for example `fra` or `ams`), or make sure the provider is certified under the EU-US Data Privacy Framework or signs SCCs, and set `LEGAL_HOSTING_*` accordingly. Sign your hosting and database providers' DPAs.
+4. **Hosting in the EU, or transfer safeguards.** `fly.toml` uses `primary_region = "fra"` (Frankfurt). If you move to a region outside the EU, make sure the provider is certified under the EU-US Data Privacy Framework or signs SCCs, and set `LEGAL_HOSTING_*` accordingly. Sign your hosting and database providers' DPAs.
 5. **Registration or representatives where required:**
    * UK: the ICO data protection fee if you process UK data;
    * an Art. 27 GDPR representative if you have no EU establishment;

@@ -36,7 +36,7 @@ Set them in the production host's secrets (and in `.env` for local testing).
 | `LEGAL_GOVERNING_LAW` / `LEGAL_COURTS` | "the Republic of Indonesia" / your district court | Easiest for you to defend. SIAC arbitration in Singapore is the neutral, costlier option |
 | `LEGAL_SCC_COUNTRY` | **An EU member state**, for example "Ireland" | The Standard Contractual Clauses require EU law and EU courts here. Indonesia is not allowed |
 | `LEGAL_HOSTING_PROVIDER` / `LEGAL_DATABASE_PROVIDER` | For example "Fly.io, Inc." and the Postgres provider | Sign each provider's DPA |
-| `LEGAL_HOSTING_REGION` | Must match `fly.toml` | `fly.toml` still says `iad` (Virginia, USA). An EU region (`fra`, `ams`) avoids most transfer questions for EU merchants |
+| `LEGAL_HOSTING_REGION` | Must match `fly.toml` | `fly.toml` now uses `fra` (Frankfurt, Germany) |
 | `LEGAL_HOSTING_SAFEGUARD` | "None needed (EU)" for EU hosting by an EU entity; otherwise "Standard Contractual Clauses (provider's DPA)" or the EU-US Data Privacy Framework if the provider is certified | Check the provider's own DPA; Fly.io, Inc. is a US company even when the servers are in the EU |
 | `LEGAL_LOG_RETENTION` | How long the host keeps access logs, for example "30 days" | Check the provider's setting |
 | `LEGAL_EU_REPRESENTATIVE` | See section 4.1 | Optional placeholder; empty prints nothing |

@@ -1,6 +1,7 @@
 # fly launch --no-deploy, then: fly secrets set SHOPIFY_API_KEY=... SHOPIFY_API_SECRET=... DATABASE_URL=...
 app = "glintfox"
-primary_region = "iad"
+# Frankfurt: data stays in the EU (must match LEGAL_HOSTING_REGION).
+primary_region = "fra"
 
 [env]
   PORT = "3000"
