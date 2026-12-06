@@ -228,23 +228,31 @@ Safeguards:
 
 ## Deploying
 
-1. **Database.** Production needs Postgres. Set `provider = "postgresql"` in
-   `prisma/schema.prisma`, delete `prisma/migrations`, run
-   `npx prisma migrate dev --name init` against a Postgres `DATABASE_URL`, and
-   commit the result.
-2. **Host (Fly.io example).** `Dockerfile` and `fly.toml` are included.
+The full launch checklist, including the steps only the owner can do, is in
+[docs/LAUNCH.md](docs/LAUNCH.md).
+
+1. **Database.** Development uses SQLite (`prisma/schema.prisma`). Production
+   uses PostgreSQL through `prisma/postgres/schema.prisma`, which
+   `npm run db:postgres-schema` generates from the SQLite schema, and its own
+   migrations in `prisma/postgres/migrations`. A unit test fails while the two
+   schemas differ. After changing a model, see the steps at the top of
+   `scripts/postgres-schema.mjs`.
+2. **Host (Fly.io example).** `Dockerfile` (Node 24, Debian) and `fly.toml` are included.
    ```sh
    fly launch --no-deploy
    fly postgres create && fly postgres attach <db-app>     # sets DATABASE_URL
    fly secrets set SHOPIFY_API_KEY=... SHOPIFY_API_SECRET=... SHOPIFY_APP_URL=https://<app>.fly.dev
    fly deploy
    ```
-   The container runs `prisma migrate deploy` on start.
+   The container applies pending PostgreSQL migrations on start
+   (`npm run setup:production`), then serves the app.
 3. **App config and extension.** Set `application_url` and the redirect URLs
-   in `shopify.app.toml` to your host, then run `npm run deploy`. This builds
-   the runtime and runs `shopify app deploy`, which pushes the app config,
-   webhooks and the theme extension as a new app version.
-4. Set `NODE_ENV=production`. Charges become real unless `BILLING_TEST=true`.
+   in the linked app config (`shopify.app.<name>.toml`) to your host, then run
+   `npm run deploy`. This builds the runtime and runs `shopify app deploy`,
+   which pushes the app config, webhooks, the theme extension and the pixel as
+   a new app version.
+4. `NODE_ENV=production` is set in the image. Charges are real unless
+   `BILLING_TEST=true`.
 
 ### App Store and Built for Shopify notes
 

@@ -102,7 +102,8 @@ export async function upliftResults(shop: string, testId: string, now = Date.now
   await prisma.upliftDaily.deleteMany({ where: { shop, day: { lt: cutoff } } });
   if (!testId) return null;
   const rows = await prisma.upliftDaily.findMany({ where: { shop, testId } });
-  return upliftStats(rows);
+  // revenue is a 64-bit column (a big store can pass 2^31 cents in a day); totals stay exact as numbers.
+  return upliftStats(rows.map((r) => ({ ...r, revenue: Number(r.revenue) })));
 }
 
 /** Deletes every shop's rows past retention (run from any periodic job). */

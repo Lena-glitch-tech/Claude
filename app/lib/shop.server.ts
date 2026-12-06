@@ -1,5 +1,7 @@
 import { defaultConfig, parseDraft, type GlintfoxConfig } from "@glintfox/core";
 import prisma from "../db.server";
+import { forgetStats } from "./stats.server";
+import { forgetRunningTest } from "./uplift.server";
 
 export interface ShopRecord {
   shop: string;
@@ -47,6 +49,7 @@ export async function setTimezone(shop: string, timezone: string) {
   await prisma.shop.update({ where: { shop }, data: { timezone } });
 }
 
+/** shop/redact: erases every row we hold for the shop (a test checks each model with a `shop` column is listed). */
 export async function deleteShopData(shop: string) {
   await prisma.$transaction([
     prisma.shop.deleteMany({ where: { shop } }),
@@ -54,5 +57,8 @@ export async function deleteShopData(shop: string) {
     prisma.billingEvent.deleteMany({ where: { shop } }),
     prisma.session.deleteMany({ where: { shop } }),
     prisma.upliftDaily.deleteMany({ where: { shop } }),
+    prisma.toolDaily.deleteMany({ where: { shop } }),
   ]);
+  forgetStats(shop);
+  forgetRunningTest(shop);
 }

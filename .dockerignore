@@ -2,6 +2,9 @@ node_modules
 build
 .env
 *.sqlite
+*.sqlite-journal
 test-results
 playwright-report
 .shopify
+reports
+.git

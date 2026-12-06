@@ -36,4 +36,12 @@ describe("landing page", () => {
     const html = readFileSync(join(PUBLIC, "site/index.html"), "utf8");
     for (const doc of ["privacy", "terms", "accessibility"]) expect(html).toContain(`href="/legal/${doc}"`);
   });
+  it("links its own CSS and JS with a version, so a deploy is never hidden by the year-long cache", () => {
+    const html = renderLanding("https://x.example", "https://apps.shopify.com/glintfox", "abc123");
+    expect(html).toContain('href="/site/site.css?v=abc123"');
+    expect(html).toContain('src="/site/site.js?v=abc123"');
+    expect(html).not.toMatch(/(?:src|href)="\/site\/[^"?]+\.(?:css|js)"/);
+    // Fonts are preloaded under the same URL the stylesheet uses.
+    expect(html).toContain('href="/site/fonts/nunito-latin-wght-normal.woff2"');
+  });
 });

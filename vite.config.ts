@@ -1,5 +1,7 @@
 import { vitePlugin as remix } from "@remix-run/dev";
 import { installGlobals } from "@remix-run/node";
+import { createHash } from "node:crypto";
+import { readdirSync, readFileSync } from "node:fs";
 import { defineConfig, type UserConfig } from "vite";
 import tsconfigPaths from "vite-tsconfig-paths";
 
@@ -9,6 +11,22 @@ installGlobals({ nativeFetch: true });
 if (process.env.HOST && (!process.env.SHOPIFY_APP_URL || process.env.SHOPIFY_APP_URL === process.env.HOST)) {
   process.env.SHOPIFY_APP_URL = process.env.HOST;
   delete process.env.HOST;
+}
+
+/**
+ * Content hash of the landing page's files. remix-serve sends every public file with a
+ * one-year immutable cache header, so the page links its CSS and JS with ?v=<hash>.
+ */
+function siteVersion(): string {
+  const h = createHash("sha256");
+  for (const f of (readdirSync("public/site", { recursive: true }) as string[]).sort()) {
+    try {
+      h.update(f).update(readFileSync(`public/site/${f}`));
+    } catch {
+      // a directory
+    }
+  }
+  return h.digest("hex").slice(0, 10);
 }
 
 const host = new URL(process.env.SHOPIFY_APP_URL || "http://localhost").hostname;
@@ -40,5 +58,6 @@ export default defineConfig({
     tsconfigPaths(),
   ],
   build: { assetsInlineLimit: 0 },
+  define: { __SITE_VERSION__: JSON.stringify(siteVersion()) },
   optimizeDeps: { include: ["@shopify/app-bridge-react", "@shopify/polaris"] },
 }) satisfies UserConfig;

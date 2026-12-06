@@ -5,11 +5,20 @@ import landing from "../../../public/site/index.html?raw";
 /** Default App Store link until the listing is live; override with APP_STORE_URL. */
 const APP_STORE_URL = "https://apps.shopify.com/glintfox";
 
+/**
+ * Public files are served with a one-year immutable cache, so the page's own CSS and
+ * JS are linked with the build's content hash and each deploy fetches them fresh.
+ */
+const SITE_VERSION = typeof __SITE_VERSION__ === "string" ? __SITE_VERSION__ : "dev";
+
 const escapeAttr = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
 /** Fills the landing page's placeholders: the public origin (for share previews) and the App Store link. */
-export function renderLanding(origin: string, appStoreUrl = process.env.APP_STORE_URL || APP_STORE_URL) {
-  return landing.replaceAll("%ORIGIN%", escapeAttr(origin.replace(/\/$/, ""))).replaceAll("%APP_STORE_URL%", escapeAttr(appStoreUrl));
+export function renderLanding(origin: string, appStoreUrl = process.env.APP_STORE_URL || APP_STORE_URL, version = SITE_VERSION) {
+  return landing
+    .replaceAll("%ORIGIN%", escapeAttr(origin.replace(/\/$/, "")))
+    .replaceAll("%APP_STORE_URL%", escapeAttr(appStoreUrl))
+    .replace(/((?:src|href)="\/site\/[^"?#]+\.(?:css|js))"/g, `$1?v=${version}"`);
 }
 
 /**
