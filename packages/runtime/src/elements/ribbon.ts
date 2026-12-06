@@ -3,6 +3,8 @@ import { intersects } from "../safezones";
 import { countdown, type Countdown } from "./countdown";
 import { el, type Mounted, type SceneCtx, at } from "./types";
 import { tx, UI } from "../i18n";
+import { injectCss, PROMO_CSS } from "../css";
+import { stat } from "../stat";
 
 /**
  * Sale ribbon: a diagonal corner ribbon hanging under the header (decor only),
@@ -15,9 +17,11 @@ export function mountRibbon(s: SceneCtx, cfg: RibbonEl): Mounted {
   const styleCls = `gf-s-${s.pack.style}`;
   let cd: Countdown | null = null;
   const key = `glintfox:bar:${s.pack.id}`;
+  injectCss(s.doc, "glintfox-css-promo", PROMO_CSS);
 
   if (cfg.kind === "bar") {
     if (s.storage?.getItem(key) === "1") return { update() {}, destroy() {} };
+    stat("rb.v");
     const bar = el(s.doc, "div", `gf-bar ${styleCls}`, s.ui);
     bar.setAttribute("role", "region");
     bar.setAttribute("aria-label", UI.promo);
@@ -52,6 +56,7 @@ export function mountRibbon(s: SceneCtx, cfg: RibbonEl): Mounted {
           ok = s.doc.execCommand?.("copy") ?? false;
           ta.remove();
         }
+        if (ok) stat("rb.c");
         btn.textContent = ok ? UI.copied : cfg.code;
         status.textContent = ok ? tx("copiedSr", cfg.code) : "";
         setTimeout(() => (btn.textContent = cfg.code), 2000);
@@ -90,6 +95,7 @@ export function mountRibbon(s: SceneCtx, cfg: RibbonEl): Mounted {
   }
 
   // Corner ribbon under the header, on the left or right.
+  stat("rb.v");
   const host = el(s.doc, "div", `gf-rb ${styleCls}${cfg.corner === "tr" ? " gf-r" : ""}`, s.pg);
   const band = el(s.doc, "div", "", host);
   band.style.background = bg;

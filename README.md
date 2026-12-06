@@ -6,6 +6,13 @@ Merchants pick a collection and one of 14 styles. They place the decorations on
 a live preview of their store and schedule the whole year: each collection
 turns on by itself on its dates.
 
+**406 ready-made looks** (29 occasions × 14 styles) and **34,104 combinations**
+with the 12 falling effects (snow, confetti, leaves, petals, hearts, sparkles,
+shamrocks, stars, pumpkins, bats, eggs, fireworks) and 7 garland types, before
+corners, frames, ribbons and the merchant's own images. The numbers come from
+`effectCounts()` and a test keeps this copy, the landing page and
+[docs/LISTING.md](docs/LISTING.md) in step with the code.
+
 * **Collections:** Winter Holidays (Christmas, Hanukkah, New Year), Valentine's
   Day, St. Patrick's Day, Spring & Easter, Mother's Day, Father's Day,
   Graduation, Red, White & Blue (US), Summer, Back to School, Halloween &
@@ -21,18 +28,26 @@ through a **Theme App Extension**, so turning the app embed off, or
 uninstalling, removes every decoration at once.
 
 * **Storefront**: one `<canvas>` of particles plus SVG header decor, corners,
-  page frame, hero frame, sale ribbon or bar with a countdown and copyable
-  discount code, product badges, an optional cursor trail and opt-in synthesized
+  page frame, hero frame, sale ribbon or bar with a countdown (one-off, daily or
+  weekly) and copyable discount code (in a lazy promo chunk), product badges, an optional cursor trail and opt-in synthesized
   chimes. The core runtime is **under 16 KB gzipped** and loads on idle. It adds
   zero layout shift and never sits over the cart, nav or add-to-cart.
-* **Boosters** (Season Pass and Pro), in a lazy 7 KB chunk:
-  * free-shipping lights that fill up as the cart nears the threshold
+* **Boosters** (Season Pass and Pro), in a lazy 8 KB chunk:
+  * free-shipping lights that fill up as the cart nears the threshold, then
+    towards an optional second goal (a free gift or discount the merchant set up)
+  * shipping cut-off: "Order within 2h 13m to ship today", with shipping days
+    and holidays; after the cut-off it names the next shipping day
   * catch-a-deal: a gift drifts down once per visit and reveals the same code to everyone
-  * advent calendar: one door a day with a message, code or link
+  * advent calendar: one door a day with a message, code, link, the merchant's
+    own picture or a product (title and picture resolved at publish)
   * delivery deadlines per country ("Order by 18 December…")
   * southern seasons: summer packs and snow-free Christmas south of the equator (all plans)
+  * booster numbers: per tool, how many visits saw it and what share used it
+    (promo bar views and code copies, door opens, gifts caught, goals reached);
+    consent-gated, daily totals only
   * decoration impact test (Pro): consent-gated A/B test with a web pixel that
-    stores only daily totals; results with a significance check in the admin
+    stores only daily totals: add-to-cart rate, orders per visit and revenue per
+    visit, with significance checks in the admin
 * **Legal and privacy**: privacy policy, terms, DPA, subprocessors, storage
   disclosure, accessibility statement and a fair-promotions guide, served at
   `/legal/*` and linked in the app. See [docs/COMPLIANCE.md](docs/COMPLIANCE.md)

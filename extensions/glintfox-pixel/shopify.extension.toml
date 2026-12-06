@@ -1,11 +1,14 @@
 # Glintfox impact-test pixel. Counts, per day and per test group, how many
-# shopper sessions there were and how many of them added something to the cart.
+# shopper sessions there were, how many of them added something to the cart,
+# and how many completed a checkout (with the order total).
 #
 # Privacy:
 # - Shopify runs it only for shoppers who allowed analytics (customer_privacy).
 # - It reads the group ("h" or "d") the storefront stored in glintfox_ab; with no
-#   group it sends nothing. It never reads customer, cart contents or checkout data.
-# - Requests carry the shop domain, test id, group and event kind. Nothing else.
+#   group it sends nothing. It never reads customer data or cart contents; from a
+#   completed checkout it reads only the order total and its currency.
+# - Requests carry the shop domain, test id, group, event kind and, for orders,
+#   the total and currency. Nothing else.
 type = "web_pixel_extension"
 name = "glintfox-impact"
 runtime_context = "strict"

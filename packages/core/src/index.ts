@@ -19,3 +19,5 @@ export * from "./i18n/text";
 export * from "./i18n/localize";
 export * from "./boost";
 export * from "./uplift";
+export * from "./repeat";
+export * from "./catalog";

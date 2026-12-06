@@ -8,7 +8,8 @@
 //   ...&els=particles,header,corners,hero,ribbon,badges         choose elements
 //   ...&motion=static  &perf=saver  &country=IN  &cfg=<base64 JSON config>
 //   ...&scroll=away                                              garland and corners scroll off with the page
-//   ...&boost=ship,catch,advent,deadline,south,test  &cart=<cents in cart>  boosters
+//   ...&boost=ship,gift,catch,advent,deadline,cutoff,stats,south,test  &cart=<cents in cart>  boosters
+//   ...&repeat=1|7                                               the ribbon countdown repeats daily / weekly
 import { build } from "esbuild";
 import { createServer } from "node:http";
 import { mkdirSync, readFileSync, existsSync } from "node:fs";
@@ -31,7 +32,11 @@ export function buildConfig(q) {
   const pack = core.createPack(occasion, style);
   const els = q.get("els");
   if (els) for (const k of ELEMENTS) pack.elements[k].on = els.split(",").includes(k);
+  if (q.get("shape")) pack.elements.particles.shape = q.get("shape");
+  if (q.get("size")) pack.elements.particles.size = Number(q.get("size"));
   if (pack.elements.ribbon.on && !q.has("noends")) pack.elements.ribbon.endsAt = new Date(Date.now() + 3 * 864e5 + 3723e3).toISOString();
+  // A repeating countdown whose first end has passed: it must run to the next one.
+  if (pack.elements.ribbon.on && q.get("repeat")) pack.elements.ribbon.endsAt = `${new Date(Date.now() - 864e5 + 3723e3).toISOString()}/${q.get("repeat")}`;
   if (pack.elements.ribbon.on) pack.elements.ribbon.code = "HOLIDAY20";
   pack.elements.badges.items = { "wool-scarf": "-20%", "pine-candle": pack.elements.badges.text, "gift-box": pack.elements.badges.text };
   for (const k of ["header", "corners"]) {
@@ -44,20 +49,34 @@ export function buildConfig(q) {
   // Like publish(): fill default translations for the store's languages.
   if (q.get("lang")) cfg.packs = cfg.packs.map((p) => core.withDefaultTranslations(p, ["en", q.get("lang")]));
   if (q.get("boost")) cfg.boost = fixtureBoost(q.get("boost").split(","));
-  return core.compileForStorefront(cfg, { plan: "pro", planExpiresAt: 0, now: Date.now() });
+  const out = core.compileForStorefront(cfg, { plan: "pro", planExpiresAt: 0, now: Date.now(), statsUrl: STATS_URL });
+  // Advent extras point at https URLs (the parser only allows those); tests answer them with page.route.
+  return out;
 }
+
+/** Where ?boost=stats sends numbers: tests intercept it with page.route. */
+export const STATS_URL = "https://stats.glintfox.test/api/stats?s=fixture.myshopify.com";
+export const FIXTURE_IMAGE = "https://cdn.glintfox.test/door.png";
 
 /** Boosters for ?boost=…: dates relative to today so the advent door and deadline are live. */
 function fixtureBoost(on) {
   const day = (n) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
+  // Cut-off 2 h 13 min from now in UTC (the fixture shop's timezone), every day; just before midnight near the end of the day.
+  const cut = new Date(Math.min(Date.now() + 2 * 3600e3 + 13 * 60e3, Date.parse(day(0) + "T23:59:00Z")));
   return core.parseBoost({
-    freeShip: { on: on.includes("ship"), threshold: 50 },
+    freeShip: { on: on.includes("ship"), threshold: 50, ...(on.includes("gift") ? { gift: 80, giftText: "a free mug" } : {}) },
+    cutoff: { on: on.includes("cutoff"), time: cut.toISOString().slice(11, 16), days: [0, 1, 2, 3, 4, 5, 6], holidays: [] },
+    stats: on.includes("stats"),
     catch: { on: on.includes("catch"), code: "CAUGHT10", text: "10% off" },
     advent: {
       on: on.includes("advent"),
       start: day(-2),
       days: 24,
-      doors: Array.from({ length: 24 }, (_, i) => ({ text: `Door ${i + 1} treat`, code: `DOOR${i + 1}`, link: "/collections/all" })),
+      doors: Array.from({ length: 24 }, (_, i) =>
+        i === 2
+          ? { text: "Door 3 treat", code: "DOOR3", link: "", image: FIXTURE_IMAGE, product: "wool-scarf", p: { t: "Wool scarf", i: FIXTURE_IMAGE } }
+          : { text: `Door ${i + 1} treat`, code: `DOOR${i + 1}`, link: "/collections/all" },
+      ),
     },
     deadlines: { on: on.includes("deadline"), items: [{ countries: ["US"], date: day(5), text: "" }, { countries: [], date: day(3), text: "" }] },
     south: on.includes("south"),

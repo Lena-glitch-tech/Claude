@@ -11,6 +11,7 @@ import type { BoostOpts } from "./boost";
 import { whenIdle } from "./env";
 import { Scene } from "./scene";
 import type { StyleKit } from "./styles/types";
+import type { mountRibbon } from "./elements/ribbon";
 
 interface EmbedData {
   cfg: unknown;
@@ -39,6 +40,12 @@ interface GlintfoxApi {
   south?: (pack: Pack, patch: SouthPatch | undefined, country: string) => Pack;
   group?: (u: { on?: boolean; holdout?: number; id?: string }, store: Storage | null) => Promise<string | null>;
   boosted?: { destroy(): void } | null;
+  /** The promo ribbon and bar (glintfox-promo.js). */
+  promo?: typeof mountRibbon;
+  /** Gives the promo chunk the shopper's language and strings. */
+  promoUi?: typeof setUi;
+  /** Booster numbers waiting for the booster chunk (see stat.ts). */
+  q?: unknown;
   scene?: Scene | null;
   pause(): void;
   resume(): void;
@@ -70,6 +77,9 @@ function storage(): Storage | null {
 
 const api: GlintfoxApi = (w.Glintfox = {
   boost: w.Glintfox?.boost,
+  promo: w.Glintfox?.promo,
+  promoUi: w.Glintfox?.promoUi,
+  q: w.Glintfox?.q,
   styles: w.Glintfox?.styles ?? {},
   art: w.Glintfox?.art ?? {},
   registerStyle(kit) {
@@ -165,6 +175,7 @@ function boot(): void {
       if (chosen.elements.header.kind === "stockings") arts.push("christmas");
       await Promise.all([
         load(style, url(`glintfox-style-${style}.js`), () => api.styles[style]),
+        chosen.elements.ribbon.on && load("promo", url("glintfox-promo.js"), () => api.promo),
         ...arts.map((o) => load("a:" + o, url(`glintfox-art-${o}.js`), () => api.art[o])),
       ]);
       const kit = api.styles[style] ?? null;
@@ -178,6 +189,7 @@ function boot(): void {
         poweredBy: cfg.poweredBy,
         watchOverlays: true,
         stagger: true,
+        promo: api.promo && (api.promoUi?.(ctx.l, ctx.i), api.promo),
       }).mount();
     }
     if (boosters) {

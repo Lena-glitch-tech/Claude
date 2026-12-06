@@ -26,7 +26,10 @@ export type Style = (typeof STYLES)[number];
 /** Style ids from earlier versions, mapped to their successors when a config is read. */
 export const LEGACY_STYLES: Record<string, Style> = { classy: "luxe", realistic: "classic" };
 
-export const PARTICLE_SHAPES = ["snow", "confetti", "leaves", "petals", "hearts", "sparkles", "shamrocks", "stars", "custom"] as const;
+export const PARTICLE_SHAPES = [
+  "snow", "confetti", "leaves", "petals", "hearts", "sparkles", "shamrocks", "stars",
+  "pumpkins", "bats", "eggs", "fireworks", "custom",
+] as const;
 export type ParticleShape = (typeof PARTICLE_SHAPES)[number];
 
 export const HEADER_KINDS = ["garland", "lights", "bunting", "icicles", "stockings", "vine", "fans"] as const;
@@ -114,7 +117,11 @@ export interface RibbonEl {
   /** For kind = "corner" */
   corner: "tl" | "tr";
   text: string;
-  /** ISO 8601 instant the countdown ends at; empty = no countdown. */
+  /**
+   * ISO 8601 instant the countdown ends at; empty = no countdown. A "/1" or "/7"
+   * suffix repeats it every day or week (daily / weekly flash sales): the
+   * countdown then runs to the next end after now.
+   */
   endsAt: string;
   /** Discount code shown with a copy button; empty = none. */
   code: string;
@@ -206,6 +213,25 @@ export interface AdventDoor {
   /** Discount code shown on that day only; empty = none. */
   code: string;
   link: string;
+  /** Merchant artwork (https URL from their uploads) shown when the door opens; empty = none. */
+  image: string;
+  /** Product handle shown behind the door; empty = none. Resolved at publish into `p`. */
+  product: string;
+  /** The product's title and picture (storefront snapshot; filled at publish). */
+  p?: { t: string; i: string };
+}
+
+/** Daily "order within … to ship today" countdown. */
+export interface Cutoff {
+  on: boolean;
+  /** Last order time for same-day shipping, "HH:MM" in the shop timezone. */
+  time: string;
+  /** Shipping weekdays, 0 = Sunday … 6 = Saturday. */
+  days: number[];
+  /** Days without shipping ("YYYY-MM-DD"), e.g. public holidays. */
+  holidays: string[];
+  /** Optional wording with {time}; empty = the translated default. */
+  text: string;
 }
 
 /** A "order by" date shown to shoppers in `countries` (empty = everyone else). */
@@ -220,17 +246,29 @@ export interface Deadline {
 /** Store-wide sales features ("boosters"), separate from packs. */
 export interface Boosters {
   /** Lights fill up as the cart nears the free-shipping threshold. */
-  freeShip: { on: boolean; threshold: number };
+  freeShip: {
+    on: boolean;
+    threshold: number;
+    /** Optional second goal above free shipping (a free gift or discount the merchant set up); 0 = none. */
+    gift: number;
+    /** What the second goal unlocks ("a free gift"). */
+    giftText: string;
+  };
   /** One falling gift a shopper can catch to reveal a code (the same code for everyone). */
   catch: { on: boolean; code: string; text: string };
   advent: { on: boolean; start: string; days: number; title: string; doors: AdventDoor[] };
   deadlines: { on: boolean; items: Deadline[] };
+  cutoff: Cutoff;
+  /** Count, per day, how often shoppers see and use each booster and the promo bar (aggregate, with analytics consent). */
+  stats: boolean;
   /** Flip seasonal packs for shoppers in the southern hemisphere. */
   south: boolean;
   /** Decorated vs. undecorated comparison. `id` changes whenever a new test starts. */
   uplift: { on: boolean; holdout: number; id: string };
   /** ISO currency of the shop (the free-shipping threshold's currency). */
   currency: string;
+  /** Storefront snapshot only: where the booster chunk sends counts (set at publish while `stats` is on). */
+  ep?: string;
 }
 
 /** Visual changes for southern-hemisphere shoppers, computed at publish time. */

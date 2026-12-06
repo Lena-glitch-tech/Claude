@@ -5,16 +5,23 @@
  */
 import { enforcePlan, livePackIds } from "../plans/plans";
 import { wallToUtc } from "../schedule/tz";
-import type { GlintfoxConfig, PlanId } from "../types";
+import type { Boosters, GlintfoxConfig, PlanId } from "../types";
 import { parseDraft as parseConfig } from "./draft";
 import { anyBoostShown, southPatches } from "../boost";
+import { anchorRepeat } from "../repeat";
 
 /** Shopify JSON metafields allow much more, but every byte is inlined on every page. */
 export const MAX_SNAPSHOT_BYTES = 64 * 1024;
 
 export function compileForStorefront(
   draft: GlintfoxConfig,
-  opts: { plan: PlanId; planExpiresAt: number; now: number },
+  opts: {
+    plan: PlanId;
+    planExpiresAt: number;
+    now: number;
+    /** Where the storefront sends booster numbers (the app's /api/stats?s=<shop>); none = not counted. */
+    statsUrl?: string;
+  },
 ): GlintfoxConfig {
   const parsed = parseConfig({ ...draft, plan: opts.plan, planExpiresAt: opts.planExpiresAt });
   const enforced = enforcePlan(parsed, opts.plan);
@@ -31,19 +38,28 @@ export function compileForStorefront(
         ...p.elements,
         // The rule is admin-only; the resolved handles travel in `items`.
         badges: { ...p.elements.badges, rule: { mode: "manual" as const, value: "" } },
+        // Repeating countdowns start from their next end in the shop's timezone.
+        ribbon: { ...p.elements.ribbon, endsAt: anchorRepeat(p.elements.ribbon.endsAt, enforced.tz, opts.now) },
       },
     }));
 
   const south = southPatches({ packs, boost: enforced.boost });
   // Boosters travel only when one shows or the impact test runs: the storefront
   // then loads the booster chunk whenever `boost` is present.
-  const { boost, ...rest } = enforced;
+  // Numbers need the booster chunk too, but only when there is something to count.
+  const { boost: draftBoost, ...rest } = enforced;
+  let boost: Boosters | undefined;
+  if (draftBoost) {
+    const { ep: _ep, ...b0 } = draftBoost;
+    boost = b0.stats && opts.statsUrl ? { ...b0, ep: opts.statsUrl } : b0;
+  }
+  const counted = !!boost?.ep && (anyBoostShown(boost) || packs.some((p) => p.elements.ribbon.on));
   const out: GlintfoxConfig = {
     ...rest,
     planExpiresAt: opts.planExpiresAt,
     schedule,
     packs,
-    ...(boost && (anyBoostShown(boost) || boost.uplift.on) ? { boost } : {}),
+    ...(boost && (anyBoostShown(boost) || boost.uplift.on || counted) ? { boost } : {}),
     ...(south ? { south } : {}),
   };
   return trimToSize(out);

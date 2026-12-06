@@ -42,6 +42,11 @@ Glintfox's boosters help you sell. They must never mislead shoppers. This guide 
 * Mention it in your privacy policy. Glintfox's Settings page has suggested text.
 * Shoppers in the "without decorations" group must get the same prices and offers. Only the decorations differ. Do not use the test to show different prices to different people.
 
+## Shipping cut-off and repeating countdowns
+
+* The shipping cut-off must match when you really ship. Keep your shipping days and holidays up to date.
+* A countdown that restarts every day or week must belong to an offer that really runs on that schedule. A timer that resets while the offer never changes is fake urgency.
+
 ## Need to stop something fast?
 
 Turn the booster off in **Glintfox → Boosters** and save. The change reaches your store within minutes. Turning off the Glintfox app embed in your theme removes everything immediately.

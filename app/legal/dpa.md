@@ -13,15 +13,15 @@ This addendum ("DPA") forms part of the [Terms of service](/legal/terms) between
 
 | | |
 |---|---|
-| **Subject matter** | The optional decoration impact test (A/B test) |
-| **Duration** | While the impact test is used, plus the retention set out below |
-| **Nature and purpose** | Counting, per day and per test group, browsing sessions and sessions with an add-to-cart. This lets the Controller see whether decorations change shopper behaviour |
+| **Subject matter** | The optional decoration impact test (A/B test) and the optional booster numbers |
+| **Duration** | While the impact test or booster numbers are used, plus the retention set out below |
+| **Nature and purpose** | Impact test: counting, per day and per test group, browsing sessions, sessions with an add-to-cart and completed orders with their total. This lets the Controller see whether decorations change shopper behaviour. Booster numbers: counting, per day, visits that saw or used each booster or the promotion bar |
 | **Data subjects** | Shoppers of the Controller's store who allowed analytics |
-| **Personal data** | Pseudonymous test group assignment stored in the shopper's browser. The IP address of requests to our server, used only transiently in memory and not stored. Stored results are aggregate counts with no identifiers |
+| **Personal data** | Pseudonymous test group assignment stored in the shopper's browser. The total and currency of a completed order, not linked to the order or the shopper. The IP address of requests to our server, used only transiently in memory and not stored. Stored results are aggregate counts and sums with no identifiers |
 | **Special categories** | None |
 | **Retention** | Aggregate counts are kept 13 months, then deleted. Everything is deleted when the Controller's store data is erased (Shopify `shop/redact`, 48 hours after uninstall) |
 
-The decorations and the other boosters do not send shopper personal data to the Processor. Values stored in the shopper's browser for them are listed in [Cookies and browser storage](/legal/storage).
+Apart from the impact test and booster numbers, the decorations and boosters do not send shopper personal data to the Processor. Values stored in the shopper's browser for them are listed in [Cookies and browser storage](/legal/storage).
 
 ## 2. Processor obligations
 
@@ -68,14 +68,14 @@ If this DPA conflicts with the Terms of service, this DPA applies. If it conflic
 ## Annex 1: Technical and organisational measures
 
 * **Data minimisation by design:**
-  * the test runs only for consenting shoppers;
-  * it sends no identifiers, only shop domain, test number, group and event kind;
+  * the test and booster numbers run only for consenting shoppers;
+  * they send no identifiers: the test sends shop domain, test number, group, event kind and, for an order, its total and currency; booster numbers send shop domain and event names, each at most once per visit;
   * only daily aggregates are stored;
   * IP addresses are not stored.
 * **Consent enforcement in two places:**
   * the storefront script checks Shopify's Customer Privacy API before assigning a group, and removes the group when consent is withdrawn;
   * the web pixel is declared to Shopify as analytics-only, so Shopify runs it only with analytics consent.
-* **Pixel scope:** the web pixel runs in Shopify's strict sandbox. It listens only to page views and add-to-cart events, never to checkout or customer events. It is created only while a test runs and deleted when the test is turned off.
+* **Pixel scope:** the web pixel runs in Shopify's strict sandbox. It listens only to page views, add-to-cart and completed-checkout events, and from a completed checkout reads only the order total and currency. It never listens to customer events. It is created only while a test runs and deleted when the test is turned off.
 * **Transport and storage:**
   * HTTPS/TLS for all traffic;
   * encryption at rest by the hosting provider;

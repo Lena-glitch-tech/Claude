@@ -16,6 +16,8 @@
       "fs_away": "{amount} ilmaiseen toimitukseen",
       "fs_done": "Sait ilmaisen toimituksen!",
       "fs_from": "Ilmainen toimitus yli {amount} tilauksiin",
+      "fs_gift": "{amount} puuttuu: {gift}",
+      "fs_gift_done": "Avasit: {gift}!",
       "catch_label": "Lahja putoaa. Nappaa se ja saat yllätyksen",
       "catch_found": "Nappasit lahjan!",
       "catch_code": "Koodisi: {code}",
@@ -24,7 +26,10 @@
       "advent_locked": "Avautuu {date}",
       "advent_past": "Tämän päivän koodi on vanhentunut",
       "close": "Sulje",
-      "deadline": "Tilaa viimeistään {date}, niin ehdit ajoissa"
+      "deadline": "Tilaa viimeistään {date}, niin ehdit ajoissa",
+      "cutoff": "Tilaa {time} sisällä, niin lähetämme tänään",
+      "cutoff_tomorrow": "Tilaa nyt, niin lähetämme huomenna",
+      "cutoff_next": "Tilaa nyt, lähetämme: {day}"
     },
     "countdown": {
       "ended": "Tarjous on päättynyt"

@@ -53,6 +53,8 @@ interface Motion {
   spin: number;
   flip: boolean;
   twinkle?: boolean;
+  /** Wings beat: the sprite squashes vertically but never goes edge-on. */
+  flap?: boolean;
 }
 
 const MOTION: Record<ParticleShape, Motion> = {
@@ -64,6 +66,10 @@ const MOTION: Record<ParticleShape, Motion> = {
   sparkles: { fall: [8, 24], sway: 10, spin: 0.6, flip: false, twinkle: true },
   shamrocks: { fall: [28, 64], sway: 30, spin: 1, flip: true },
   stars: { fall: [16, 40], sway: 12, spin: 0.8, flip: false, twinkle: true },
+  pumpkins: { fall: [26, 56], sway: 16, spin: 0.5, flip: false },
+  bats: { fall: [20, 50], sway: 46, spin: 0.15, flip: false, flap: true },
+  eggs: { fall: [26, 56], sway: 16, spin: 0.6, flip: false },
+  fireworks: { fall: [10, 28], sway: 10, spin: 0.4, flip: false, twinkle: true },
   custom: { fall: [30, 70], sway: 22, spin: 0.8, flip: false },
 };
 
@@ -198,7 +204,7 @@ export class ParticleField {
       vx: (this.o.wind / 100) * 70,
       vy: life > 0 ? -20 + Math.random() * 40 : fall,
       s: this.baseSize() * (0.7 + Math.random() * 0.3) * (0.6 + z * 0.4),
-      r: Math.random() * Math.PI * 2,
+      r: m.flap ? (Math.random() - 0.5) * 0.6 : Math.random() * Math.PI * 2, // bats fly upright
       vr: (Math.random() - 0.5) * 2 * m.spin,
       ph: Math.random() * Math.PI * 2,
       vph: 0.6 + Math.random() * 1.6,
@@ -306,7 +312,7 @@ export class ParticleField {
       if (p.life >= 0) a *= p.life / p.max;
       const cos = Math.cos(p.r);
       const sin = Math.sin(p.r);
-      const sy = m.flip ? Math.cos(p.ph) : 1;
+      const sy = m.flip ? Math.cos(p.ph) : m.flap ? 0.5 + 0.5 * Math.abs(Math.cos(p.ph * 4)) : 1;
       ctx.globalAlpha = a;
       ctx.setTransform(dpr * cos, dpr * sin, -dpr * sin * sy, dpr * cos * sy, dpr * p.x, dpr * p.y);
       ctx.drawImage(spr, -p.s / 2, -p.s / 2, p.s, p.s);

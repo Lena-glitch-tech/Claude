@@ -16,6 +16,8 @@
       "fs_away": "Plus que {amount} pour la livraison gratuite",
       "fs_done": "Livraison gratuite débloquée !",
       "fs_from": "Livraison gratuite dès {amount}",
+      "fs_gift": "Plus que {amount} pour {gift}",
+      "fs_gift_done": "Vous avez débloqué {gift} !",
       "catch_label": "Un cadeau tombe. Attrapez-le pour une surprise",
       "catch_found": "Vous avez attrapé un cadeau !",
       "catch_code": "Votre code : {code}",
@@ -24,7 +26,10 @@
       "advent_locked": "S'ouvre le {date}",
       "advent_past": "Le code de ce jour a expiré",
       "close": "Fermer",
-      "deadline": "Commandez avant le {date} pour être livré à temps"
+      "deadline": "Commandez avant le {date} pour être livré à temps",
+      "cutoff": "Commandez dans {time} pour un envoi aujourd'hui",
+      "cutoff_tomorrow": "Commandez maintenant, envoi demain",
+      "cutoff_next": "Commandez maintenant, envoi {day}"
     },
     "countdown": {
       "ended": "Cette offre est terminée"

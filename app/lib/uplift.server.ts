@@ -1,15 +1,22 @@
 import { parseDraft, upliftStats, type UpliftResult } from "@glintfox/core";
 import prisma from "../db.server";
 
-/** Aggregate rows are kept for 13 months, then deleted. */
-export const UPLIFT_RETENTION_DAYS = 400;
+/** Aggregate rows are kept for 13 months (395 days, the shortest 13 months), then deleted. */
+export const UPLIFT_RETENTION_DAYS = 395;
 
 export interface UpliftHit {
   shop: string;
   testId: string;
   group: "h" | "d";
-  kind: "v" | "a";
+  /** "v" a visit in the test, "a" it added to cart, "o" a completed checkout. */
+  kind: "v" | "a" | "o";
+  /** Orders: total in cents and its currency (counted as revenue only in the shop currency). */
+  cents?: number;
+  currency?: string;
 }
+
+/** Largest order value accepted from the pixel (cents): keeps one bad request from skewing revenue. */
+export const MAX_ORDER_CENTS = 10_000_000;
 
 const SHOP = /^[a-z0-9][a-z0-9-]{0,60}\.myshopify\.com$/;
 
@@ -23,27 +30,32 @@ export function parseHit(body: string): UpliftHit | null {
     return null;
   }
   if (!o || typeof o !== "object") return null;
-  const { s, t, g, e } = o;
+  const { s, t, g, e, m, c } = o;
   if (typeof s !== "string" || !SHOP.test(s)) return null;
   if (typeof t !== "string" || !/^[a-z0-9]{1,16}$/.test(t)) return null;
   if (g !== "h" && g !== "d") return null;
-  if (e !== "v" && e !== "a") return null;
-  return { shop: s, testId: t, group: g, kind: e };
+  if (e !== "v" && e !== "a" && e !== "o") return null;
+  if (e !== "o") return { shop: s, testId: t, group: g, kind: e };
+  if (typeof m !== "number" || !Number.isInteger(m) || m < 0 || m > MAX_ORDER_CENTS) return null;
+  if (typeof c !== "string" || !/^[A-Z]{3}$/.test(c)) return null;
+  return { shop: s, testId: t, group: g, kind: e, cents: m, currency: c };
 }
 
 /** Per-shop "which test is running" cache, so most hits cost one write. */
-const running = new Map<string, { id: string; at: number }>();
+const running = new Map<string, { id: string; currency: string; at: number }>();
 
-export async function runningTest(shop: string, now = Date.now()): Promise<string> {
+async function testOf(shop: string, now: number): Promise<{ id: string; currency: string }> {
   const c = running.get(shop);
-  if (c && now - c.at < 60_000) return c.id;
+  if (c && now - c.at < 60_000) return c;
   const row = await prisma.shop.findUnique({ where: { shop }, select: { config: true } });
-  const u = row ? parseDraft(row.config).boost?.uplift : undefined;
-  const id = u?.on ? u.id : "";
-  running.set(shop, { id, at: now });
+  const b = row ? parseDraft(row.config).boost : undefined;
+  const v = { id: b?.uplift.on ? b.uplift.id : "", currency: b?.currency ?? "", at: now };
+  running.set(shop, v);
   if (running.size > 5000) running.delete(running.keys().next().value!);
-  return id;
+  return v;
 }
+
+export const runningTest = async (shop: string, now = Date.now()): Promise<string> => (await testOf(shop, now)).id;
 
 export const forgetRunningTest = (shop: string) => running.delete(shop);
 
@@ -63,13 +75,23 @@ export function allow(key: string, now = Date.now(), max = 40): boolean {
 }
 
 export async function recordHit(hit: UpliftHit, now = Date.now()): Promise<boolean> {
-  if ((await runningTest(hit.shop, now)) !== hit.testId) return false;
+  const test = await testOf(hit.shop, now);
+  if (test.id !== hit.testId) return false;
   const day = new Date(now).toISOString().slice(0, 10);
-  const inc = hit.kind === "v" ? { sessions: { increment: 1 } } : { atc: { increment: 1 } };
+  // Revenue only in the shop currency: per-visit revenue is then order rate × average order value.
+  const valued = hit.kind === "o" && !!test.currency && hit.currency === test.currency;
+  const counts = {
+    sessions: hit.kind === "v" ? 1 : 0,
+    atc: hit.kind === "a" ? 1 : 0,
+    orders: hit.kind === "o" ? 1 : 0,
+    revenue: valued ? hit.cents! : 0,
+    valued: valued ? 1 : 0,
+  };
+  const update = Object.fromEntries(Object.entries(counts).filter(([, v]) => v).map(([k, v]) => [k, { increment: v }]));
   await prisma.upliftDaily.upsert({
     where: { shop_testId_day_group: { shop: hit.shop, testId: hit.testId, day, group: hit.group } },
-    create: { shop: hit.shop, testId: hit.testId, day, group: hit.group, sessions: hit.kind === "v" ? 1 : 0, atc: hit.kind === "a" ? 1 : 0 },
-    update: inc,
+    create: { shop: hit.shop, testId: hit.testId, day, group: hit.group, ...counts },
+    update,
   });
   return true;
 }

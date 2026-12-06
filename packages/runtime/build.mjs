@@ -22,7 +22,7 @@ const STYLES = core.STYLES;
 const EXTRA_ART = { christmas: ["stockingKnit", "stockingDots"] };
 // Style chunks load on idle after `load`, one per page; the ornament art is split out per occasion.
 // Art chunks hold one occasion's ornaments and load in parallel with the style.
-const BUDGET = { core: 16 * 1024, style: 12 * 1024, art: 8 * 1024, boost: 10 * 1024 };
+const BUDGET = { core: 16 * 1024, style: 12 * 1024, art: 8 * 1024, boost: 12 * 1024, promo: 6 * 1024 };
 const version = JSON.parse(readFileSync(join(repo, "package.json"), "utf8")).version;
 
 const common = {
@@ -90,6 +90,19 @@ await build({
   outfile: join(assets, "glintfox-boost.js"),
 });
 
+// Promo ribbon and bar with its countdown: loaded only when a pack shows the ribbon.
+await build({
+  ...common,
+  stdin: {
+    contents: `import { mountRibbon } from "./src/elements/ribbon";
+      import { setUi } from "./src/i18n";
+      var w = window; w.Glintfox = w.Glintfox || {}; w.Glintfox.promo = mountRibbon; w.Glintfox.promoUi = setUi;`,
+    resolveDir: here,
+    loader: "ts",
+  },
+  outfile: join(assets, "glintfox-promo.js"),
+});
+
 // Placement-editor bridge: admin only (public/glintfox), never shipped to storefronts.
 await build({ ...common, entryPoints: [join(here, "src/preview-bridge.ts")], outfile: join(pub, "glintfox-preview.js") });
 
@@ -101,7 +114,7 @@ for (const f of readdirSync(assets)) {
   if (!f.endsWith(".js")) continue;
   const buf = readFileSync(join(assets, f));
   const gz = gzipSync(buf, { level: 9 }).length;
-  const budget = f === "glintfox.js" ? BUDGET.core : f === "glintfox-boost.js" ? BUDGET.boost : f.startsWith("glintfox-art-") ? BUDGET.art : BUDGET.style;
+  const budget = f === "glintfox.js" ? BUDGET.core : f === "glintfox-boost.js" ? BUDGET.boost : f === "glintfox-promo.js" ? BUDGET.promo : f === "glintfox-countdown.js" ? BUDGET.style : f.startsWith("glintfox-art-") ? BUDGET.art : BUDGET.style;
   const ok = gz <= budget;
   if (!ok) failed = true;
   rows.push(`${ok ? "✓" : "✗"} ${f.padEnd(34)} ${(buf.length / 1024).toFixed(1).padStart(6)} KB  ${(gz / 1024).toFixed(1).padStart(5)} KB gz  (budget ${budget / 1024} KB)`);

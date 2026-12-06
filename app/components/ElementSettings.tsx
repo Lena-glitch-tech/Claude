@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { BlockStack, Card, Checkbox, ChoiceList, Collapsible, InlineStack, RangeSlider, Select, Text, TextField, Button } from "@shopify/polaris";
-import { can, CORNERS, HEADER_KINDS, PARTICLE_SHAPES, type Devices, type Pack, type PackElements, type PlanId, type ScrollMode } from "@glintfox/core";
+import { can, CORNERS, HEADER_KINDS, PARTICLE_SHAPES, repeatOf, withRepeat, type Devices, type Repeat, type Pack, type PackElements, type PlanId, type ScrollMode } from "@glintfox/core";
 import { useState } from "react";
 import { ImageUpload } from "./ImageUpload";
 import { LockBadge } from "./PlanGate";
@@ -72,6 +72,8 @@ export function ElementSettings({ pack, plan, onChange }: { pack: Pack; plan: Pl
     <RangeSlider label={label} value={value} min={min} max={max} onChange={(v) => set(Number(v))} output />
   );
 
+  const ends = repeatOf(el.ribbon.endsAt);
+
   return (
     <BlockStack gap="300">
       <Section k="particles" pack={pack} plan={plan} update={update}>
@@ -116,7 +118,16 @@ export function ElementSettings({ pack, plan, onChange }: { pack: Pack; plan: Pl
         <ChoiceList title={t("el.display")} choices={[{ label: t("el.cornerRibbon"), value: "corner" }, { label: t("el.promoBar"), value: "bar" }]} selected={[el.ribbon.kind]} onChange={([v]) => update("ribbon", { kind: v as "corner" | "bar" })} />
         {el.ribbon.kind === "corner" && <Select label={t("el.side")} options={[{ label: t("el.right"), value: "tr" }, { label: t("el.left"), value: "tl" }]} value={el.ribbon.corner} onChange={(v) => update("ribbon", { corner: v as "tl" | "tr" })} />}
         <TextField label={t("el.text")} value={el.ribbon.text} onChange={(v) => update("ribbon", { text: v })} autoComplete="off" maxLength={80} showCharacterCount />
-        <TextField label={t("el.countdownEnds")} type="datetime-local" value={el.ribbon.endsAt ? toLocalInput(el.ribbon.endsAt) : ""} onChange={(v) => update("ribbon", { endsAt: v ? new Date(v).toISOString() : "" })} autoComplete="off" helpText={t("el.countdownHelp")} />
+        <TextField label={t("el.countdownEnds")} type="datetime-local" value={ends.at ? toLocalInput(ends.at) : ""} onChange={(v) => update("ribbon", { endsAt: v ? withRepeat(new Date(v).toISOString(), ends.every) : "" })} autoComplete="off" helpText={t("el.countdownHelp")} />
+        {ends.at && (
+          <Select
+            label={t("el.countdownRepeat")}
+            options={(["none", "daily", "weekly"] as Repeat[]).map((r) => ({ label: t(`el.repeat.${r}` as MsgKey), value: r }))}
+            value={ends.every}
+            onChange={(v) => update("ribbon", { endsAt: withRepeat(ends.at, v as Repeat) })}
+            helpText={t("el.repeatHelp")}
+          />
+        )}
         {el.ribbon.kind === "bar" && (
           <>
             <TextField label={t("el.code")} value={el.ribbon.code} onChange={(v) => update("ribbon", { code: v.replace(/\s/g, "") })} autoComplete="off" maxLength={40} />

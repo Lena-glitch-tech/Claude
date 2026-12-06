@@ -7,8 +7,9 @@
  * pause / reduced motion, and nothing moves for more than 5 seconds without
  * the shopper choosing it (WCAG 2.2.2). Text is always set with textContent.
  */
-import { adventToday, anyBoostShown, applySouth, deadlineFor, parseBoost, readableOn, SOUTHERN_COUNTRIES, type Boosters, type Pack, type SouthPatch } from "@glintfox/core";
+import { adventToday, anyBoostShown, applySouth, cutoffStatus, deadlineFor, parseBoost, readableOn, SOUTHERN_COUNTRIES, type Boosters, type Pack, type SouthPatch } from "@glintfox/core";
 import { collectSafeBoxes, intersects, isOverlayOpen } from "./safezones";
+import { stat, STAT_KEYS, type StatKey } from "./stat";
 
 export interface BoostOpts {
   raw: unknown;
@@ -31,6 +32,8 @@ export const EN: Record<string, string> = {
   fsAway: "{amount} away from free shipping",
   fsDone: "You've unlocked free shipping!",
   fsFrom: "Free shipping on orders over {amount}",
+  fsGift: "{amount} away from {gift}",
+  fsGiftDone: "You've unlocked {gift}!",
   catchLabel: "A gift is falling. Catch it for a surprise",
   catchFound: "You caught a gift!",
   catchCode: "Your code: {code}",
@@ -40,6 +43,9 @@ export const EN: Record<string, string> = {
   adventPast: "This day's code has ended",
   close: "Close",
   deadline: "Order by {date} to get it in time",
+  cutoff: "Order within {time} to ship today",
+  cutoffTomorrow: "Order now and it ships tomorrow",
+  cutoffNext: "Order now and it ships on {day}",
   copy: "Copy discount code {code}",
   copied: "Copied!",
   copiedSr: "Discount code {code} copied",
@@ -78,6 +84,9 @@ button.gf-pill{cursor:pointer;font:inherit;font-size:13px;font-weight:600}
 .gf-adv [role=status]{margin-top:14px;min-height:1px;font-size:15px;line-height:1.4}
 .gf-adv [role=status] p{margin:0 0 8px}
 .gf-adv [role=status] a{color:inherit}
+.gf-adv .gf-art{display:block;max-width:100%;max-height:240px;margin:0 auto 10px;border-radius:10px;object-fit:contain}
+.gf-adv .gf-prod{display:flex;gap:12px;align-items:center;margin-top:10px;padding:8px;border:1px solid rgba(0,0,0,.15);border-radius:10px;text-decoration:none;font-weight:600}
+.gf-adv .gf-prod img{width:64px;height:64px;flex:none;border-radius:8px;object-fit:cover}
 .gf-dock :focus-visible,.gf-gift:focus-visible,.gf-adv :focus-visible{outline:2px solid #005bd3;outline-offset:2px}
 .gf-hide{opacity:0!important;visibility:hidden}
 `;
@@ -112,6 +121,48 @@ function analyticsAllowed(): Promise<boolean> {
 let watching = false;
 
 /**
+ * Sends booster numbers: each event key at most once per visit (session), in
+ * small batches, as aggregate counts with no identifier. Only runs for shoppers
+ * who allow analytics; until then (or without consent) keys wait in memory.
+ */
+function startStats(ep: string): void {
+  const G = ((window as unknown as { Glintfox?: { q?: unknown } }).Glintfox ??= {});
+  const waiting = Array.isArray(G.q) ? (G.q as string[]) : [];
+  G.q = waiting;
+  analyticsAllowed().then((ok) => {
+    if (!ok) return;
+    let ss: Storage | null = null;
+    try {
+      ss = sessionStorage;
+    } catch {
+      /* private mode: dedupe per page only */
+    }
+    const SKEY = "glintfox:st";
+    const sent = new Set((ss?.getItem(SKEY) ?? "").split(","));
+    let buf: string[] = [];
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const flush = () => {
+      if (!buf.length) return;
+      const body = JSON.stringify(buf);
+      buf = [];
+      // text/plain: a "simple" request, no CORS preflight.
+      if (!navigator.sendBeacon?.(ep, body)) fetch(ep, { method: "POST", body, keepalive: true }).catch(() => {});
+    };
+    const push = (k: string) => {
+      if (!(STAT_KEYS as readonly string[]).includes(k) || sent.has(k)) return;
+      sent.add(k);
+      ss?.setItem(SKEY, [...sent].join(","));
+      buf.push(k);
+      clearTimeout(timer);
+      timer = setTimeout(flush, 2000);
+    };
+    addEventListener("pagehide", flush);
+    G.q = { push };
+    waiting.forEach(push);
+  });
+}
+
+/**
  * Impact test group: "h" (holdout, sees no decorations) or "d". Only
  * shoppers who allow analytics take part. For everyone else, and as soon as
  * consent is withdrawn, the stored group is removed and decorations show.
@@ -140,6 +191,7 @@ const fill = (s: string, v: Record<string, string>) => s.replace(/\{(\w+)\}/g, (
 
 export function mountBoost(o: BoostOpts): { destroy(): void } | null {
   const b: Boosters = parseBoost(o.raw);
+  if (b.ep) startStats(b.ep);
   if (!anyBoostShown(b)) return null;
   const doc = document;
   const t: Record<string, string> = { ...EN, ...o.ui };
@@ -188,7 +240,7 @@ export function mountBoost(o: BoostOpts): { destroy(): void } | null {
     });
     host.appendChild(x);
   };
-  const codeBtn = (host: HTMLElement, code: string) => {
+  const codeBtn = (host: HTMLElement, code: string, key?: StatKey) => {
     const btn = doc.createElement("button");
     btn.type = "button";
     btn.className = "gf-codebtn";
@@ -206,6 +258,7 @@ export function mountBoost(o: BoostOpts): { destroy(): void } | null {
       } catch {
         ok = false;
       }
+      if (ok && key) stat(key);
       btn.textContent = ok ? t.copied : code;
       status.textContent = ok ? fill(t.copiedSr, { code }) : "";
       setTimeout(() => (btn.textContent = code), 2000);
@@ -258,6 +311,41 @@ export function mountBoost(o: BoostOpts): { destroy(): void } | null {
     span.textContent = fill(dl.text || t.deadline, { date: dateFmt(dl.date) });
     n.appendChild(span);
     closeBtn(n, () => store?.setItem(dlKey!, "1"));
+    stat("dl.v");
+  }
+
+  // Shipping cut-off: "Order within 2h 13m to ship today".
+  const co0 = cutoffStatus(b.cutoff, o.tz, o.now());
+  const coKey = co0 && `glintfox:co:${co0.day}`;
+  if (co0 && store?.getItem(coKey!) !== "1") {
+    const n = pill();
+    const span = doc.createElement("span");
+    n.appendChild(span);
+    const unit = (v: number, u: string) => new Intl.NumberFormat(o.lang, { style: "unit", unit: u, unitDisplay: "narrow" }).format(v);
+    const weekday = (d: string) => {
+      try {
+        return new Intl.DateTimeFormat(o.lang, { weekday: "long", timeZone: "UTC" }).format(Date.parse(d + "T12:00:00Z"));
+      } catch {
+        return d;
+      }
+    };
+    let timer: ReturnType<typeof setInterval> | undefined;
+    const show = () => {
+      const c = cutoffStatus(b.cutoff, o.tz, o.now());
+      if (!c) {
+        clearInterval(timer);
+        n.remove();
+        return;
+      }
+      const m = Math.ceil(c.left / 60000);
+      const time = m >= 60 ? `${unit(Math.floor(m / 60), "hour")} ${unit(m % 60, "minute")}` : unit(m, "minute");
+      span.textContent = !c.inDays ? fill(b.cutoff.text || t.cutoff, { time }) : c.inDays === 1 ? t.cutoffTomorrow : fill(t.cutoffNext, { day: weekday(c.day) });
+    };
+    show();
+    timer = setInterval(() => !doc.hidden && show(), 20000);
+    closeBtn(n, () => store?.setItem(coKey!, "1"));
+    cleanups.push(() => clearInterval(timer));
+    stat("co.v");
   }
 
   // Free-shipping lights.
@@ -285,14 +373,32 @@ export function mountBoost(o: BoostOpts): { destroy(): void } | null {
       try {
         const res = await fetch(o.root.replace(/\/?$/, "/") + "cart.js", { credentials: "same-origin", headers: { Accept: "application/json" } });
         const cart = (await res.json()) as { total_price: number; currency: string; item_count: number };
+        const total = cart.total_price;
         const goal = Math.round(b.freeShip.threshold * rate * 100);
-        const left = Math.max(0, goal - cart.total_price);
-        const share = goal ? Math.min(1, cart.total_price / goal) : 1;
-        const text = !cart.item_count ? fill(t.fsFrom, { amount: money(goal, cart.currency) }) : left ? fill(t.fsAway, { amount: money(left, cart.currency) }) : t.fsDone;
+        const left = Math.max(0, goal - total);
+        // Second goal (a free gift or discount): once free shipping is reached, the bulbs light up again towards it.
+        const goal2 = b.freeShip.gift ? Math.round(b.freeShip.gift * rate * 100) : 0;
+        const left2 = Math.max(0, goal2 - total);
+        const next = !left && goal2;
+        const share = next ? Math.min(1, (total - goal) / (goal2 - goal)) : goal ? Math.min(1, total / goal) : 1;
+        const gift = b.freeShip.giftText;
+        const text = !cart.item_count
+          ? fill(t.fsFrom, { amount: money(goal, cart.currency) })
+          : left
+            ? fill(t.fsAway, { amount: money(left, cart.currency) })
+            : next
+              ? left2
+                ? `${t.fsDone} ${fill(t.fsGift, { amount: money(left2, cart.currency), gift })}`
+                : fill(t.fsGiftDone, { gift })
+              : t.fsDone;
+        const done = !!cart.item_count && !left && (!next || !left2);
         bulbs.querySelectorAll("i").forEach((x, i) => x.classList.toggle("gf-on", i < Math.floor(share * 8)));
-        n.classList.toggle("gf-done", !left && !!cart.item_count);
+        n.classList.toggle("gf-done", done);
         if (text !== last) label.textContent = last = text;
         n.hidden = false;
+        stat("fs.v");
+        if (cart.item_count && !left) stat("fs.g");
+        if (cart.item_count && next && !left2) stat("fs.2");
         queuePlace();
       } catch {
         n.hidden = true;
@@ -362,12 +468,19 @@ export function mountBoost(o: BoostOpts): { destroy(): void } | null {
       const d = b.advent.doors[i];
       out.replaceChildren();
       if (!d) return;
+      if (d.image) {
+        const img = doc.createElement("img");
+        img.className = "gf-art";
+        img.src = d.image;
+        img.alt = "";
+        out.appendChild(img);
+      }
       if (d.text) {
         const p = doc.createElement("p");
         p.textContent = d.text;
         out.appendChild(p);
       }
-      if (d.code && i === today) codeBtn(out, d.code);
+      if (d.code && i === today) codeBtn(out, d.code, "ad.k");
       else if (d.code) {
         const p = doc.createElement("p");
         p.textContent = t.adventPast;
@@ -378,6 +491,21 @@ export function mountBoost(o: BoostOpts): { destroy(): void } | null {
         a.href = d.link;
         a.textContent = t.shop;
         out.append(" ", a);
+      }
+      if (d.product && d.p) {
+        const a = doc.createElement("a");
+        a.className = "gf-prod";
+        a.href = o.root.replace(/\/?$/, "/") + "products/" + d.product;
+        if (d.p.i) {
+          const img = doc.createElement("img");
+          img.src = d.p.i;
+          img.alt = "";
+          img.loading = "lazy";
+          a.appendChild(img);
+        }
+        a.append(d.p.t);
+        a.addEventListener("click", () => stat("ad.p"));
+        out.appendChild(a);
       }
     };
     for (let i = 0; i < b.advent.days; i++) {
@@ -394,6 +522,7 @@ export function mountBoost(o: BoostOpts): { destroy(): void } | null {
         if (i === today) btn.classList.add("gf-today");
         if (opened.has(String(i))) btn.classList.add("gf-open");
         btn.addEventListener("click", () => {
+          stat("ad.o");
           opened.add(String(i));
           store?.setItem(openKey, [...opened].join(","));
           btn.classList.add("gf-open");
@@ -411,6 +540,7 @@ export function mountBoost(o: BoostOpts): { destroy(): void } | null {
     x.addEventListener("click", close);
     dlg.addEventListener("click", (e) => e.target === dlg && close());
     dlg.addEventListener("keydown", (e) => e.key === "Escape" && !native && close());
+    stat("ad.v");
     launcher.addEventListener("click", () => {
       if (native) dlg.showModal();
       else dlg.setAttribute("open", "");
@@ -427,7 +557,7 @@ export function mountBoost(o: BoostOpts): { destroy(): void } | null {
       const span = doc.createElement("span");
       span.textContent = b.catch.text || t.catchFound;
       n.appendChild(span);
-      const btn = codeBtn(n, b.catch.code);
+      const btn = codeBtn(n, b.catch.code, "ca.k");
       closeBtn(n, () => {});
       queuePlace();
       if (focus) btn.focus();
@@ -449,7 +579,9 @@ export function mountBoost(o: BoostOpts): { destroy(): void } | null {
         gift.className = "gf-gift gf-root";
         gift.innerHTML = GIFT(p0, lit);
         gift.setAttribute("aria-label", t.catchLabel);
+        stat("ca.v");
         gift.addEventListener("click", () => {
+          stat("ca.c");
           store?.setItem(key, "1");
           cancelAnimationFrame(raf);
           gift?.remove();

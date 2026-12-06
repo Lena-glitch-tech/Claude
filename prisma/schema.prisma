@@ -75,5 +75,22 @@ model UpliftDaily {
   group    String
   sessions Int    @default(0)
   atc      Int    @default(0)
+  /// Completed checkouts.
+  orders   Int    @default(0)
+  /// Order value in cents of the shop currency, summed over `valued` orders.
+  revenue  Int    @default(0)
+  /// Orders paid in the shop currency (the ones in `revenue`).
+  valued   Int    @default(0)
   @@id([shop, testId, day, group])
+}
+
+/// Booster numbers: per shop, UTC day and event ("rb.v" promo bar seen,
+/// "ad.o" advent door opened…), how many shopper visits had that event.
+/// Aggregate counts only; rows older than 13 months are deleted.
+model ToolDaily {
+  shop String
+  day  String
+  key  String
+  n    Int    @default(0)
+  @@id([shop, day, key])
 }

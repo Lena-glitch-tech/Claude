@@ -1,14 +1,17 @@
 import { useEffect, useState } from "react";
+import { useAppBridge } from "@shopify/app-bridge-react";
 import type { ActionFunctionArgs, LoaderFunctionArgs } from "@remix-run/node";
 import { useFetcher, useLoaderData } from "@remix-run/react";
-import { Banner, BlockStack, Button, Card, Checkbox, InlineGrid, InlineStack, Layout, List, Page, Select, Text, TextField } from "@shopify/polaris";
-import { BOOST_LIMITS, can, defaultBoost, newTestId, parseBoost, type Boosters, type PlanIssue, type UpliftResult } from "@glintfox/core";
+import { Banner, BlockStack, Button, Card, Checkbox, Divider, InlineGrid, InlineStack, Layout, List, Page, Select, Text, TextField, Thumbnail } from "@shopify/polaris";
+import { BOOST_LIMITS, can, defaultBoost, newTestId, parseBoost, type AdventDoor, type Boosters, type PlanIssue, type StatKey, type UpliftResult } from "@glintfox/core";
 import { authenticate } from "../shopify.server";
 import { loadShop, updateConfig } from "../lib/shop.server";
 import { getBilling } from "../lib/billing.server";
 import { gql } from "../lib/admin.server";
 import { publish } from "../lib/publish.server";
 import { upliftResults } from "../lib/uplift.server";
+import { toolNumbers, type ToolNumbers } from "../lib/stats.server";
+import { ImageUpload } from "../components/ImageUpload";
 import { PlanBadge, UpgradeBanner } from "../components/PlanGate";
 import { useI18n, type MsgKey } from "../i18n";
 import { Mascot } from "../components/Brand";
@@ -26,6 +29,8 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
     boost: { ...boost, currency: shop.shop.currencyCode || boost.currency },
     plan: billing.plan,
     results: await upliftResults(session.shop, boost.uplift.id),
+    numbers: await toolNumbers(session.shop),
+    tz: config.tz,
   };
 };
 
@@ -39,6 +44,11 @@ export const action = async ({ request }: ActionFunctionArgs) => {
     const next = parseBoost(body.boost);
     // A test id is minted by the server: on first start, and on "Start a new test".
     next.uplift.id = next.uplift.on && (body.newTest || !prev.uplift.id) ? newTestId() : prev.uplift.id;
+    // Resolved product details are filled at publish; keep the last ones until then.
+    next.advent.doors = next.advent.doors.map((d, i) => {
+      const old = prev.advent.doors[i];
+      return d.product && old?.product === d.product && old.p ? { ...d, p: old.p } : d;
+    });
     if (!can.uplift(billing.plan)) next.uplift.on = false;
     c.boost = next;
   });
@@ -47,6 +57,10 @@ export const action = async ({ request }: ActionFunctionArgs) => {
 };
 
 const pct = (x: number) => `${(x * 100).toFixed(1)} %`;
+const signed = (x: number) => `${x >= 0 ? "+" : ""}${(x * 100).toFixed(1)} %`;
+const EMPTY_DOOR: AdventDoor = { text: "", code: "", link: "", image: "", product: "" };
+/** Monday first; values are JS weekdays (0 = Sunday). */
+const WEEK = [1, 2, 3, 4, 5, 6, 0];
 
 export default function BoostersPage() {
   const data = useLoaderData<typeof loader>();
@@ -65,7 +79,19 @@ export default function BoostersPage() {
       return `${n} ${b.currency}`;
     }
   };
-  const doors = Array.from({ length: b.advent.days }, (_, i) => b.advent.doors[i] ?? { text: "", code: "", link: "" });
+  const shopify = useAppBridge();
+  const [openDoor, setOpenDoor] = useState<number | null>(null);
+  const doors = Array.from({ length: b.advent.days }, (_, i) => ({ ...EMPTY_DOOR, ...b.advent.doors[i] }));
+  const pickProduct = async (i: number) => {
+    const picked = (await shopify.resourcePicker({ type: "product", action: "select", multiple: false })) as
+      | { handle: string; title: string; images?: { originalSrc?: string; url?: string }[] }[]
+      | undefined;
+    const p = picked?.[0];
+    if (p) setDoor(i, { product: p.handle, p: { t: p.title, i: p.images?.[0]?.originalSrc ?? p.images?.[0]?.url ?? "" } });
+  };
+  const weekday = (d: number) => new Intl.DateTimeFormat(lang, { weekday: "short", timeZone: "UTC" }).format(Date.UTC(2024, 0, 7 + d));
+  const [holidays, setHolidays] = useState(b.cutoff.holidays.join(", "));
+  useEffect(() => setHolidays(data.boost.cutoff.holidays.join(", ")), [data.boost.cutoff.holidays]);
   const setDoor = (i: number, v: Partial<Boosters["advent"]["doors"][number]>) =>
     set("advent", { doors: doors.map((d, j) => (j === i ? { ...d, ...v } : d)) });
   const items = b.deadlines.items;
@@ -131,6 +157,23 @@ export default function BoostersPage() {
                 autoComplete="off"
                 disabled={locked}
               />
+              <Divider />
+              <Text as="h3" variant="headingSm">{t("boost.gift")}</Text>
+              <Text as="p" tone="subdued">{t("boost.giftHelp")}</Text>
+              <InlineGrid columns={{ xs: 1, sm: 2 }} gap="300">
+                <TextField
+                  label={t("boost.giftFrom")}
+                  type="number"
+                  min={0}
+                  value={b.freeShip.gift ? String(b.freeShip.gift) : ""}
+                  suffix={b.currency}
+                  onChange={(v) => set("freeShip", { gift: Number(v) || 0 })}
+                  error={b.freeShip.gift > 0 && b.freeShip.gift <= b.freeShip.threshold ? t("boost.giftAbove") : undefined}
+                  autoComplete="off"
+                  disabled={locked}
+                />
+                <TextField label={t("boost.giftText")} value={b.freeShip.giftText} placeholder={t("boost.giftPlaceholder")} maxLength={60} onChange={(giftText) => set("freeShip", { giftText })} autoComplete="off" disabled={locked} />
+              </InlineGrid>
             </BlockStack>
           </Card>
         </Layout.AnnotatedSection>
@@ -163,12 +206,37 @@ export default function BoostersPage() {
               </InlineGrid>
               <Text as="p" tone="subdued">{t("boost.adventCodes")}</Text>
               {doors.map((d, i) => (
-                <InlineGrid key={i} columns={{ xs: 1, sm: "1fr 3fr 2fr 3fr" }} gap="200" alignItems="end">
-                  <Text as="span" fontWeight="semibold">{t("boost.door", { day: i + 1 })}</Text>
-                  <TextField label={t("boost.doorText")} labelHidden={i > 0} value={d.text} maxLength={BOOST_LIMITS.text} onChange={(text) => setDoor(i, { text })} autoComplete="off" disabled={locked} />
-                  <TextField label={t("boost.doorCode")} labelHidden={i > 0} value={d.code} maxLength={BOOST_LIMITS.code} onChange={(code) => setDoor(i, { code: code.replace(/\s+/g, "").toUpperCase() })} autoComplete="off" disabled={locked} />
-                  <TextField label={t("boost.doorLink")} labelHidden={i > 0} value={d.link} placeholder="/collections/…" onChange={(link) => setDoor(i, { link })} autoComplete="off" disabled={locked} />
-                </InlineGrid>
+                <BlockStack key={i} gap="200">
+                  <InlineGrid columns={{ xs: 1, sm: "1fr 3fr 2fr 3fr auto" }} gap="200" alignItems="end">
+                    <Text as="span" fontWeight="semibold">{t("boost.door", { day: i + 1 })}</Text>
+                    <TextField label={t("boost.doorText")} labelHidden={i > 0} value={d.text} maxLength={BOOST_LIMITS.text} onChange={(text) => setDoor(i, { text })} autoComplete="off" disabled={locked} />
+                    <TextField label={t("boost.doorCode")} labelHidden={i > 0} value={d.code} maxLength={BOOST_LIMITS.code} onChange={(code) => setDoor(i, { code: code.replace(/\s+/g, "").toUpperCase() })} autoComplete="off" disabled={locked} />
+                    <TextField label={t("boost.doorLink")} labelHidden={i > 0} value={d.link} placeholder="/collections/…" onChange={(link) => setDoor(i, { link })} autoComplete="off" disabled={locked} />
+                    <Button variant="plain" onClick={() => setOpenDoor(openDoor === i ? null : i)} disclosure={openDoor === i ? "up" : "down"} disabled={locked}>
+                      {d.image || d.product ? t("boost.doorExtrasSet") : t("boost.doorExtras")}
+                    </Button>
+                  </InlineGrid>
+                  {openDoor === i && (
+                    <InlineGrid columns={{ xs: 1, sm: 2 }} gap="300">
+                      <BlockStack gap="200">
+                        <Text as="span">{t("boost.doorProduct")}</Text>
+                        {d.product ? (
+                          <InlineStack gap="300" blockAlign="center">
+                            {d.p?.i && <Thumbnail source={d.p.i} alt="" size="small" />}
+                            <Text as="span">{d.p?.t ?? d.product}</Text>
+                            <Button variant="plain" tone="critical" onClick={() => setDoor(i, { product: "", p: undefined })}>{t("common.remove")}</Button>
+                          </InlineStack>
+                        ) : (
+                          <InlineStack>
+                            <Button onClick={() => pickProduct(i)}>{t("boost.pickProduct")}</Button>
+                          </InlineStack>
+                        )}
+                        <Text as="p" tone="subdued">{t("boost.doorProductHelp")}</Text>
+                      </BlockStack>
+                      <ImageUpload label={t("boost.doorImage")} value={d.image} onChange={(image) => setDoor(i, { image })} />
+                    </InlineGrid>
+                  )}
+                </BlockStack>
               ))}
             </BlockStack>
           </Card>
@@ -192,6 +260,56 @@ export default function BoostersPage() {
                 </Button>
               </InlineStack>
               <Text as="p" tone="subdued">{t("boost.countriesHelp")} {t("boost.deadlinesTrue")}</Text>
+            </BlockStack>
+          </Card>
+        </Layout.AnnotatedSection>
+
+        <Layout.AnnotatedSection title={t("boost.cutoff")} description={t("boost.cutoffHelp")}>
+          <Card>
+            <BlockStack gap="300">
+              <Checkbox label={t("boost.cutoffOn")} checked={b.cutoff.on} disabled={locked || !b.cutoff.days.length} onChange={(on) => set("cutoff", { on })} />
+              <InlineGrid columns={{ xs: 1, sm: 2 }} gap="300">
+                <TextField label={t("boost.cutoffTime")} type="time" value={b.cutoff.time} onChange={(time) => set("cutoff", { time })} autoComplete="off" disabled={locked} helpText={t("boost.cutoffTimeHelp", { tz: data.tz })} />
+                <TextField label={t("boost.cutoffText")} value={b.cutoff.text} maxLength={BOOST_LIMITS.text} placeholder={t("boost.cutoffPlaceholder")} onChange={(text) => set("cutoff", { text })} autoComplete="off" disabled={locked} helpText={t("boost.cutoffTextHelp")} />
+              </InlineGrid>
+              <BlockStack gap="100">
+                <Text as="span">{t("boost.cutoffDays")}</Text>
+                <InlineStack gap="300">
+                  {WEEK.map((d) => (
+                    <Checkbox
+                      key={d}
+                      label={weekday(d)}
+                      checked={b.cutoff.days.includes(d)}
+                      disabled={locked}
+                      onChange={(on) => {
+                        const days = on ? [...b.cutoff.days, d].sort() : b.cutoff.days.filter((x) => x !== d);
+                        set("cutoff", { days, on: b.cutoff.on && days.length > 0 });
+                      }}
+                    />
+                  ))}
+                </InlineStack>
+              </BlockStack>
+              <TextField
+                label={t("boost.holidays")}
+                value={holidays}
+                placeholder="2026-12-25, 2026-12-26, 2027-01-01"
+                onChange={(v) => {
+                  setHolidays(v);
+                  set("cutoff", { holidays: v.split(/[\s,;]+/).filter((x) => /^\d{4}-\d{2}-\d{2}$/.test(x)) });
+                }}
+                helpText={t("boost.holidaysHelp")}
+                autoComplete="off"
+                disabled={locked}
+              />
+            </BlockStack>
+          </Card>
+        </Layout.AnnotatedSection>
+
+        <Layout.AnnotatedSection title={t("boost.stats")} description={t("boost.statsHelp")}>
+          <Card>
+            <BlockStack gap="300">
+              <Checkbox label={t("boost.statsOn")} checked={b.stats} disabled={locked} onChange={(stats) => setB({ ...b, stats })} />
+              <Numbers n={data.numbers} />
             </BlockStack>
           </Card>
         </Layout.AnnotatedSection>
@@ -220,7 +338,7 @@ export default function BoostersPage() {
                   <Button onClick={() => save(true)} disabled={!b.uplift.on || fetcher.state !== "idle"}>{t("boost.newTest")}</Button>
                 </InlineStack>
               )}
-              <Results r={data.results} />
+              <Results r={data.results} currency={data.boost.currency} />
             </BlockStack>
           </Card>
         </Layout.AnnotatedSection>
@@ -229,8 +347,15 @@ export default function BoostersPage() {
   );
 }
 
-function Results({ r }: { r: UpliftResult | null }) {
-  const { t } = useI18n();
+function Results({ r, currency }: { r: UpliftResult | null; currency: string }) {
+  const { t, lang } = useI18n();
+  const money = (n: number) => {
+    try {
+      return new Intl.NumberFormat(lang, { style: "currency", currency }).format(n);
+    } catch {
+      return `${n.toFixed(2)} ${currency}`;
+    }
+  };
   if (!r || r.holdout.sessions + r.decorated.sessions === 0) return <Text as="p" tone="subdued">{t("boost.noResults")}</Text>;
   const tone = r.verdict === "better" ? "success" : r.verdict === "worse" ? "critical" : undefined;
   return (
@@ -243,12 +368,58 @@ function Results({ r }: { r: UpliftResult | null }) {
               <Text as="p" fontWeight="semibold">{t(k)}</Text>
               <Text as="p">{t("boost.sessions", { count: g.sessions })}</Text>
               <Text as="p">{t("boost.rate", { rate: pct(g.rate) })}</Text>
+              <Text as="p">{t("boost.orders", { count: g.orders, rate: pct(g.cr) })}</Text>
+              {g.aov > 0 && <Text as="p">{t("boost.rpv", { value: money(g.rpv / 100) })} · {t("boost.aov", { value: money(g.aov / 100) })}</Text>}
             </BlockStack>
           </Card>
         ))}
       </InlineGrid>
-      {r.lift != null && r.verdict !== "early" && <Text as="p">{t("boost.lift", { lift: `${r.lift >= 0 ? "+" : ""}${(r.lift * 100).toFixed(1)} %` })}</Text>}
+      {r.lift != null && r.verdict !== "early" && <Text as="p">{t("boost.lift", { lift: signed(r.lift) })}</Text>}
       <Text as="p" tone={tone}>{t(`boost.verdict.${r.verdict}` as MsgKey)}</Text>
+      {r.orderVerdict !== "early" && r.orderLift != null && <Text as="p">{t("boost.orderLift", { lift: signed(r.orderLift) })}</Text>}
+      {r.orderVerdict !== "early" && r.rpvLift != null && <Text as="p">{t("boost.rpvLift", { lift: signed(r.rpvLift) })}</Text>}
+      <Text as="p" tone={r.orderVerdict === "better" ? "success" : r.orderVerdict === "worse" ? "critical" : undefined}>{t(`boost.orderVerdict.${r.orderVerdict}` as MsgKey)}</Text>
+      <Text as="p" tone="subdued">{t("boost.revenueNote")}</Text>
+    </BlockStack>
+  );
+}
+
+/** Per tool: how many visits saw it, and what share of those did something with it. */
+const TOOLS: { title: MsgKey; seen: StatKey; acts: StatKey[] }[] = [
+  { title: "boost.statsPromo", seen: "rb.v", acts: ["rb.c"] },
+  { title: "boost.freeShip", seen: "fs.v", acts: ["fs.g", "fs.2"] },
+  { title: "boost.catch", seen: "ca.v", acts: ["ca.c", "ca.k"] },
+  { title: "boost.advent", seen: "ad.v", acts: ["ad.o", "ad.k", "ad.p"] },
+  { title: "boost.deadlines", seen: "dl.v", acts: [] },
+  { title: "boost.cutoff", seen: "co.v", acts: [] },
+];
+
+function Numbers({ n }: { n: ToolNumbers }) {
+  const { t, lang } = useI18n();
+  const fmt = (x: number) => new Intl.NumberFormat(lang).format(x);
+  const rows = TOOLS.filter((r) => n[r.seen]);
+  if (!rows.length) return <Text as="p" tone="subdued">{t("boost.statsEmpty")}</Text>;
+  return (
+    <BlockStack gap="300">
+      <Text as="h3" variant="headingSm">{t("boost.statsLast30")}</Text>
+      {rows.map((r) => {
+        const seen = n[r.seen] ?? 0;
+        return (
+          <BlockStack key={r.seen} gap="050">
+            <InlineStack align="space-between">
+              <Text as="span" fontWeight="semibold">{t(r.title)}</Text>
+              <Text as="span">{t("boost.sessions", { count: fmt(seen) })}</Text>
+            </InlineStack>
+            {r.acts.map((k) => (
+              <InlineStack key={k} align="space-between">
+                <Text as="span" tone="subdued">{t(`stat.${k}` as MsgKey)}</Text>
+                <Text as="span" tone="subdued">{fmt(n[k] ?? 0)} · {pct(seen ? Math.min(1, (n[k] ?? 0) / seen) : 0)}</Text>
+              </InlineStack>
+            ))}
+          </BlockStack>
+        );
+      })}
+      <Text as="p" tone="subdued">{t("boost.statsNote")}</Text>
     </BlockStack>
   );
 }

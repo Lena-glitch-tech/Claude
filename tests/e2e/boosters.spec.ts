@@ -120,3 +120,76 @@ test("the dock stays out of the way of the cart and checkout buttons", async ({ 
     expect(ok, `${sel} is covered`).toBe(true);
   }
 });
+
+test("free-shipping lights go on to a second goal", async ({ page }) => {
+  await page.goto(page0("ship,gift", "&cart=6000"));
+  const fs = page.locator(".gf-fs");
+  await expect(fs).toContainText("unlocked free shipping");
+  await expect(fs).toContainText("$20.00 away from a free mug");
+  // 60 of 50→80: a third of the way to the second goal, 2 of 8 bulbs.
+  await expect(page.locator(".gf-bulbs .gf-on")).toHaveCount(2);
+  await page.goto(page0("ship,gift", "&cart=9000"));
+  await expect(fs).toContainText("You've unlocked a free mug!");
+  await expect(page.locator(".gf-bulbs .gf-on")).toHaveCount(8);
+});
+
+test("shipping cut-off counts down to today's last order time", async ({ page }) => {
+  await page.goto(page0("cutoff"));
+  const pill = page.locator(".gf-dock .gf-pill", { hasText: "to ship today" });
+  await expect(pill).toHaveText(/Order within (\d+h )?\d+m to ship today/);
+  await pill.locator(".gf-x").click();
+  await expect(pill).toHaveCount(0);
+});
+
+test("advent door shows the merchant's picture and a product", async ({ page }) => {
+  await page.route("https://cdn.glintfox.test/**", (r) => r.fulfill({ path: "extensions/glintfox-theme/assets/glintfox-bokeh.png", contentType: "image/png" }));
+  await page.goto(page0("advent"));
+  await page.locator(".gf-dock button.gf-pill").click();
+  const dlg = page.locator("dialog.gf-adv");
+  await dlg.locator(".gf-today").click();
+  await expect(dlg.locator("img.gf-art")).toHaveAttribute("src", "https://cdn.glintfox.test/door.png");
+  const product = dlg.locator("a.gf-prod");
+  await expect(product).toHaveText("Wool scarf");
+  await expect(product).toHaveAttribute("href", "/products/wool-scarf");
+  await expect(dlg.locator(".gf-codebtn")).toHaveText("DOOR3");
+});
+
+test("promo bar countdown repeats every day", async ({ page }) => {
+  // The first end was 23 h ago: the countdown runs to the next one, about an hour from now.
+  await page.goto(`/dawn-index.html?pack=black-friday-flat&els=ribbon&repeat=1`);
+  await expect(page.getByRole("timer")).toHaveText(/Ends in (1 hour, )?\d+ minutes?/);
+  await expect(page.locator(".gf-bar .gf-cd [aria-hidden]")).toHaveText(/^0[01]:\d\d:\d\d$/);
+});
+
+test("booster numbers: sent once per visit, only with analytics consent", async ({ page }) => {
+  const sent: string[][] = [];
+  await page.route("https://stats.glintfox.test/**", async (r) => {
+    sent.push(JSON.parse(r.request().postData() || "[]"));
+    await r.fulfill({ status: 204, headers: { "Access-Control-Allow-Origin": "*" } });
+  });
+  // Beacons are sent with fetch here so the route above sees them.
+  await page.addInitScript(() => Object.defineProperty(navigator, "sendBeacon", { value: () => false }));
+  const url = `/dawn-index.html?pack=black-friday-flat&els=ribbon&boost=ship,advent,stats&cart=6000`;
+
+  // Unknown consent: nothing is sent.
+  await page.goto(url);
+  await expect(page.locator(".gf-fs")).toBeVisible();
+  await page.waitForTimeout(3000);
+  expect(sent).toEqual([]);
+
+  await page.addInitScript(() => {
+    (window as unknown as { Shopify: unknown }).Shopify = { customerPrivacy: { analyticsProcessingAllowed: () => true } };
+  });
+  await page.goto(url);
+  await expect.poll(() => sent.flat().sort()).toEqual(["ad.v", "fs.g", "fs.v", "rb.v"]);
+  await page.locator(".gf-dock button.gf-pill").click();
+  await page.locator("dialog.gf-adv .gf-today").click();
+  await page.locator("dialog.gf-adv").getByRole("button", { name: /^Day 2$/ }).click();
+  await expect.poll(() => sent.flat().filter((k) => k === "ad.o")).toEqual(["ad.o"]); // once per visit
+  // A reload in the same visit sends nothing new.
+  const before = sent.flat().length;
+  await page.reload();
+  await expect(page.locator(".gf-fs")).toBeVisible();
+  await page.waitForTimeout(3000);
+  expect(sent.flat().length).toBe(before);
+});

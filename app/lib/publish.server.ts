@@ -7,7 +7,13 @@ import { getBilling, type BillingInfo } from "./billing.server";
 import { syncPixel } from "./pixel.server";
 import { loadShop, saveConfig } from "./shop.server";
 import { forgetRunningTest } from "./uplift.server";
+import { forgetStats } from "./stats.server";
+import { resolveAdventProducts } from "./advent.server";
 import { getShopLanguages } from "./theme.server";
+
+/** Where storefronts send booster numbers; empty without an app URL (tests, local builds). */
+export const statsEndpoint = (shop: string, appUrl = process.env.SHOPIFY_APP_URL ?? "") =>
+  appUrl ? `${appUrl.replace(/\/$/, "")}/api/stats?s=${encodeURIComponent(shop)}` : "";
 
 export const METAFIELD = { namespace: "glintfox", key: "config" } as const;
 
@@ -46,13 +52,21 @@ export async function publish(admin: AdminGraphql, shop: string, now = Date.now(
       }
     }
   }
+  // Products behind advent doors: title and picture travel in the snapshot.
+  if (config.boost?.advent.on) {
+    try {
+      config.boost = { ...config.boost, advent: await resolveAdventProducts(admin, config.boost.advent) };
+    } catch (e) {
+      console.warn("[glintfox] advent products not resolved; keeping previous ones", e);
+    }
+  }
   const draft: GlintfoxConfig = { ...config, plan: billing.plan, planExpiresAt: billing.expiresAt };
   await saveConfig(shop, draft);
 
   // Default ribbon and badge texts travel in every language the store sells in.
   const langs = await getShopLanguages(admin);
   const localized: GlintfoxConfig = langs.length > 1 ? { ...draft, packs: draft.packs.map((p) => (live.has(p.id) ? withDefaultTranslations(p, langs) : p)) } : draft;
-  const snapshot = compileForStorefront(localized, { plan: billing.plan, planExpiresAt: billing.expiresAt, now });
+  const snapshot = compileForStorefront(localized, { plan: billing.plan, planExpiresAt: billing.expiresAt, now, statsUrl: statsEndpoint(shop) });
   const value = JSON.stringify(snapshot);
   const hash = createHash("sha256").update(value).digest("hex");
   const row = await prisma.shop.findUnique({ where: { shop }, select: { publishedHash: true } });
@@ -75,5 +89,6 @@ export async function publish(admin: AdminGraphql, shop: string, now = Date.now(
     pixel = "error";
   }
   forgetRunningTest(shop);
+  forgetStats(shop);
   return { ok: true, bytes: Buffer.byteLength(value), plan: billing.plan, issues: planIssues(draft, billing.plan), changed, pixel };
 }

@@ -16,6 +16,8 @@
       "fs_away": "{amount} away from free shipping",
       "fs_done": "You've unlocked free shipping!",
       "fs_from": "Free shipping on orders over {amount}",
+      "fs_gift": "{amount} away from {gift}",
+      "fs_gift_done": "You've unlocked {gift}!",
       "catch_label": "A gift is falling. Catch it for a surprise",
       "catch_found": "You caught a gift!",
       "catch_code": "Your code: {code}",
@@ -24,7 +26,10 @@
       "advent_locked": "Opens on {date}",
       "advent_past": "This day's code has ended",
       "close": "Close",
-      "deadline": "Order by {date} to get it in time"
+      "deadline": "Order by {date} to get it in time",
+      "cutoff": "Order within {time} to ship today",
+      "cutoff_tomorrow": "Order now and it ships tomorrow",
+      "cutoff_next": "Order now and it ships on {day}"
     },
     "countdown": {
       "ended": "This offer has ended"

@@ -60,7 +60,7 @@ describe("parseConfig", () => {
     const cfg = parseDraft({ v: 1, enabled: true, packs: [{ id: "x", occasion: "easter", style: "retro" }], activePackId: "x" });
     const pack = cfg.packs[0];
     expect(pack.palette.length).toBeGreaterThanOrEqual(2);
-    expect(pack.elements.particles.shape).toBe("petals");
+    expect(pack.elements.particles.shape).toBe("eggs");
     expect(pack.targeting.pages).toEqual(["all"]);
     expect(cfg.activePackId).toBe("x");
   });
@@ -203,7 +203,7 @@ describe("compileForStorefront", () => {
     expect(parseConfig(json)).toEqual(rest);
     expect(boost).toBeUndefined(); // nothing on → not published
     const cfg = sample();
-    cfg.boost = { ...parseBoost({}), freeShip: { on: true, threshold: 40 } };
+    cfg.boost = { ...parseBoost({}), freeShip: { on: true, threshold: 40, gift: 0, giftText: "" } };
     const withBoost = compileForStorefront(cfg, { plan: "season", planExpiresAt: now + 864e5, now });
     expect(parseBoost(JSON.parse(JSON.stringify(withBoost.boost)))).toEqual(withBoost.boost);
     expect(json.south).toEqual(south);

@@ -16,6 +16,8 @@
       "fs_away": "{amount} til gratis fragt",
       "fs_done": "Du har fået gratis fragt!",
       "fs_from": "Gratis fragt på ordrer over {amount}",
+      "fs_gift": "{amount} fra {gift}",
+      "fs_gift_done": "Du har låst op for {gift}!",
       "catch_label": "En gave falder. Fang den for en overraskelse",
       "catch_found": "Du fangede en gave!",
       "catch_code": "Din kode: {code}",
@@ -24,7 +26,10 @@
       "advent_locked": "Åbner {date}",
       "advent_past": "Dagens kode er udløbet",
       "close": "Luk",
-      "deadline": "Bestil senest {date}, så det når frem i tide"
+      "deadline": "Bestil senest {date}, så det når frem i tide",
+      "cutoff": "Bestil inden for {time}, så sender vi i dag",
+      "cutoff_tomorrow": "Bestil nu, så sender vi i morgen",
+      "cutoff_next": "Bestil nu, så sender vi på {day}"
     },
     "countdown": {
       "ended": "Tilbuddet er udløbet"

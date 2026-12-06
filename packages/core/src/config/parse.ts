@@ -186,7 +186,7 @@ export function parsePack(input: unknown, warn: Warn = () => {}, defaults: Parse
   let pages = listOf<PageType>(t.pages, PAGE_TYPES);
   if (!Array.isArray(t.pages)) pages = ["all"];
 
-  const endsAt = typeof r.endsAt === "string" && !Number.isNaN(Date.parse(r.endsAt)) ? r.endsAt : "";
+  const endsAt = typeof r.endsAt === "string" && /^[^/]+(\/[17])?$/.test(r.endsAt) && !Number.isNaN(Date.parse(r.endsAt.split("/")[0])) ? r.endsAt : "";
 
   return {
     id,

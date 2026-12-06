@@ -16,6 +16,8 @@
       "fs_away": "Nog {amount} tot gratis verzending",
       "fs_done": "Je hebt gratis verzending!",
       "fs_from": "Gratis verzending vanaf {amount}",
+      "fs_gift": "Nog {amount} tot {gift}",
+      "fs_gift_done": "Je hebt {gift} ontgrendeld!",
       "catch_label": "Er valt een cadeau. Vang het voor een verrassing",
       "catch_found": "Je hebt een cadeau gevangen!",
       "catch_code": "Je code: {code}",
@@ -24,7 +26,10 @@
       "advent_locked": "Opent op {date}",
       "advent_past": "De code van deze dag is verlopen",
       "close": "Sluiten",
-      "deadline": "Bestel vóór {date} om het op tijd te ontvangen"
+      "deadline": "Bestel vóór {date} om het op tijd te ontvangen",
+      "cutoff": "Bestel binnen {time} en we versturen vandaag",
+      "cutoff_tomorrow": "Bestel nu en we versturen morgen",
+      "cutoff_next": "Bestel nu en we versturen op {day}"
     },
     "countdown": {
       "ended": "Deze aanbieding is verlopen"

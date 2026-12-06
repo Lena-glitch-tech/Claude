@@ -8,6 +8,9 @@ import { injectCss } from "./css";
 import { mountBadges } from "./elements/badges";
 import { mountControls } from "./elements/controls";
 import { mountRibbon } from "./elements/ribbon";
+
+/** Defined by the storefront core build, which loads the promo bar from glintfox-promo.js instead. */
+declare const __GLINTFOX_LEAN__: boolean | undefined;
 import { el, type Mounted, type SceneCtx } from "./elements/types";
 import { debounce, detectTier, isMobileViewport, prefersReducedMotion, throttle, TIER_DPR, TIER_SCALE, type Tier } from "./env";
 import { ParticleField } from "./particles";
@@ -41,6 +44,8 @@ export interface SceneOptions {
   /** Mount each element in its own task so boot never makes one long task (storefront). */
   stagger?: boolean;
   onEvent?: (name: "degraded" | "mounted", detail?: unknown) => void;
+  /** Promo ribbon and bar. Built in, except in the storefront core (glintfox-promo.js supplies it). */
+  promo?: typeof mountRibbon;
 }
 
 const PAUSE_KEY = "glintfox:paused";
@@ -205,7 +210,8 @@ export class Scene {
     }
     if (show(el$.badges)) jobs.push(() => mountBadges(ctx, el$.badges));
     const countdown = show(el$.ribbon) && !!el$.ribbon.endsAt;
-    if (show(el$.ribbon)) jobs.push(() => mountRibbon(ctx, el$.ribbon));
+    const promo = o.promo ?? (typeof __GLINTFOX_LEAN__ != "undefined" && __GLINTFOX_LEAN__ ? undefined : mountRibbon);
+    if (show(el$.ribbon) && promo) jobs.push(() => promo(ctx, el$.ribbon));
     const run = (job: () => Mounted) => {
       if (this.destroyed) return;
       const part = job();

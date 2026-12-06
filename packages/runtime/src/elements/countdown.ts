@@ -1,3 +1,4 @@
+import { nextEnd } from "@glintfox/core";
 import { lang, tx, UI } from "../i18n";
 
 /**
@@ -46,9 +47,10 @@ export interface Countdown {
   destroy(): void;
 }
 
+/** Counts down to `endsAt`; a repeating one ("…/1", "…/7") starts over at each end. */
 export function countdown(doc: Document, endsAt: string, now: () => number, onEnd: () => void): Countdown | null {
-  const end = Date.parse(endsAt);
-  if (!Number.isFinite(end) || end <= now()) return null;
+  let end = nextEnd(endsAt, now());
+  if (end == null) return null;
   const node = doc.createElement("span");
   node.className = "gf-cd";
   const vis = doc.createElement("span");
@@ -62,11 +64,15 @@ export function countdown(doc: Document, endsAt: string, now: () => number, onEn
   let lastMinute = -1;
 
   const tick = () => {
-    const left = end - now();
+    let left = end! - now();
     if (left <= 0) {
-      clearInterval(timer);
-      onEnd();
-      return;
+      end = nextEnd(endsAt, now());
+      if (end == null) {
+        clearInterval(timer);
+        onEnd();
+        return;
+      }
+      left = end - now();
     }
     const minute = Math.floor(left / 60000);
     if (minute !== lastMinute) {

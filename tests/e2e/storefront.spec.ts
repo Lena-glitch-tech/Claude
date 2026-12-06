@@ -219,3 +219,17 @@ test("decor never lowers text contrast below AA", async ({ page }) => {
   });
   expect(alpha).toBeLessThan(3); // nothing drawn over text (allowing antialiasing at box edges)
 });
+
+test("new falling effects render", async ({ page }) => {
+  for (const pack of ["halloween-cartoon", "easter-kawaii", "new-year-luxe"]) {
+    const errors: string[] = [];
+    await open(page, `/dawn-index.html?pack=${pack}&els=particles`, errors);
+    expect(errors).toEqual([]);
+    const s = await page.evaluate(() => {
+      const sc = window.Glintfox.scene as unknown as { o: { pack: { elements: { particles: { shape: string } } } }; field?: { count: number } };
+      return { shape: sc.o.pack.elements.particles.shape, count: sc.field?.count ?? 0 };
+    });
+    expect(["bats", "eggs", "fireworks"]).toContain(s.shape);
+    expect(s.count).toBeGreaterThan(0);
+  }
+});

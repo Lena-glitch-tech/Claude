@@ -16,6 +16,8 @@
       "fs_away": "Noch {amount} bis zum kostenlosen Versand",
       "fs_done": "Du hast kostenlosen Versand freigeschaltet!",
       "fs_from": "Kostenloser Versand ab {amount}",
+      "fs_gift": "Noch {amount} bis {gift}",
+      "fs_gift_done": "Du hast {gift} freigeschaltet!",
       "catch_label": "Ein Geschenk fällt. Fang es für eine Überraschung",
       "catch_found": "Du hast ein Geschenk gefangen!",
       "catch_code": "Dein Code: {code}",
@@ -24,7 +26,10 @@
       "advent_locked": "Öffnet am {date}",
       "advent_past": "Der Code dieses Tages ist abgelaufen",
       "close": "Schließen",
-      "deadline": "Bestelle bis {date}, damit es rechtzeitig ankommt"
+      "deadline": "Bestelle bis {date}, damit es rechtzeitig ankommt",
+      "cutoff": "Bestelle innerhalb von {time}, Versand noch heute",
+      "cutoff_tomorrow": "Jetzt bestellen, Versand morgen",
+      "cutoff_next": "Jetzt bestellen, Versand am {day}"
     },
     "countdown": {
       "ended": "Dieses Angebot ist abgelaufen"

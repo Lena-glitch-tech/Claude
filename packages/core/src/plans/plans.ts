@@ -134,6 +134,8 @@ export function enforcePlan(config: GlintfoxConfig, plan: PlanId): GlintfoxConfi
     catch: { ...b.catch, on: b.catch.on && ent.boosters },
     advent: { ...b.advent, on: b.advent.on && ent.boosters },
     deadlines: { ...b.deadlines, on: b.deadlines.on && ent.boosters },
+    cutoff: { ...b.cutoff, on: b.cutoff.on && ent.boosters },
+    stats: b.stats && ent.boosters,
     uplift: { ...b.uplift, on: b.uplift.on && ent.uplift },
   };
 
@@ -165,7 +167,7 @@ export function planIssues(config: GlintfoxConfig, plan: PlanId): PlanIssue[] {
   if (!ent.scheduling && config.schedule.length) out.push({ k: "schedule" });
   if (!ent.geo && config.schedule.some((e) => e.countries.length)) out.push({ k: "geo" });
   const b = config.boost;
-  if (b && !ent.boosters && (b.freeShip.on || b.catch.on || b.advent.on || b.deadlines.on)) out.push({ k: "boosters" });
+  if (b && !ent.boosters && (b.freeShip.on || b.catch.on || b.advent.on || b.deadlines.on || b.cutoff.on)) out.push({ k: "boosters" });
   if (b && !ent.uplift && b.uplift.on) out.push({ k: "uplift" });
   for (const pack of config.packs.filter((p) => live.includes(p.id))) {
     if (!allowsStyle(ent, pack.style)) out.push({ k: "style", v: { style: pack.style, pack: pack.name } });
