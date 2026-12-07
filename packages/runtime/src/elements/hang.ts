@@ -1,3 +1,4 @@
+import { onPageScroll, pageScrollY } from "../scroller";
 import type { SceneCtx } from "./types";
 
 /**
@@ -65,12 +66,13 @@ export function hanger(s: SceneCtx, mode: "stay" | "away" | undefined, fromHeade
       const h = header();
       const hb = h?.getBoundingClientRect().bottom;
       if (away) {
-        if (scrollY <= 1 || !canStick) {
+        const sy = pageScrollY(s.doc);
+        if (sy <= 1 || !canStick) {
           // With no header (or "top of the page"), the page's own top edge.
-          natural = (hb ?? s.root.getBoundingClientRect().top) + scrollY;
+          natural = (hb ?? s.root.getBoundingClientRect().top) + sy;
           onHeader = hb != null;
         }
-        return natural == null ? null : natural - scrollY;
+        return natural == null ? null : natural - sy;
       }
       const top = rootTop();
       onHeader = hb != null && hb > top;
@@ -92,9 +94,9 @@ export function hanger(s: SceneCtx, mode: "stay" | "away" | undefined, fromHeade
         until = performance.now() + 700;
         if (!raf) raf = requestAnimationFrame(tick);
       };
-      addEventListener("scroll", kick, { passive: true });
+      const off = onPageScroll(kick, s.doc);
       return () => {
-        removeEventListener("scroll", kick);
+        off();
         cancelAnimationFrame(raf);
       };
     },

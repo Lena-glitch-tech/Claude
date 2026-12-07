@@ -190,3 +190,56 @@ describe("countdown language", () => {
     }
   });
 });
+
+describe("translated strings from Liquid", () => {
+  it("decodes the entities Liquid's t filter adds", async () => {
+    const { unescapeHtml, decodeStrings } = await import("../src/i18n");
+    expect(unescapeHtml("You&#39;ve unlocked free shipping!")).toBe("You've unlocked free shipping!");
+    expect(unescapeHtml("Tom &amp; Jerry &quot;Deal&quot; &lt;3 &#x27;x&#X27;")).toBe(`Tom & Jerry "Deal" <3 'x'`);
+    expect(unescapeHtml("Plain {amount} text")).toBe("Plain {amount} text");
+    expect(unescapeHtml("&unknown; &#0; &nbsp;")).toBe("&unknown; &#0; &nbsp;");
+    expect(decodeStrings({ fsDone: "You&#39;ve unlocked free shipping!", n: 3 })).toEqual({ fsDone: "You've unlocked free shipping!", n: 3 });
+    expect(decodeStrings(undefined)).toBeUndefined();
+  });
+});
+
+describe("themes that scroll a wrapper instead of the page", () => {
+  it("finds the wrapper, reads its scroll and follows its scroll events (Horizon's .page-wrapper)", async () => {
+    const sc = await import("../src/scroller");
+    // Horizon: html:has(.page-wrapper), html:has(.page-wrapper) body { overflow: hidden }
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+    document.body.innerHTML = `<div class="page-wrapper" style="overflow-y:auto"><header class="header" style="height:80px"></header><main></main><div class="drawer" style="overflow-y:auto"></div></div>`;
+    const w = document.querySelector<HTMLElement>(".page-wrapper")!;
+    Object.defineProperty(w, "clientHeight", { configurable: true, value: innerHeight });
+    sc.resetScroller();
+    expect(sc.pageScroller()).toBe(w);
+    w.scrollTop = 120;
+    expect(sc.pageScrollY()).toBe(120);
+    let n = 0;
+    const off = sc.onPageScroll(() => n++);
+    w.dispatchEvent(new Event("scroll"));
+    document.querySelector(".drawer")!.dispatchEvent(new Event("scroll"));
+    expect(n).toBe(1); // the drawer's own scrolling is not the page scrolling
+    off();
+    w.dispatchEvent(new Event("scroll"));
+    expect(n).toBe(1);
+
+    // The page layer moves into the wrapper so badges and ribbons scroll with the page.
+    const scene = new Scene({ pack: createPack("christmas", "flat"), kit: KITS.flat, a11y: { pauseControl: true, textSafe: true, motion: "respect" }, perf: "auto", poweredBy: false, reducedMotion: true, storage: null, mobile: false }).mount();
+    expect(document.querySelector(".gf-pg")?.parentElement).toBe(w);
+    expect(w.style.position).toBe("relative");
+    scene.destroy();
+    expect(w.style.position).toBe("");
+    document.documentElement.style.overflow = "";
+    document.body.style.overflow = "";
+  });
+
+  it("uses the document when the page scrolls normally", async () => {
+    const sc = await import("../src/scroller");
+    document.body.innerHTML = `<div class="page-wrapper" style="overflow-y:auto"></div>`;
+    sc.resetScroller();
+    expect(sc.scrollsInWrapper()).toBe(false);
+    expect(sc.pageScrollY()).toBe(scrollY);
+  });
+});

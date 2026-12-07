@@ -9,6 +9,7 @@
  */
 import { adventToday, anyBoostShown, applySouth, cutoffStatus, deadlineFor, parseBoost, readableOn, SOUTHERN_COUNTRIES, type Boosters, type Pack, type SouthPatch } from "@glintfox/core";
 import { collectSafeBoxes, intersects, isOverlayOpen } from "./safezones";
+import { onPageScroll } from "./scroller";
 import { stat, STAT_KEYS, type StatKey } from "./stat";
 
 export interface BoostOpts {
@@ -287,7 +288,7 @@ export function mountBoost(o: BoostOpts): { destroy(): void } | null {
     }, 200);
   };
   addEventListener("resize", queuePlace);
-  addEventListener("scroll", queuePlace, { passive: true });
+  const offScroll = onPageScroll(queuePlace, doc);
   const mo = new MutationObserver(queuePlace);
   mo.observe(doc.documentElement, { attributes: true, subtree: true, attributeFilter: ["class", "open", "aria-hidden"] });
   // Dialogs that slide or fade in are only "on screen" once their animation ends.
@@ -296,7 +297,7 @@ export function mountBoost(o: BoostOpts): { destroy(): void } | null {
   const tick = setInterval(() => dock.classList.toggle("gf-anim", o.animate()), 1000);
   cleanups.push(() => {
     removeEventListener("resize", queuePlace);
-    removeEventListener("scroll", queuePlace);
+    offScroll();
     doc.removeEventListener("transitionend", queuePlace, true);
     doc.removeEventListener("animationend", queuePlace, true);
     mo.disconnect();

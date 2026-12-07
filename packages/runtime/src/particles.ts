@@ -6,6 +6,7 @@
  */
 import { luminance, type ParticleShape } from "@glintfox/core";
 import type { Box } from "./safezones";
+import { pageScrollY } from "./scroller";
 import type { StyleKit } from "./styles/types";
 
 export interface ParticleOptions {
@@ -326,11 +327,11 @@ export class ParticleField {
     if (this.o.safeBoxes) {
       // Boxes are in viewport coordinates. On the storefront the canvas is fixed and text
       // moves under it while the page scrolls, so measure again every frame the scroll changed.
-      if (now - this.boxTime > 400 || scrollY !== this.boxY) {
+      if (now - this.boxTime > 400 || pageScrollY() !== this.boxY) {
         this.boxes = this.o.safeBoxes();
         this.org = this.canvas.getBoundingClientRect(); // a contained preview's canvas starts at its container
         this.boxTime = now;
-        this.boxY = scrollY;
+        this.boxY = pageScrollY();
       }
       // Text-safe: clear particles over text, navigation, buttons and price/CTA areas.
       ctx.setTransform(dpr, 0, 0, dpr, -dpr * this.org.x, -dpr * this.org.y);

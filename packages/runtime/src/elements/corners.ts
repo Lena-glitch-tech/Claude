@@ -1,5 +1,6 @@
 import { OCCASION_MOTIFS, type CornersEl } from "@glintfox/core";
 import { intersects, PAD } from "../safezones";
+import { pageScrollY } from "../scroller";
 import { hanger } from "./hang";
 import { el, type Mounted, type SceneCtx } from "./types";
 
@@ -24,7 +25,7 @@ export function mountCorners(s: SceneCtx, cfg: CornersEl): Mounted {
   const scale = new Map<HTMLElement, number>();
 
   /** Top of the area the corners frame (viewport y), with the page at the top for "away". */
-  const areaTop = () => (s.root === s.doc.body ? (h.away ? -scrollY : 0) : s.root.getBoundingClientRect().top);
+  const areaTop = () => (s.root === s.doc.body ? (h.away ? -pageScrollY(s.doc) : 0) : s.root.getBoundingClientRect().top);
 
   /** Viewport y of the top corners: below the header if it is on screen and not too tall. */
   function topLine(): number | null {

@@ -6,7 +6,7 @@
  * written by blocks/glintfox-embed.liquid: no network request for config.
  */
 import { enforcePlan, localizePack, matchesPage, parseConfig, planAt, PLANS, resolveActivePack, type Pack, type SouthPatch } from "@glintfox/core";
-import { setUi, UI, type UiKey } from "./i18n";
+import { decodeStrings, setUi, UI, type UiKey } from "./i18n";
 import type { BoostOpts } from "./boost";
 import { whenIdle } from "./env";
 import { Scene } from "./scene";
@@ -136,6 +136,7 @@ function boot(): void {
   if (plan !== cfg.plan) cfg = enforcePlan(cfg, plan);
 
   const ctx = data.ctx;
+  ctx.i = decodeStrings(ctx.i);
   const raw = (data.cfg ?? {}) as RawCfg;
   const ent = PLANS[cfg.plan];
   const preview = q.get("glintfox_preview");

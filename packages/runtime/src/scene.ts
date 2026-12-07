@@ -15,6 +15,7 @@ import { el, type Mounted, type SceneCtx } from "./elements/types";
 import { debounce, detectTier, isMobileViewport, prefersReducedMotion, throttle, TIER_DPR, TIER_SCALE, type Tier } from "./env";
 import { ParticleField } from "./particles";
 import { collectSafeBoxes, isOverlayOpen, type Box } from "./safezones";
+import { onPageScroll, pageScroller, pageScrollY, resetScroller, scrollsInWrapper } from "./scroller";
 import type { StyleKit } from "./styles/types";
 
 /**
@@ -154,7 +155,7 @@ export class Scene {
     for (const n of Array.from(scope.querySelectorAll<HTMLElement>(HERO_SELECTORS))) {
       if (n.closest(".gf-root")) continue;
       const r = n.getBoundingClientRect();
-      if (r.height > 150 && r.width > vw * 0.5 && r.top + (this.o.contained ? 0 : scrollY) < limit) return n;
+      if (r.height > 150 && r.width > vw * 0.5 && r.top + (this.o.contained ? 0 : pageScrollY(doc)) < limit) return n;
     }
     return null;
   }
@@ -170,6 +171,7 @@ export class Scene {
       if (getComputedStyle(root).position === "static") root.style.position = "relative";
     }
     root.append(fx, pg, ui);
+    this.homePage();
 
     const motion = !this.staticMode;
     const particles = el$.particles;
@@ -246,13 +248,13 @@ export class Scene {
     const onVis = () => this.setVisible(!doc.hidden);
     addEventListener("resize", refresh);
     doc.addEventListener("visibilitychange", onVis);
-    if (!o.contained) addEventListener("scroll", onScroll, { passive: true });
+    const offScroll = o.contained ? () => {} : onPageScroll(onScroll, doc);
     // Theme editor: sections are re-rendered in place.
     doc.addEventListener("shopify:section:load", refresh);
     doc.addEventListener("shopify:section:unload", refresh);
     this.cleanups.push(() => {
       removeEventListener("resize", refresh);
-      removeEventListener("scroll", onScroll);
+      offScroll();
       doc.removeEventListener("visibilitychange", onVis);
       doc.removeEventListener("shopify:section:load", refresh);
       doc.removeEventListener("shopify:section:unload", refresh);
@@ -302,7 +304,26 @@ export class Scene {
     check();
   }
 
+  /**
+   * The page layer scrolls with the page, so it must sit inside whatever scrolls it. When a theme
+   * scrolls a wrapper instead of the document, the layer moves into the wrapper, which becomes its
+   * containing block (position: relative changes nothing in the wrapper's own layout).
+   */
+  private homePage(): void {
+    const { doc, root, pg } = this.ctx;
+    if (this.o.contained || root !== doc.body) return;
+    resetScroller(doc);
+    const host = scrollsInWrapper(doc) ? pageScroller(doc) : root;
+    if (pg.parentElement === host) return;
+    if (host !== root && /^(static)?$/.test(getComputedStyle(host).position)) {
+      host.style.position = "relative";
+      this.cleanups.push(() => host.style.removeProperty("position"));
+    }
+    host.append(pg);
+  }
+
   refresh(): void {
+    this.homePage();
     this.safeCache.t = -Infinity;
     this.field?.resize(this.ctx.width(), this.ctx.height());
     for (const p of this.parts) p.update();

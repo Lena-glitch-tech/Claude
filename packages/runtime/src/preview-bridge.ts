@@ -6,6 +6,7 @@
 import type { A11ySettings, Pack } from "@glintfox/core";
 import { throttle } from "./env";
 import { Scene } from "./scene";
+import { onPageScroll } from "./scroller";
 import { KITS } from "./styles";
 
 interface RenderMsg {
@@ -47,7 +48,7 @@ addEventListener("message", (e: MessageEvent<RenderMsg>) => {
   report();
 });
 
-addEventListener("scroll", throttle(report, 100), { passive: true });
+onPageScroll(throttle(report, 100));
 addEventListener("resize", throttle(report, 100));
 // Links inside the snapshot must not navigate the iframe away.
 addEventListener("click", (e) => {
