@@ -3,7 +3,7 @@ import { useFetcher, useLoaderData } from "@remix-run/react";
 import { Badge, Banner, BlockStack, Box, Button, Card, InlineGrid, InlineStack, Layout, List, Page, Text } from "@shopify/polaris";
 import { BILLING, daysLeft, LEGACY_BILLING, PRICES, yearlySaving, type PlanId } from "@glintfox/core";
 import { authenticate } from "../shopify.server";
-import { getBilling } from "../lib/billing.server";
+import { billingReturnUrl, getBilling } from "../lib/billing.server";
 import { publish } from "../lib/publish.server";
 import { useI18n, type MsgKey } from "../i18n";
 import { LegalLinks } from "../components/LegalLinks";
@@ -12,12 +12,6 @@ import { PLAN_KEYS } from "../components/PlanGate";
 
 type PlanName = (typeof BILLING)[keyof typeof BILLING];
 const PLAN_NAMES = Object.values(BILLING) as string[];
-
-function returnUrl(shop: string) {
-  const store = shop.replace(/\.myshopify\.com$/, "");
-  const handle = process.env.SHOPIFY_APP_HANDLE || "glintfox";
-  return `https://admin.shopify.com/store/${store}/apps/${handle}/app/billing?confirmed=1`;
-}
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
   const { admin, session } = await authenticate.admin(request);
@@ -35,9 +29,9 @@ export const action = async ({ request }: ActionFunctionArgs) => {
   if (intent === "subscribe") {
     const plan = String(form.get("plan"));
     if (!PLAN_NAMES.includes(plan)) return Response.json({ error: "Unknown plan" }, { status: 400 });
-    const { test } = await getBilling(admin);
+    const { test, appHandle } = await getBilling(admin);
     // Throws a redirect to Shopify's approval page.
-    await billing.request({ plan: plan as PlanName, isTest: test, returnUrl: returnUrl(session.shop) });
+    await billing.request({ plan: plan as PlanName, isTest: test, returnUrl: billingReturnUrl(session.shop, appHandle) });
   }
   if (intent === "cancel") {
     const info = await getBilling(admin);
