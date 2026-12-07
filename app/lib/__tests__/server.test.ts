@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 // @ts-expect-error plain ESM module without types
-import { guard, MAX_BODY, MAX_PATH } from "../../../server.mjs";
+import { guard, installRuntimeGlobals, MAX_BODY, MAX_PATH } from "../../../server.mjs";
 
 type Res = { code?: number; status(c: number): Res; type(t: string): Res; send(b: string): Res };
 function run(req: { path: string; headers: Record<string, string> }) {
@@ -25,5 +25,15 @@ describe("server guard", () => {
     expect(run({ path: "/api/uplift", headers: { "transfer-encoding": "chunked" } })).toBe(411);
     // Webhooks are verified by their signature; a chunked delivery must still reach them.
     expect(run({ path: "/webhooks/compliance", headers: { "transfer-encoding": "chunked" } })).toBe("next");
+  });
+});
+
+describe("server runtime globals", () => {
+  it("keeps Response.json, which the routes return", async () => {
+    installRuntimeGlobals();
+    expect(typeof Response.json).toBe("function");
+    const res = Response.json({ ok: true }, { status: 201 });
+    expect(res.status).toBe(201);
+    expect(await res.json()).toEqual({ ok: true });
   });
 });

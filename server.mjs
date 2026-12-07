@@ -37,6 +37,15 @@ export function guard(req, res, next) {
   next();
 }
 
+/**
+ * Node's own fetch, Request and Response, as the dev server (vite.config.ts) uses. Without
+ * nativeFetch, installGlobals swaps in an older polyfill whose Response has no static
+ * Response.json, and every route that returns Response.json fails with a 500.
+ */
+export function installRuntimeGlobals() {
+  installGlobals({ nativeFetch: true });
+}
+
 export function createApp(build) {
   const app = express();
   app.disable("x-powered-by");
@@ -51,7 +60,7 @@ export function createApp(build) {
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const build = await import(pathToFileURL(path.resolve("build/server/index.js")).href);
-  installGlobals({ nativeFetch: build.future.v3_singleFetch });
+  installRuntimeGlobals();
   const port = Number(process.env.PORT) || 3000;
   const server = createApp(build).listen(port, () => console.log(`[glintfox] listening on :${port}`));
   for (const signal of ["SIGTERM", "SIGINT"]) process.once(signal, () => server.close(() => process.exit(0)));
