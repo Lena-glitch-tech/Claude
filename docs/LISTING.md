@@ -35,15 +35,12 @@ Seasonal decorations, shipping-goal lights and countdowns that turn on by themse
 
 Dress your store for 29 occasions, from Christmas and Halloween to Diwali and Black Friday, in 14 styles: 406 ready-made looks and over 34,000 combinations of 12 falling effects and 7 garland types, plus your own images. Schedule the year once and each look turns on by itself. Boosters help sell: shipping-threshold lights with a second goal, a shipping cut-off timer, an advent calendar with products, daily flash-sale countdowns and numbers for each tool. Fast, accessible, no theme code.
 
-## Feature list (80 characters max each)
+## Feature list (5 at most, 80 characters max each)
 
 * 406 ready-made looks: 29 occasions × 14 styles, plus your own images
-* 34,000+ combinations of 12 falling effects and 7 garland types
 * Year-round schedule: each occasion turns on and off by itself
-* Shipping-threshold lights with a second goal: a gift or an extra discount
-* "Order within 2h 13m to ship today" cut-off timer, with holidays
+* Shipping-goal lights, a ship-today cut-off timer and flash-sale countdowns
 * Advent calendar with codes, products and your own pictures behind each door
-* Daily and weekly flash-sale countdowns on the promo bar
 * Impact test with orders and revenue per visit, plus numbers for each booster
 
 ## Search terms
