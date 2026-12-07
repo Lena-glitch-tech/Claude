@@ -17,8 +17,14 @@ import { ParticleField } from "./particles";
 import { collectSafeBoxes, isOverlayOpen, type Box } from "./safezones";
 import type { StyleKit } from "./styles/types";
 
+/**
+ * The theme's header, most specific first. Horizon puts its header in <header-component>
+ * inside a <header> section wrapper, with the announcement bar in a <div> before it, so
+ * the generic "last header-group section" rule (which counts <div>s only) would pick the
+ * announcement bar there.
+ */
 export const HEADER_SELECTORS =
-  "[data-gf-header],sticky-header,.header-wrapper,header.header,.site-header,#shopify-section-header,.shopify-section-group-header-group:last-of-type,header[role='banner'],header";
+  "[data-gf-header],sticky-header,header-component,.header-wrapper,header.header,.site-header,#shopify-section-header,header.shopify-section-group-header-group,.shopify-section-group-header-group:last-of-type,header[role='banner'],header";
 export const HERO_SELECTORS =
   "[data-gf-hero],.banner,slideshow-component,.slideshow,.image-banner,.hero,[class*='hero'],[id*='image_banner'],[id*='slideshow']";
 /** Extra boxes protected in text-safe mode. */

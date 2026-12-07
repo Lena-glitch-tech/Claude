@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { alphaUnderText } from "./text-alpha";
 
-const THEMES = ["dawn-index", "dawn-product", "classic-index", "overlay-index", "minimal-index"];
+const THEMES = ["dawn-index", "dawn-product", "classic-index", "overlay-index", "minimal-index", "horizon-index"];
 const ALL = "particles,header,corners,hero,ribbon,badges";
 
 declare global {
@@ -125,6 +125,26 @@ test("garland spans the full width and top corners show below the header", async
   await page.evaluate(() => window.Glintfox.scene?.refresh());
   await page.waitForTimeout(300);
   await check();
+});
+
+test("Horizon: garland hangs below the header, not the announcement bar, across the full width", async ({ page }) => {
+  await open(page, `/horizon-index.html?pack=christmas-flat&els=header,corners&mobile-all`);
+  const g = await page.evaluate(() => {
+    const art = [...document.querySelectorAll(".gf-hd svg path")].map((p) => p.getBoundingClientRect()).filter((r) => r.width > 0);
+    return {
+      left: Math.min(...art.map((r) => r.left)),
+      right: Math.max(...art.map((r) => r.right)),
+      top: Math.round(document.querySelector(".gf-hd")!.getBoundingClientRect().top),
+      width: innerWidth,
+      headerBottom: Math.round(document.querySelector("header-component")!.getBoundingClientRect().bottom),
+      barBottom: Math.round(document.querySelector(".announcement-bar")!.getBoundingClientRect().bottom),
+    };
+  });
+  expect(g.headerBottom).toBeGreaterThan(g.barBottom + 40);
+  expect(g.top).toBe(g.headerBottom);
+  expect(g.left).toBeLessThan(80);
+  expect(g.right).toBeGreaterThan(g.width - 80);
+  for (const sel of [".menu-list__link", ".header-actions__action"]) expect((await clickable(page, sel)).every(Boolean), sel).toBe(true);
 });
 
 test("on screen: garland and top corners keep up with a sticky header every frame", async ({ page }) => {

@@ -64,3 +64,11 @@ body.minimal header nav{display:flex;gap:12px}
   .product{grid-template-columns:1fr}
   .site-nav{display:none}
 }
+/* Horizon */
+body.horizon .announcement-bar{background:#fff;color:#000;border-bottom:1px solid #ddd}
+body.horizon .header-section{display:block;position:sticky;top:0;z-index:3;background:#fff}
+body.horizon header-component{display:flex;align-items:center;justify-content:space-between;padding:36px 64px;gap:24px}
+body.horizon .menu-list{display:flex;gap:32px;margin-right:auto;margin-left:32px}
+body.horizon .menu-list__link,body.horizon .header-actions__action{text-decoration:none}
+body.horizon .header-actions{display:flex;gap:24px}
+@media (max-width:749px){body.horizon header-component{padding:20px 16px}body.horizon .menu-list{display:none}body.horizon .header-actions{gap:12px}}
