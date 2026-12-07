@@ -58,5 +58,6 @@ export const login = shopify.login;
 export const registerWebhooks = shopify.registerWebhooks;
 export const sessionStorage = shopify.sessionStorage;
 
-/** Test charges on development stores and when BILLING_TEST=true. */
+/** Test charges everywhere when BILLING_TEST=true or outside production. Development stores
+ * also get test charges, decided per store in getBilling (billing.server.ts). */
 export const isTestBilling = () => process.env.BILLING_TEST === "true" || process.env.NODE_ENV !== "production";

@@ -144,9 +144,9 @@ Access scopes: `read_locales` was added so Glintfox can see which languages
 your store publishes. After pulling this change, open the app on your dev store
 and approve the updated permissions when Shopify asks.
 
-Billing in development: charges are created as **test charges** whenever
-`NODE_ENV !== "production"`, or when `BILLING_TEST=true` is set. Use this on
-review stores.
+Billing: charges are created as **test charges** on development stores (the app
+reads `shop.plan.partnerDevelopment`, so Shopify's review stores are covered), and
+everywhere when `NODE_ENV !== "production"` or `BILLING_TEST=true`.
 
 ## Testing
 
@@ -254,8 +254,8 @@ The full launch checklist, including the steps only the owner can do, is in
    `npm run deploy`. This builds the runtime and runs `shopify app deploy`,
    which pushes the app config, webhooks, the theme extension and the pixel as
    a new app version.
-4. `NODE_ENV=production` is set in the image. Charges are real unless
-   `BILLING_TEST=true`.
+4. `NODE_ENV=production` is set in the image. Charges are real, except on
+   development stores (always test charges) or when `BILLING_TEST=true`.
 
 ### App Store and Built for Shopify notes
 

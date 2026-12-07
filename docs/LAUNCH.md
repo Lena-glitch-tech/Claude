@@ -56,7 +56,8 @@ Do them in this order. Items marked ★ block App Store review.
 
 ### D. Live checks on a development store (production app)
 
-Use `BILLING_TEST=true` only for this pass, then remove it and redeploy.
+Development stores get test charges automatically (the app checks the store's plan),
+so there is nothing to switch on or off for this pass or for Shopify's reviewers.
 
 - [ ] Install, open the app: the home page loads inside the admin, no login screen.
 - [ ] Turn on the app embed from the in-app button; decorations appear on the storefront.

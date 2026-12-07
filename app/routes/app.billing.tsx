@@ -2,7 +2,7 @@ import type { ActionFunctionArgs, LoaderFunctionArgs } from "@remix-run/node";
 import { useFetcher, useLoaderData } from "@remix-run/react";
 import { Badge, Banner, BlockStack, Box, Button, Card, InlineGrid, InlineStack, Layout, List, Page, Text } from "@shopify/polaris";
 import { BILLING, daysLeft, LEGACY_BILLING, PRICES, yearlySaving, type PlanId } from "@glintfox/core";
-import { authenticate, isTestBilling } from "../shopify.server";
+import { authenticate } from "../shopify.server";
 import { getBilling } from "../lib/billing.server";
 import { publish } from "../lib/publish.server";
 import { useI18n, type MsgKey } from "../i18n";
@@ -25,7 +25,7 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
   const confirmed = new URL(request.url).searchParams.get("confirmed") === "1";
   // Returning from the charge approval page: push the new entitlements to the storefront.
   if (confirmed) await publish(admin, session.shop).catch((e) => console.warn("[glintfox] publish after billing failed", e));
-  return { billing, daysLeft: daysLeft(billing, Date.now()), confirmed, test: isTestBilling() };
+  return { billing, daysLeft: daysLeft(billing, Date.now()), confirmed, test: billing.test };
 };
 
 export const action = async ({ request }: ActionFunctionArgs) => {
@@ -35,13 +35,14 @@ export const action = async ({ request }: ActionFunctionArgs) => {
   if (intent === "subscribe") {
     const plan = String(form.get("plan"));
     if (!PLAN_NAMES.includes(plan)) return Response.json({ error: "Unknown plan" }, { status: 400 });
+    const { test } = await getBilling(admin);
     // Throws a redirect to Shopify's approval page.
-    await billing.request({ plan: plan as PlanName, isTest: isTestBilling(), returnUrl: returnUrl(session.shop) });
+    await billing.request({ plan: plan as PlanName, isTest: test, returnUrl: returnUrl(session.shop) });
   }
   if (intent === "cancel") {
     const info = await getBilling(admin);
     if (info.subscriptionId) {
-      await billing.cancel({ subscriptionId: info.subscriptionId, isTest: isTestBilling(), prorate: true });
+      await billing.cancel({ subscriptionId: info.subscriptionId, isTest: info.test, prorate: true });
       await publish(admin, session.shop);
     }
   }
