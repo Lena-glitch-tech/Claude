@@ -20,24 +20,27 @@ uploaded images come on top and are not counted. Competitors say "50+" or
 "200+ effects". "406 ready-made looks" and "34,000+ combinations" are true and
 can be checked against the code.
 
+Shopify's checker refuses the word "free" outside the pricing section, even for
+free shipping, so the copy below avoids it.
+
 ## App card subtitle (62 characters max)
 
 Holiday & sale decor that sells: 406 looks, no theme code
 
 ## App introduction (100 characters max)
 
-Seasonal decorations, free-shipping lights and countdowns that turn on by themselves, all year.
+Seasonal decorations, shipping-goal lights and countdowns that turn on by themselves, all year.
 
 ## App details (500 characters max)
 
-Dress your store for 29 occasions, from Christmas and Halloween to Diwali and Black Friday, in 14 styles: 406 ready-made looks and over 34,000 combinations of 12 falling effects and 7 garland types, plus your own images. Schedule the year once and each look turns on by itself. Boosters help sell: free-shipping lights with a second goal, a shipping cut-off timer, an advent calendar with products, daily flash-sale countdowns and numbers for each tool. Fast, accessible, no theme code.
+Dress your store for 29 occasions, from Christmas and Halloween to Diwali and Black Friday, in 14 styles: 406 ready-made looks and over 34,000 combinations of 12 falling effects and 7 garland types, plus your own images. Schedule the year once and each look turns on by itself. Boosters help sell: shipping-threshold lights with a second goal, a shipping cut-off timer, an advent calendar with products, daily flash-sale countdowns and numbers for each tool. Fast, accessible, no theme code.
 
 ## Feature list (80 characters max each)
 
 * 406 ready-made looks: 29 occasions × 14 styles, plus your own images
 * 34,000+ combinations of 12 falling effects and 7 garland types
 * Year-round schedule: each occasion turns on and off by itself
-* Free-shipping lights with a second goal for a free gift or extra discount
+* Shipping-threshold lights with a second goal: a gift or an extra discount
 * "Order within 2h 13m to ship today" cut-off timer, with holidays
 * Advent calendar with codes, products and your own pictures behind each door
 * Daily and weekly flash-sale countdowns on the promo bar
@@ -45,7 +48,7 @@ Dress your store for 29 occasions, from Christmas and Halloween to Diwali and Bl
 
 ## Search terms
 
-holiday decorations, christmas decorations, snow effect, halloween theme, seasonal banner, free shipping bar, countdown timer, advent calendar
+holiday decorations, christmas decorations, snow effect, halloween theme, seasonal banner, shipping bar, countdown timer, advent calendar
 
 ## Pricing (Partner Dashboard → Pricing)
 
