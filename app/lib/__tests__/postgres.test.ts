@@ -22,3 +22,14 @@ describe("production database schema", () => {
     expect(readFileSync(`${dir}/migration_lock.toml`, "utf8")).toContain('provider = "postgresql"');
   });
 });
+
+describe("database URL", async () => {
+  const { withConnectTimeout } = await import("../db-url");
+  it("gives PostgreSQL time to wake from a pause", () => {
+    expect(withConnectTimeout("postgres://u:p@h:5432/db")).toBe("postgres://u:p@h:5432/db?connect_timeout=45");
+    expect(withConnectTimeout("postgresql://u:p@h/db?sslmode=disable")).toBe("postgresql://u:p@h/db?sslmode=disable&connect_timeout=45");
+    expect(withConnectTimeout("postgres://h/db?connect_timeout=10")).toBe("postgres://h/db?connect_timeout=10");
+    expect(withConnectTimeout("file:dev.sqlite")).toBe("file:dev.sqlite");
+    expect(withConnectTimeout(undefined)).toBeUndefined();
+  });
+});

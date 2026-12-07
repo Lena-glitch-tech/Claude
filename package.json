@@ -17,7 +17,7 @@
     "generate:textures": "node scripts/generate-textures.mjs",
     "setup": "prisma generate && prisma migrate deploy",
     "start": "node server.mjs",
-    "setup:production": "prisma migrate deploy --schema prisma/postgres/schema.prisma",
+    "setup:production": "node scripts/migrate.mjs",
     "docker-start": "npm run setup:production && npm run start",
     "db:postgres-schema": "node scripts/postgres-schema.mjs",
     "typecheck": "tsc --noEmit",
