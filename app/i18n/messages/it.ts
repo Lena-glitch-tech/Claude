@@ -374,11 +374,10 @@ export const it: Messages = {
   "issue.element": "{element} in «{pack}» richiede un piano a pagamento.",
   "issue.uploads": "Le immagini personalizzate in «{pack}» richiedono un piano a pagamento.",
 
-  "login.title": "Accedi",
-  "login.shop": "Dominio del negozio",
-  "login.submit": "Accedi",
-  "login.missing": "Inserisci il dominio del tuo negozio per accedere",
-  "login.invalid": "Inserisci un dominio del negozio valido per accedere",
+  "login.title": "Apri Glintfox da Shopify",
+  "login.body": "Glintfox funziona all'interno del tuo pannello di controllo Shopify, quindi qui non serve accedere. Installalo dallo Shopify App Store oppure aprilo in App nel tuo pannello di controllo Shopify se è già installato.",
+  "login.store": "Shopify App Store",
+  "login.admin": "Apri il pannello di controllo Shopify",
 
   // Boosters, impact test, legal
   "nav.boosters": "Booster",

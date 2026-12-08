@@ -374,11 +374,10 @@ export const nl: Messages = {
   "issue.element": "{element} in ‘{pack}’ vereist een betaald abonnement.",
   "issue.uploads": "Eigen afbeeldingen in ‘{pack}’ vereisen een betaald abonnement.",
 
-  "login.title": "Inloggen",
-  "login.shop": "Winkeldomein",
-  "login.submit": "Inloggen",
-  "login.missing": "Vul je winkeldomein in om in te loggen",
-  "login.invalid": "Vul een geldig winkeldomein in om in te loggen",
+  "login.title": "Open Glintfox via Shopify",
+  "login.body": "Glintfox werkt in je Shopify-beheercentrum, dus je hoeft hier niet in te loggen. Installeer het via de Shopify App Store, of open het onder Apps in je Shopify-beheercentrum als het al geïnstalleerd is.",
+  "login.store": "Shopify App Store",
+  "login.admin": "Shopify-beheercentrum openen",
 
   // Boosters, impact test, legal
   "nav.boosters": "Boosters",

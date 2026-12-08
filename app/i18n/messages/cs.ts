@@ -374,11 +374,10 @@ export const cs: Messages = {
   "issue.element": "{element} v balíčku „{pack}“ vyžaduje placený tarif.",
   "issue.uploads": "Vlastní obrázky v balíčku „{pack}“ vyžadují placený tarif.",
 
-  "login.title": "Přihlásit se",
-  "login.shop": "Doména obchodu",
-  "login.submit": "Přihlásit se",
-  "login.missing": "Pro přihlášení zadejte doménu svého obchodu",
-  "login.invalid": "Pro přihlášení zadejte platnou doménu obchodu",
+  "login.title": "Otevřete Glintfox ze Shopify",
+  "login.body": "Glintfox funguje přímo v administraci Shopify, takže se tu nemusíte přihlašovat. Nainstalujte ho ze Shopify App Store, nebo ho otevřete v části Aplikace v administraci Shopify, pokud už je nainstalovaný.",
+  "login.store": "Shopify App Store",
+  "login.admin": "Otevřít administraci Shopify",
 
   // Boosters, impact test, legal
   "nav.boosters": "Boostery",

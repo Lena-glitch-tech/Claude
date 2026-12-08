@@ -389,11 +389,10 @@ export const en = {
   "issue.uploads": "Custom images in “{pack}” need a paid plan.",
 
   // Login
-  "login.title": "Log in",
-  "login.shop": "Shop domain",
-  "login.submit": "Log in",
-  "login.missing": "Please enter your shop domain to log in",
-  "login.invalid": "Please enter a valid shop domain to log in",
+  "login.title": "Open Glintfox from Shopify",
+  "login.body": "Glintfox works inside your Shopify admin, so there's nothing to log in to here. Install it from the Shopify App Store, or open it under Apps in your Shopify admin if it's already installed.",
+  "login.store": "Shopify App Store",
+  "login.admin": "Open Shopify admin",
 
   // Boosters, impact test, legal
   "nav.boosters": "Boosters",

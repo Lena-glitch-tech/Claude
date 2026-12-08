@@ -374,11 +374,10 @@ export const fr: Messages = {
   "issue.element": "{element} dans « {pack} » nécessite un forfait payant.",
   "issue.uploads": "Les images personnalisées dans « {pack} » nécessitent un forfait payant.",
 
-  "login.title": "Connexion",
-  "login.shop": "Domaine de la boutique",
-  "login.submit": "Se connecter",
-  "login.missing": "Saisissez le domaine de votre boutique pour vous connecter",
-  "login.invalid": "Saisissez un domaine de boutique valide pour vous connecter",
+  "login.title": "Ouvrir Glintfox depuis Shopify",
+  "login.body": "Glintfox fonctionne dans votre interface administrateur Shopify : aucune connexion n'est nécessaire ici. Installez-le depuis le Shopify App Store, ou ouvrez-le dans Applications de votre interface administrateur Shopify s'il est déjà installé.",
+  "login.store": "Shopify App Store",
+  "login.admin": "Ouvrir l'interface administrateur Shopify",
 
   // Boosters, impact test, legal
   "nav.boosters": "Boosters",

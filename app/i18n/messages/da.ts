@@ -374,11 +374,10 @@ export const da: Messages = {
   "issue.element": "{element} i “{pack}” kræver et betalt abonnement.",
   "issue.uploads": "Egne billeder i “{pack}” kræver et betalt abonnement.",
 
-  "login.title": "Log ind",
-  "login.shop": "Butiksdomæne",
-  "login.submit": "Log ind",
-  "login.missing": "Indtast dit butiksdomæne for at logge ind",
-  "login.invalid": "Indtast et gyldigt butiksdomæne for at logge ind",
+  "login.title": "Åbn Glintfox fra Shopify",
+  "login.body": "Glintfox fungerer i din Shopify-administrator, så du skal ikke logge ind her. Installer den fra Shopify App Store, eller åbn den under Apps i din Shopify-administrator, hvis den allerede er installeret.",
+  "login.store": "Shopify App Store",
+  "login.admin": "Åbn Shopify-administrator",
 
   // Boosters, impact test, legal
   "nav.boosters": "Boosters",

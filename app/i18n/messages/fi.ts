@@ -374,11 +374,10 @@ export const fi: Messages = {
   "issue.element": "{element} paketissa ”{pack}” vaatii maksullisen tilauksen.",
   "issue.uploads": "Omat kuvat paketissa ”{pack}” vaativat maksullisen tilauksen.",
 
-  "login.title": "Kirjaudu sisään",
-  "login.shop": "Kaupan verkkotunnus",
-  "login.submit": "Kirjaudu sisään",
-  "login.missing": "Kirjaudu sisään antamalla kauppasi verkkotunnus",
-  "login.invalid": "Kirjaudu sisään antamalla kelvollinen kaupan verkkotunnus",
+  "login.title": "Avaa Glintfox Shopifysta",
+  "login.body": "Glintfox toimii Shopify-hallintapaneelissasi, joten täällä ei tarvitse kirjautua. Asenna se Shopify App Storesta tai avaa se Shopify-hallintapaneelin Sovellukset-osiosta, jos se on jo asennettu.",
+  "login.store": "Shopify App Store",
+  "login.admin": "Avaa Shopify-hallintapaneeli",
 
   // Boosters, impact test, legal
   "nav.boosters": "Tehosteet",
