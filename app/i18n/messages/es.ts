@@ -374,11 +374,10 @@ export const es: Messages = {
   "issue.element": "{element} en «{pack}» requiere un plan de pago.",
   "issue.uploads": "Las imágenes personalizadas en «{pack}» requieren un plan de pago.",
 
-  "login.title": "Iniciar sesión",
-  "login.shop": "Dominio de la tienda",
-  "login.submit": "Iniciar sesión",
-  "login.missing": "Introduce el dominio de tu tienda para iniciar sesión",
-  "login.invalid": "Introduce un dominio de tienda válido para iniciar sesión",
+  "login.title": "Abre Glintfox desde Shopify",
+  "login.body": "Glintfox funciona dentro de tu panel de control de Shopify, así que aquí no hace falta iniciar sesión. Instálalo desde la Shopify App Store o ábrelo en Aplicaciones de tu panel de control de Shopify si ya está instalado.",
+  "login.store": "Shopify App Store",
+  "login.admin": "Abrir el panel de control de Shopify",
 
   // Boosters, impact test, legal
   "nav.boosters": "Boosters",

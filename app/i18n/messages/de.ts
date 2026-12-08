@@ -374,11 +374,10 @@ export const de: Messages = {
   "issue.element": "{element} in „{pack}“ erfordert einen kostenpflichtigen Tarif.",
   "issue.uploads": "Eigene Bilder in „{pack}“ erfordern einen kostenpflichtigen Tarif.",
 
-  "login.title": "Anmelden",
-  "login.shop": "Shop-Domain",
-  "login.submit": "Anmelden",
-  "login.missing": "Bitte gib zum Anmelden deine Shop-Domain ein",
-  "login.invalid": "Bitte gib zum Anmelden eine gültige Shop-Domain ein",
+  "login.title": "Glintfox über Shopify öffnen",
+  "login.body": "Glintfox läuft in deinem Shopify-Adminbereich, hier ist keine Anmeldung nötig. Installiere es über den Shopify App Store oder öffne es unter „Apps“ in deinem Shopify-Adminbereich, wenn es schon installiert ist.",
+  "login.store": "Shopify App Store",
+  "login.admin": "Shopify-Adminbereich öffnen",
 
   // Boosters, impact test, legal
   "nav.boosters": "Booster",

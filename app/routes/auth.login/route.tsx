@@ -1,51 +1,49 @@
-import { useState } from "react";
-import type { ActionFunctionArgs, LoaderFunctionArgs } from "@remix-run/node";
-import { Form, useActionData, useLoaderData } from "@remix-run/react";
-import { AppProvider as PolarisAppProvider, Button, Card, FormLayout, Page, Text, TextField } from "@shopify/polaris";
+import type { LoaderFunctionArgs } from "@remix-run/node";
+import { useLoaderData } from "@remix-run/react";
+import { AppProvider as PolarisAppProvider, BlockStack, Button, Card, InlineStack, Page, Text } from "@shopify/polaris";
 import polarisStyles from "@shopify/polaris/build/esm/styles.css?url";
-import { LoginErrorType } from "@shopify/shopify-app-remix/server";
 import { langFromAcceptLanguage } from "@glintfox/core";
 import { login } from "../../shopify.server";
 import { messagesFor, polarisFor } from "../../i18n/lang.server";
-import type { Messages } from "../../i18n/en";
+import { appStoreUrl } from "../../lib/app-store";
 import { Logo } from "../../components/Brand";
 
 export const links = () => [{ rel: "stylesheet", href: polarisStyles }];
 
-function errorMessage(loginErrors: { shop?: LoginErrorType } | null, m: Messages) {
-  if (loginErrors?.shop === LoginErrorType.MissingShop) return m["login.missing"];
-  if (loginErrors?.shop === LoginErrorType.InvalidShop) return m["login.invalid"];
-  return undefined;
-}
-
-const langOfRequest = (request: Request) => langFromAcceptLanguage(request.headers.get("accept-language")) ?? "en";
-
+/**
+ * Reached only when the app is opened outside Shopify (no ?shop=). App Store rules
+ * forbid asking merchants to type their store address, so instead of a shop-domain
+ * form this page points them to the App Store listing and their Shopify admin.
+ */
 export const loader = async ({ request }: LoaderFunctionArgs) => {
-  const lang = langOfRequest(request);
+  // With ?shop=… this throws the redirect into Shopify's OAuth flow.
+  await login(request);
+  const lang = langFromAcceptLanguage(request.headers.get("accept-language")) ?? "en";
   const m = messagesFor(lang);
-  return { error: errorMessage(await login(request), m), polarisTranslations: polarisFor(lang), text: { title: m["login.title"], shop: m["login.shop"], submit: m["login.submit"] } };
+  return {
+    polarisTranslations: polarisFor(lang),
+    appStoreUrl: appStoreUrl(),
+    text: { title: m["login.title"], body: m["login.body"], store: m["login.store"], admin: m["login.admin"] },
+  };
 };
-export const action = async ({ request }: ActionFunctionArgs) => ({ error: errorMessage(await login(request), messagesFor(langOfRequest(request))) });
 
 export default function Auth() {
-  const loaderData = useLoaderData<typeof loader>();
-  const actionData = useActionData<typeof action>();
-  const [shop, setShop] = useState("");
-  const error = actionData?.error ?? loaderData.error;
+  const { polarisTranslations, appStoreUrl: storeUrl, text } = useLoaderData<typeof loader>();
   return (
-    <PolarisAppProvider i18n={loaderData.polarisTranslations}>
+    <PolarisAppProvider i18n={polarisTranslations}>
       <Page narrowWidth>
         <div style={{ display: "flex", justifyContent: "center", padding: "32px 0 24px" }}>
           <Logo width={180} />
         </div>
         <Card>
-          <Form method="post">
-            <FormLayout>
-              <Text variant="headingMd" as="h2">{loaderData.text.title}</Text>
-              <TextField type="text" name="shop" label={loaderData.text.shop} helpText="example.myshopify.com" value={shop} onChange={setShop} autoComplete="on" error={error} />
-              <Button submit>{loaderData.text.submit}</Button>
-            </FormLayout>
-          </Form>
+          <BlockStack gap="400">
+            <Text variant="headingMd" as="h1">{text.title}</Text>
+            <Text as="p">{text.body}</Text>
+            <InlineStack gap="300">
+              <Button variant="primary" url={storeUrl}>{text.store}</Button>
+              <Button url="https://admin.shopify.com">{text.admin}</Button>
+            </InlineStack>
+          </BlockStack>
         </Card>
       </Page>
     </PolarisAppProvider>
