@@ -23,6 +23,12 @@ scopes = "read_themes,read_products,write_files,read_locales,write_pixels,read_c
 [auth]
 redirect_urls = [ "https://example.com/auth/callback", "https://example.com/auth/shopify/callback" ]
 
+# Servers that the storefront code (theme app extension, web pixel) contacts. The only one
+# is the app's own server, for booster numbers (/api/stats) and impact-test results
+# (/api/uplift): set it to application_url's origin. Required since December 8, 2026.
+[network_access]
+allowed_sources = [ "https://example.com" ]
+
 [webhooks]
 api_version = "2026-10"
 
