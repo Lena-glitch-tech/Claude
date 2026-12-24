@@ -85,7 +85,7 @@ const path=$('hump'),done=$('done'),dot=$('dot'),len=path.getTotalLength(),S=[[0
 done.style.strokeDasharray=len;let raf=0,t0=0;
 const put=p=>{const q=path.getPointAtLength(len*p);dot.setAttribute('cx',q.x);dot.setAttribute('cy',q.y);done.style.strokeDashoffset=len*(1-p)};put(0);
 const stop=(m,b)=>{cancelAnimationFrame(raf);raf=0;$('say').textContent=m;$('ride').textContent=b};
-const tick=n=>{const s=(n-t0)/1000;if(s>=90){put(1);return stop('You stayed with it. That counts.','Ride another')}put(s/90);const m=S.filter(x=>x[0]<=s).pop()[1];if($('say').textContent!==m)$('say').textContent=m;raf=requestAnimationFrame(tick)};
+const tick=n=>{const s=Math.max(0,n-t0)/1000;if(s>=90){put(1);return stop('You stayed with it. That counts.','Ride another')}put(s/90);const m=S.filter(x=>x[0]<=s).pop()[1];if($('say').textContent!==m)$('say').textContent=m;raf=requestAnimationFrame(tick)};
 $('ride').addEventListener('click',()=>{if(raf){put(0);return stop("You don't have to fight it. Just watch it move.",'Ride the wave')}t0=performance.now();$('ride').textContent='Stop';raf=requestAnimationFrame(tick)});
 }</script>
 </body></html>
