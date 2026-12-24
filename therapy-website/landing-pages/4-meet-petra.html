@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Petra, holistic therapy: version 4, Meet Petra</title>
+<meta name="description" content="Meet Petra and pick a time for a free 15-minute chat.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#2a3216;--soft:#59603f;--olive:#414c22;--butter:#fae69c;--sky:#cfe2ee;--pink:#f3cfc4;--g:14px;--r:30px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:#fff;color:var(--ink);font:18px/1.55 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip;padding-bottom:0}
+img{display:block;width:100%;height:100%;object-fit:cover}
+h1,h2,h3{font-weight:500;line-height:1.02;letter-spacing:-.035em;margin:0;text-wrap:balance}
+h1{font-size:clamp(56px,9.4vw,148px)}h2{font-size:clamp(36px,4.8vw,70px)}h3{font-size:27px;letter-spacing:-.02em;line-height:1.12}
+p{margin:0 0 .9em;text-wrap:pretty}a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid #c4492b;outline-offset:3px}
+.fill{text-decoration:underline dotted;text-decoration-thickness:2px;text-underline-offset:4px}
+.page{max-width:1440px;margin:auto;padding-inline:var(--g)}
+.top{display:flex;align-items:center;gap:26px;padding:14px 10px}.top>a:first-child{font-size:27px;font-weight:600;letter-spacing:-.04em;text-decoration:none;margin-right:auto}.top nav{display:flex;gap:24px}.top nav a{text-decoration:none;padding:10px 0}.top nav a:hover{text-decoration:underline}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 26px;border-radius:99px;background:var(--ink);color:#fff;text-decoration:none;font:600 18px/1.2 "Familjen Grotesk",sans-serif;border:0;cursor:pointer}.btn:hover{background:var(--olive)}
+.bento{display:grid;gap:var(--g);grid-template-columns:repeat(12,minmax(0,1fr))}
+.t{border-radius:var(--r);padding:clamp(22px,2.3vw,36px);overflow:hidden;position:relative}
+.hello{grid-column:span 8;min-height:min(740px,80vh);isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background:#59603f}
+.hello img{position:absolute;inset:0;z-index:-2;object-position:50% 25%}.hello::before{content:"";position:absolute;inset:35% 0 0;z-index:-1;background:linear-gradient(transparent,rgba(28,34,12,.86))}
+.hello p{font-size:clamp(19px,1.7vw,24px);line-height:1.4;max-width:31em;margin:18px 0 0}
+.side{grid-column:span 4;display:grid;gap:var(--g);grid-template-rows:1fr auto}
+.pick{background:var(--butter);display:flex;flex-direction:column}.pick h2{font-size:clamp(30px,2.7vw,42px)}.pick>p{margin:12px 0 18px}
+.pick fieldset{border:0;margin:0 0 16px;padding:0}.pick legend{padding:0;font-weight:600;margin-bottom:8px}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.slots label{position:relative;cursor:pointer}.slots input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.slots span{display:grid;place-items:center;min-height:46px;border-radius:14px;background:#fff;font-weight:500;font-size:17px;text-align:center}.slots label:hover span{background:#fff6d6}.slots input:checked+span{background:var(--ink);color:#fff}.slots input:focus-visible+span{outline:3px solid #c4492b;outline-offset:2px}
+.pick .btn{margin-top:auto}.pick small{font-size:15px;margin-top:10px;text-align:center}
+.mini{background:var(--sky)}.mini p{margin:8px 0 0}
+section{margin-top:clamp(70px,9vw,140px)}
+.head{padding-inline:10px;max-width:900px;margin-bottom:34px}.head p{font-size:20px;color:var(--soft);margin:18px 0 0;max-width:34em}
+.mins{display:grid;grid-template-columns:2fr 6fr 5fr 2fr;gap:6px}
+.mins div{border-radius:22px;padding:22px;min-height:250px;display:flex;flex-direction:column}.mins b{font-size:20px;font-weight:600;margin-bottom:auto}.mins p{margin:26px 0 0;font-size:18px;line-height:1.4}
+.letter{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--g)}
+.letter .txt{grid-column:span 7;background:var(--olive);color:#f3f2dd;padding:clamp(28px,5vw,80px)}.letter .txt p{font-size:clamp(21px,1.9vw,27px);line-height:1.42;letter-spacing:-.01em}.letter .txt p:last-child{margin:0}
+.letter .pic{grid-column:span 5;padding:0;min-height:420px}
+.way{grid-column:span 4;padding:0;display:flex;flex-direction:column;text-decoration:none;background:var(--c)}.way figure{margin:0;height:clamp(240px,24vw,370px);overflow:hidden}.way img{transition:transform .6s}.way:hover img{transform:scale(1.04)}.way div{padding:26px 28px 30px;display:flex;flex-direction:column;flex:1}.way h3{font-size:34px;margin-bottom:12px}.way b{margin-top:auto;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.fees{grid-column:span 7;background:var(--sky)}.fees h2,.ask h2{margin-bottom:26px;font-size:clamp(32px,3.4vw,50px)}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:16px 0;border-top:1.5px solid rgba(42,50,22,.25);font-weight:400;vertical-align:baseline}th{font-size:21px;font-weight:500}td:last-child{text-align:right;font-size:21px}
+.ask{grid-column:span 5;background:var(--pink)}details{border-top:1.5px solid rgba(42,50,22,.25)}summary{padding:16px 0;cursor:pointer;font-size:20px;font-weight:500;line-height:1.3}details p{padding-left:20px}
+footer{margin-top:clamp(70px,9vw,130px);background:var(--ink);color:#e6e8cf;padding:clamp(40px,5vw,70px) 0 110px}footer .in{max-width:1440px;margin:auto;padding-inline:24px;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}footer .help{font-size:22px;line-height:1.4}
+.stick{position:fixed;z-index:9;left:50%;bottom:16px;transform:translate(-50%,140%);background:#fff;border-radius:99px;box-shadow:0 14px 44px rgba(42,50,22,.35);padding:8px 8px 8px 24px;display:flex;gap:18px;align-items:center;white-space:nowrap;transition:transform .35s;visibility:hidden}.stick.on{transform:translate(-50%,0);visibility:visible}.stick .btn{min-height:46px;padding:8px 22px}
+@media(max-width:940px){.top nav{display:none}.hello,.side,.letter .txt,.letter .pic,.way,.fees,.ask{grid-column:1/-1}.hello{min-height:78vh}.mins{grid-template-columns:minmax(0,1fr)}.mins div{min-height:0}.mins div:nth-child(2){padding-bottom:64px}.mins div:nth-child(3){padding-bottom:48px}.mins p{margin-top:10px}footer .in{grid-template-columns:minmax(0,1fr)}.stick{width:calc(100% - 24px);justify-content:space-between;padding-left:20px}.stick span{overflow:hidden;text-overflow:ellipsis}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<!-- Review bar: delete before launch -->
+<style>.rv{background:#1c1c1c;color:#fff;font:500 14px/1.4 system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding:6px 18px}.rv>*{flex:none;min-width:auto}.rv a{color:#fff;padding:7px 0;text-decoration:none;white-space:nowrap}.rv a:hover,.rv a[aria-current]{text-decoration:underline;text-underline-offset:5px}.rv span{margin-left:auto;color:#cfcfcf}@media(max-width:860px){.rv{flex-wrap:nowrap;overflow-x:auto}.rv span{margin:0;white-space:nowrap}}</style>
+<nav class="rv" aria-label="Design versions"><a href="index.html">All versions</a><a href="1-quiet-editorial.html">1 Quiet editorial</a><a href="2-dawn-to-dusk.html">2 Dawn to dusk</a><a href="3-gentle-guide.html">3 Gentle guide</a><a href="4-meet-petra.html" aria-current=page>4 Meet Petra</a><a href="5-recovery-first.html">5 Recovery first</a><span>Stock photos. The person shown is not Petra. Dotted text needs her details.</span></nav>
+<div class="page">
+<header class="top"><a href="#">Petra</a><nav aria-label="Main"><a href="#ways">Ways to work</a><a href="#call">The first call</a><a href="#fees">Fees</a></nav><a class="btn" href="#pick">Free chat</a></header>
+<main>
+<div class="bento">
+<div class="t hello"><img src="../img/portrait.jpg" alt="Placeholder portrait, to be replaced with a photo of Petra"><h1>Hi, I'm Petra.</h1><p>I'm a therapist in <span class="fill">Suburb</span>. I help people with addiction, anxiety, depression and trauma feel like themselves again.</p></div>
+<div class="side"><form class="t pick" id="pick"><h2>Let's have a chat first</h2><p>Fifteen minutes, free. If we don't click, no hard feelings.</p>
+<fieldset><legend>Day</legend><div class="slots" id="days"></div></fieldset><fieldset><legend>Time</legend><div class="slots" id="times"></div></fieldset>
+<button class="btn" id="hold">Pick a time</button><small id="note" role="status">Sample times. The live site would show Petra's real calendar.</small></form>
+<div class="t mini"><h3>Not ready to talk yet?</h3><p>That's fine. <a href="../mockup/start.html#book">Send me a message</a> instead, as short as you like.</p></div></div>
+</div>
+
+<section id="call"><div class="head"><h2>Here's exactly how the 15 minutes go</h2><p>First calls feel awkward for everyone, so here's what to expect.</p></div>
+<div class="mins"><div style="background:var(--pink)"><b>2 min</b><p>Hello. We check it's a good time and place for you to talk.</p></div><div style="background:var(--butter)"><b>6 min</b><p>You tell me what's going on. Rambling is welcome. So are long pauses, and so is "I don't know".</p></div><div style="background:var(--sky)"><b>5 min</b><p>Your questions: how I work, what it costs, whether I've helped with something like this before.</p></div><div style="background:#dfe5c6"><b>2 min</b><p>We decide what's next. "I'll think about it" is a fine answer.</p></div></div></section>
+
+<section class="letter"><div class="t txt"><p>You might have tried a few things already. An app, a book, a therapist who wasn't quite right. You might be very good at looking fine.</p><p>I don't think you're broken. I think you've been coping, with whatever you had.</p><p>I work with talk therapy first. If your body needs attention too, we can use breath and gentle movement. And if you feel drawn to it, I also offer shamanic energy medicine. You choose what we use.</p><p class="fill">Draft letter. Petra to rewrite it in her own voice and sign it.</p></div><div class="t pic"><img src="../img/hands.jpg" alt="Hands holding a small brass singing bowl"></div></section>
+
+<section id="ways"><div class="head"><h2>What we might do together</h2></div><div class="bento">
+<a class="t way" style="--c:#dfe5c6" href="../mockup/talk-therapy.html"><figure><img src="../img/room.jpg" alt="A sunlit room with armchairs and plants"></figure><div><h3>Talk</h3><p>Evidence-based therapy such as CBT, ACT and trauma-informed work. This is where most people start.</p><b>Talk therapy</b></div></a>
+<a class="t way" style="--c:var(--pink)" href="../mockup/breath-movement.html"><figure><img src="../img/breath.jpg" alt="A person sitting cross-legged on a yoga mat"></figure><div><h3>Breathe and move</h3><p>Small yoga-based practices for a body that's been on alert for too long. No flexibility required.</p><b>Breath &amp; movement</b></div></a>
+<a class="t way" style="--c:#e4dcec" href="../mockup/energy-medicine.html"><figure><img src="../img/candle.jpg" alt="Candlelight in a dim room"></figure><div><h3>Rest and reconnect</h3><p>Shamanic energy medicine: a quiet, spiritual, complementary practice. Only if it speaks to you.</p><b>Energy medicine</b></div></a></div></section>
+
+<section class="bento"><div class="t fees" id="fees"><h2>What it costs</h2><table><tr><th scope="row">First chat</th><td>15 min</td><td>Free</td></tr><tr><th scope="row">Talk therapy</th><td>50 min</td><td class="fill">$___</td></tr><tr><th scope="row">Breath &amp; movement</th><td class="fill">60 min</td><td class="fill">$___</td></tr><tr><th scope="row">Energy medicine</th><td class="fill">75 min</td><td class="fill">$___</td></tr></table><p class="fill" style="margin:18px 0 0">Rebates and registration details, once Petra confirms them.</p></div>
+<div class="t ask"><h2>You might be wondering</h2><details><summary>Do I need to stop drinking or using first?</summary><p>No. Come as you are. If stopping suddenly could be unsafe, I'll help you speak to a GP or detox service.</p></details><details><summary>Is the spiritual side compulsory?</summary><p>Not at all. Many people only ever talk.</p></details><details><summary>What if we're not a good fit?</summary><p>I'll tell you honestly, and suggest someone who might be.</p></details><details><summary>Can we meet online?</summary><p>Yes, anywhere in Australia.</p></details></div></section>
+</main></div>
+<footer><div class="in"><p class="help">Can't wait for a call? Lifeline is there day and night on <span style="white-space:nowrap">13 11 14</span>. In an emergency, call 000. For alcohol and drug support, call <span style="white-space:nowrap">1800 250 015</span>.</p><p>Petra, holistic therapy<br><span class="fill">Email</span><br><span class="fill">Phone</span></p><p>I acknowledge the <span class="fill">Traditional Custodians</span> of the land where I live and work, and pay my respects to Elders past and present.</p></div></footer>
+<div class="stick" id="stick"><span id="stxt">15 minutes, free</span><a class="btn" href="#pick">Pick a time</a></div>
+<script>{
+const $=i=>document.getElementById(i),fmt=new Intl.DateTimeFormat('en-AU',{weekday:'short',day:'numeric'}),days=[];
+for(let d=new Date();days.length<3;){d.setDate(d.getDate()+1);if(d.getDay()%6)days.push(fmt.format(d))}
+const make=(id,name,list)=>$(id).innerHTML=list.map(v=>`<label><input type="radio" name="${name}" value="${v}"><span>${v}</span></label>`).join('');
+make('days','day',days);make('times','time',['9:30 am','12:15 pm','5:45 pm']);
+const val=n=>document.querySelector(`[name=${n}]:checked`)?.value;
+$('pick').addEventListener('change',()=>{const d=val('day'),t=val('time');$('hold').textContent=d&&t?`Book ${d}, ${t}`:'Pick a time';$('stxt').textContent=d&&t?`${d}, ${t}`:'15 minutes, free'});
+$('pick').addEventListener('submit',e=>{e.preventDefault();$('note').textContent=val('day')&&val('time')?"Lovely. This is a design preview, so nothing was booked.":'Please choose a day and a time first.'});
+const seen=new IntersectionObserver(([e])=>$('stick').classList.toggle('on',!e.isIntersecting&&e.boundingClientRect.top<0));seen.observe($('pick'));
+}</script>
+</body></html>

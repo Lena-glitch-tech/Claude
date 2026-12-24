@@ -23,7 +23,7 @@
 | Who she helps | "Healing from addictions and other mental health issues: anxiety, depression, trauma" |
 | Approaches | Western/"talk" therapy · yoga (breath & movement) · shamanic energy medicine |
 | What she wants pages on | Each modality, specifically a page on shamanic energy medicine |
-| How she wants energy medicine explained | In "good language… so that it speaks to everybody" (she pointed to Deeper Well Therapy and the GoodTherapy article) |
+| How she wants energy medicine explained | In "good language… so that it speaks to everybody" (this message came right before her Sanctuary at Sedona link, so she most likely means their wording; worth confirming with her) |
 | Design notes she liked | One main palette with a subtle accent per modality (**sage = talk, terracotta = breath & movement, muted plum = energy medicine**); soft serif + clean sans; lots of white space; nature textures and real photos (no "head in hands" stock); rounded, organic shapes; easy booking on every page ("Not sure which approach is right for you? Let's talk."); crisis line in the footer |
 | Structure notes she liked | One idea tying it all together; let people go straight to what they came for (simple menu labels); present psychological therapy as evidence-based and energy work as complementary |
 | Palettes she was shown | Earth & sage, Ocean calm, Dusk, Warm sand. Her mockup used **Earth & sage** as the base |
@@ -57,7 +57,7 @@ Colours below were measured from the live sites.
   - About section with a bulleted qualifications list.
 - **Avoid:** the all-dark, ceremonial look. It suits a ceremony business but would make Petra's clinical work look less credible. Very spiritual vocabulary ("rapéh, icaros, chakapa") with no explanation.
 
-### 3.2 Deeper Well Therapy, Shamanic Energy Medicine page (deeperwelltherapy.com): *the "good language" Petra liked*
+### 3.2 Deeper Well Therapy, Shamanic Energy Medicine page (deeperwelltherapy.com): *bridging shamanic work and psychology*
 - **What it is:** US psychotherapist who trained in the Four Winds / Q'ero shamanic energy medicine lineage.
 - **Look:** deep crimson `#87080F`, handwritten Caveat headings, Lato body, emoji in headings. Visually busy; the design isn't the reason to look at it.
 - **Borrow (the language strategy, not the wording):**
@@ -90,7 +90,7 @@ Colours below were measured from the live sites.
 - **Borrow:**
   - "My work is not about replacing medical care or promising remission." **A clear, respectful boundary statement.** ✅ *same principle in the energy medicine note*
   - Lived experience told briefly and with hope ("I know what it feels like… I also know what it feels like to no longer live that way").
-- **Avoid:** script fonts (readability), testimonials only from "Anon", a 2020 copyright (looks abandoned).
+- **Avoid:** script fonts (readability), an anonymous testimonial, a 2020 copyright (looks abandoned).
 
 ### 3.6 Embodied Minds (embodiedminds.com.au/psychotherapy): *how to explain body-based work credibly*
 - **Look:** warm sand `#D9C6AD`, linen `#ECE0D3`, rust `#A14B37`.
@@ -124,17 +124,20 @@ Colours below were measured from the live sites.
   - "Confidential · No obligation" microcopy under buttons. ✅ *reassurance line under hero buttons*
 - **Avoid:** title-case headings everywhere; a residential-rehab tone (Petra is a 1:1 practitioner).
 
-### 3.10 The Sanctuary at Sedona (sanctuary.net): *integrating energy medicine in an addiction program*
+### 3.10 The Sanctuary at Sedona (sanctuary.net): *most likely the "good language" Petra meant*
+- **What it is:** a US residential program for addiction, trauma and mental health that uses clinical therapy **and** energy medicine, which is the same mix as Petra. She sent it straight after writing "they have used good language to explain what shamanic energy med is so that it speaks to everybody".
 - **Look:** indigo `#4A489D`, warm yellow buttons, Lato; big desert landscape hero.
 - **Borrow:**
-  - Two clearly labelled groups, **"Clinical therapies"** and **"Integrative treatments"**. This is the same honest split Petra needs.
-  - It lists energy medicine, breathwork, yoga and meditation as **complementary** to evidence-based care.
-  - "Speak with admissions" + phone in the hero; team cards with credentials after names.
-- **Avoid:** pseudo-scientific claims ("heal trauma on a cellular level", "biofield… blockages"). In Australia, claims like these about health outcomes can breach consumer law and practitioner codes. Also avoid the sales-heavy "more than any other centre" tone.
+  - **"How it feels to you."** Their energy medicine page puts each traditional term next to an everyday feeling: an *imprint* is "the stuck feeling", *heavy energy* is weight on the shoulders, *soul retrieval* is feeling whole again. This is the part that speaks to everybody. *Used in landing page 2.*
+  - The whole-person thread: people are more than their trauma, brain chemistry or history.
+  - Two clearly labelled groups, "Clinical therapies" and "Integrative treatments".
+- **Leave out:** the scientific claims around it (biofield as a clinical fact, "cellular repair", energy imprints causing addiction or PTSD). They aren't established science, and in Australia health claims like these can breach consumer law and practitioner codes. Keep the feeling words, drop the science words.
 
-### 3.11 Tribe 180 (tribe180.com.au): *what not to do*
-- **Look:** navy `#162B6F` + periwinkle `#B0BFEF`, Oswald all-caps; Wix template, many broken images.
-- **Take-away:** it offers addiction groups, couples work and "holistic healing" but feels cold and dated: no clear hero message, broken images, generic blue. **This is a useful "avoid" reference** for Petra: clinical blue plus clutter feels anxious, not safe.
+### 3.11 Tribe 180 (tribe180.com.au): *local, addiction-focused, group work*
+- **What it is:** Northern Beaches and Inner West Sydney psychotherapy, counselling and holistic healing, with addiction, co-dependency and couples work, groups and workshops. Close to Petra's field.
+- **Look:** warm, human photos: people wrapped in blankets at sunset, wheat fields, a circle of chairs, a group sitting together in the hills. Navy `#162B6F` and periwinkle `#B0BFEF` text on white. *I saw its photos and text, but its stylesheet was blocked, so don't take this as a full review of its layout. An earlier version of this guide wrongly called it cold, with broken images.*
+- **Borrow:** the feeling of **people together outdoors**; addiction named openly and specifically; groups and workshops as a possible later offer; online sessions across Australia. *Landing page 5 picks up the "not alone" feeling with two people walking a mountain path.*
+- **Ask Petra:** what spoke to her here, the photos, the groups or the directness? The blue on white goes against her own colour note, so it's probably not the palette.
 
 ### 3.12 GoodTherapy: Shamanic journeying & psycho-shamanic therapy
 - Couldn't be opened (bot protection). Petra referenced it as background on the modality. Next step: Petra pastes the parts she liked, or we read it in a normal browser.

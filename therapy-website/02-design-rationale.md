@@ -17,7 +17,7 @@ Petra's 4-page PDF was a strong starting point, so v1 keeps its bones (the headl
 | **Trust** | None above the fold | **Credentials strip** under the hero | Temple of the Soul and Byron Private both answer "is this person qualified?" in the first scroll |
 | **Empathy** | Went straight to services | **"Something isn't working the way it used to"** section in the visitor's words | Grounded Presence and Carmel Catanuto connect emotionally *before* explaining methods |
 | **The "why"** | A placeholder paragraph | **Mind · Body · Spirit diagram** + draft copy | Her notes said "one idea that ties it together… without that thread the site can feel like three separate businesses" |
-| **Energy medicine** | One placeholder paragraph | Plain-language explanation, **"If you're more of a sceptic"** panel, "what it can feel like", safety FAQ | She asked for language "that speaks to everybody" (the Deeper Well approach) |
+| **Energy medicine** | One placeholder paragraph | Plain-language explanation, **"If you're more of a sceptic"** panel, "what it can feel like", safety FAQ | She asked for language "that speaks to everybody" (Sanctuary at Sedona and Deeper Well both do this) |
 | **Breath page** | Static | A working **one-minute breath exercise** | Lets visitors *feel* the modality instead of reading about it |
 | **Fees & FAQs** | Scattered | One **Fees, FAQs & booking** page with a booking form | Fees and FAQs are among the most visited pages on therapy sites; the inspiration clinics all make fees easy to find |
 | **About** | Teaser only | A full page: story, values, qualifications, "the person behind the practice" | Borrowed from House of Yoga Psychology's "personal behind the professional" |
@@ -35,7 +35,7 @@ I kept Petra's own headline because it does the job her notes asked for: one ide
 - **Mind · Body · Spirit diagram:** three overlapping circles meeting at "You".
 
 ### 2.2 Colour system
-- **Base: Earth & sage** (her chosen palette). Calm and grounded, and avoids the two traps named in her notes: clinical white-and-blue (Tribe 180 shows how cold that feels) and heavy mystical purple (it undermines clinical credibility).
+- **Base: Earth & sage** (her chosen palette). Calm and grounded, and avoids the two traps named in her notes: clinical white-and-blue and heavy mystical purple (it undermines clinical credibility).
 - **One accent per approach** (sage / terracotta / plum), exactly as her notes suggested. Each approach page tints its hero, section labels, ticks and buttons with its accent. **The logo, header, main "Book a free chat" button and footer stay identical**, so it always feels like one practice.
 - **Small coloured dots in the menu** echo the accents, so visitors learn the colour code without being told.
 - **Accessibility:** every text/background pair passes WCAG AA. Buttons use the *deep* shade of each accent because white text on mid-sage (4.3:1) or terracotta (3.1:1) fails; on the deep shades it's 6.9:1, 5.7:1 and 10:1.

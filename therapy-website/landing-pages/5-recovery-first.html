@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Petra, holistic therapy: version 5, Recovery first</title>
+<meta name="description" content="Addiction and recovery therapy with Petra, for you or for someone you love.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500..800&family=Figtree:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#27130d;--clay:#e0704c;--blush:#ffdccd;--rose:#f7b79d;--soft:#6a4a3e;--head:"Gabarito",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:#fff;color:var(--ink);font:18px/1.6 "Figtree",system-ui,sans-serif;overflow-x:clip}
+img{display:block;width:100%;height:100%;object-fit:cover}
+h1,h2,h3{font-family:var(--head);font-weight:700;line-height:.98;letter-spacing:-.03em;margin:0;text-wrap:balance}
+h1{font-size:clamp(52px,8.6vw,136px)}h2{font-size:clamp(38px,5.6vw,84px)}h3{font-size:28px;line-height:1.1;letter-spacing:-.015em}
+p{margin:0 0 1em;text-wrap:pretty}a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px #fff}
+.wrap{max-width:1320px;margin:auto;padding-inline:clamp(18px,4vw,52px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:12px 30px;border-radius:16px;background:var(--ink);color:#fff;font:600 19px/1.2 "Figtree",sans-serif;text-decoration:none;border:0;cursor:pointer}.btn:hover{background:#4a2517}.btn.l{background:#fff;color:var(--ink)}.btn.l:hover{background:var(--blush)}
+.fill{text-decoration:underline dotted;text-decoration-thickness:2px;text-underline-offset:4px}
+.hero{background:var(--clay);overflow:hidden}
+.top{display:flex;align-items:center;gap:24px;padding-block:18px}.top>a:first-child{font:700 28px var(--head);text-decoration:none;margin-right:auto}.top nav{display:flex;gap:24px;font-weight:500}.top nav a{text-decoration:none;padding:10px 0}.top nav a:hover{text-decoration:underline}
+.who{display:inline-flex;background:rgba(39,19,13,.14);border-radius:18px;padding:5px;margin:clamp(24px,4vw,56px) 0 26px;border:0}.who legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.who label{position:relative;cursor:pointer}.who input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}.who span{display:block;padding:12px 20px;border-radius:14px;font-weight:600;font-size:17px}.who input:checked+span{background:#fff}.who input:focus-visible+span{outline:3px solid var(--ink)}
+.hero h1{max-width:9.4em;min-height:1.96em}
+.hero .low{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(28px,5vw,80px);align-items:end;margin-top:clamp(26px,4vw,52px)}
+.hero .low>div{padding-bottom:clamp(40px,6vw,88px)}.hero .low p{font-size:21px;line-height:1.5;max-width:27em}.hero figure{margin:0;height:clamp(300px,36vw,520px);border-radius:32px 32px 0 0;overflow:hidden}
+.pad{padding-block:clamp(72px,10vw,150px)}
+.true .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(32px,6vw,100px)}
+.true ul{list-style:none;margin:0;padding:0;font:600 clamp(23px,2.4vw,34px)/1.25 var(--head);letter-spacing:-.015em}.true li{padding:22px 0;border-bottom:3px solid var(--rose)}.true li:first-child{padding-top:4px}
+.true .wrap>div p{font-size:20px;margin-top:24px;color:var(--soft)}
+.wave{background:var(--ink);color:#ffe9df}.wave .hd{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px 70px;align-items:end}.wave .hd p{margin:0;font-size:20px;color:#f3cdbd}
+.sea{overflow:visible;margin:clamp(24px,4vw,48px) 0 0;display:block;width:100%;height:auto}
+.say{font:600 clamp(24px,3vw,42px)/1.2 var(--head);min-height:2.5em;margin:16px 0 22px;max-width:22em}
+.row{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center}.row small{font-size:16px;color:#f3cdbd;max-width:34em}
+.how{background:var(--blush)}.how .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:44px}
+.card{background:#fff;border-radius:28px;overflow:hidden;display:flex;flex-direction:column}.card figure{margin:0;height:230px}.card img[src*=breath]{object-position:50% 10%}.card div{padding:28px 30px 32px}.card p{margin:12px 0 0}.card.big{grid-column:1/-1;flex-direction:row}.card.big figure{height:auto;min-height:380px;flex:1}.card.big div{flex:1;padding:clamp(28px,4vw,60px)}.card.big h3{font-size:clamp(32px,3.6vw,52px)}.card ul{padding-left:20px;margin:18px 0 0}.card li{margin-bottom:6px}
+.safe{background:#fff;border:3px solid var(--ink);border-radius:28px;padding:clamp(24px,3.4vw,46px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:20px 60px;margin-top:18px}.safe p:last-child{margin:0}
+.me .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,100px);align-items:center}.me figure{margin:0;border-radius:32px;overflow:hidden;aspect-ratio:1}.me p{font-size:20px;margin-top:22px}
+.faq{margin-top:28px}details{border-bottom:2px solid var(--rose)}summary{cursor:pointer;padding:18px 0;font-weight:600;font-size:20px}details p{padding-left:20px;font-size:18px!important;margin:0 0 18px!important}
+.end{background:var(--clay)}.end .wrap{display:flex;flex-wrap:wrap;gap:30px;justify-content:space-between;align-items:end}.end h2{max-width:9em}.end .row{gap:14px}
+footer{background:var(--ink);color:#f3cdbd;padding-block:56px}.lines{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding-bottom:36px;border-bottom:1px solid #6a4a3e;margin-bottom:28px}.lines a{display:block;font:700 26px/1.2 var(--head);color:#fff;text-decoration:none}.lines a:hover{text-decoration:underline}
+@media(max-width:860px){.top nav{display:none}.hero .low,.true .wrap,.wave .hd,.how .g,.safe,.me .wrap{grid-template-columns:minmax(0,1fr)}.hero .low>div{padding-bottom:0}.card.big{flex-direction:column}.card.big figure{min-height:250px;flex:none}.lines{grid-template-columns:repeat(2,minmax(0,1fr))}.who span{padding:12px 15px;font-size:16px}.hero h1{min-height:2.94em}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<!-- Review bar: delete before launch -->
+<style>.rv{background:#1c1c1c;color:#fff;font:500 14px/1.4 system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding:6px 18px}.rv>*{flex:none;min-width:auto}.rv a{color:#fff;padding:7px 0;text-decoration:none;white-space:nowrap}.rv a:hover,.rv a[aria-current]{text-decoration:underline;text-underline-offset:5px}.rv span{margin-left:auto;color:#cfcfcf}@media(max-width:860px){.rv{flex-wrap:nowrap;overflow-x:auto}.rv span{margin:0;white-space:nowrap}}</style>
+<nav class="rv" aria-label="Design versions"><a href="index.html">All versions</a><a href="1-quiet-editorial.html">1 Quiet editorial</a><a href="2-dawn-to-dusk.html">2 Dawn to dusk</a><a href="3-gentle-guide.html">3 Gentle guide</a><a href="4-meet-petra.html">4 Meet Petra</a><a href="5-recovery-first.html" aria-current=page>5 Recovery first</a><span>Stock photos. The person shown is not Petra. Dotted text needs her details.</span></nav>
+<main>
+<section class="hero"><div class="wrap"><header class="top"><a href="#">Petra</a><nav aria-label="Main"><a href="#how">How it works</a><a href="#petra">About</a><a href="../mockup/start.html#fees">Fees</a></nav><a class="btn" style="min-height:48px;padding:8px 22px;font-size:17px" href="../mockup/start.html#book">Free chat</a></header>
+<fieldset class="who" id="who"><legend>Who is this for?</legend><label><input type="radio" name="w" value="me" checked><span>I'm here for me</span></label><label><input type="radio" name="w" value="them"><span>For someone I love</span></label></fieldset>
+<h1 id="h" aria-live="polite">You don't have to hit rock bottom</h1>
+<div class="low"><div><p id="lead">Therapy for alcohol, drugs, gambling and the habits that have quietly taken over. You can still be unsure. You can still be using. We start from there.</p><a class="btn" id="cta" href="../mockup/start.html#book">Book a free 15-minute chat</a></div>
+<figure><img src="../img/walk.jpg" alt="Two people walking a mountain path together"></figure></div></div></section>
+
+<section class="pad true"><div class="wrap"><div><h2 id="th">Does this sound like you?</h2><p id="tp">None of these make you weak. They're often what coping looks like after it's gone on too long.</p></div><ul id="list"></ul></div></section>
+
+<section class="pad wave"><div class="wrap"><div class="hd"><h2>Craving right now?</h2><p>Cravings tend to rise, peak and pass, like a wave. Stay with this one for 90 seconds.</p></div>
+<svg class="sea" viewBox="0 0 1200 300" role="img" aria-label="A wave that rises, peaks and falls. A small sun travels over it as the time passes."><path id="hump" d="M0 262C230 262 330 60 560 60S920 262 1200 262" fill="none" stroke="#7b4634" stroke-width="5" stroke-linecap="round"/><path d="M0 262C230 262 330 60 560 60S920 262 1200 262V300H0Z" fill="#43231a"/><path id="done" d="M0 262C230 262 330 60 560 60S920 262 1200 262" fill="none" stroke="#e0704c" stroke-width="9" stroke-linecap="round"/><circle id="dot" r="20" cx="0" cy="262" fill="#ffd9a0"/></svg>
+<p class="say" id="say" aria-live="polite">You don't have to fight it. Just watch it move.</p><div class="row"><button class="btn l" id="ride" type="button">Ride the wave</button><small>A small tool, not a treatment. If you need to talk to someone now, call <span style="white-space:nowrap">1800 250 015</span> for alcohol and drug support.</small></div></div></section>
+
+<section class="pad how" id="how"><div class="wrap"><h2>Recovery for the whole of you</h2><div class="g">
+<article class="card big"><figure><img src="../img/room.jpg" alt="A sunlit room with armchairs and plants"></figure><div><h3>We talk about what's underneath</h3><p>Evidence-based therapy is where we begin.</p><ul><li>What the habit has been doing for you</li><li>What sets it off, and what helps in the moment</li><li>Anxiety, depression or trauma that sits alongside it</li><li>What to do if you slip, without shame</li></ul><p><a href="../mockup/talk-therapy.html#addiction">Talk therapy for addiction</a></p></div></article>
+<article class="card"><figure><img src="../img/breath.jpg" alt="A person sitting cross-legged on a yoga mat"></figure><div><h3>We help your body settle</h3><p>Breath and gentle, yoga-based movement give you something to reach for when stress or a craving hits.</p><p><a href="../mockup/breath-movement.html">Breath &amp; movement</a></p></div></article>
+<article class="card"><figure><img src="../img/candle.jpg" alt="Candlelight in a dim room"></figure><div><h3>We make room for meaning</h3><p>If you feel drawn to it, shamanic energy medicine is a quiet, complementary practice alongside therapy. Never instead of it.</p><p><a href="../mockup/energy-medicine.html">Energy medicine</a></p></div></article></div>
+<div class="safe"><h3 style="font-size:34px">Please don't stop suddenly on your own</h3><p>If you drink heavily or take benzodiazepines every day, stopping all at once can be dangerous. Talk to a GP first. I can help you arrange it, and work with you before, during and after.</p></div></div></section>
+
+<section class="pad me" id="petra"><div class="wrap"><figure><img src="../img/portrait.jpg" alt="Placeholder portrait, to be replaced with a photo of Petra"></figure><div><h2>I'm Petra. I won't lecture you.</h2><p><span class="fill">Two or three sentences from Petra about her work with addiction, and her own experience if she'd like to share it.</span></p><p><span class="fill">Registration, training and years of experience.</span></p>
+<div class="faq"><details><summary>Do I have to quit completely?</summary><p>You decide your goal. For some people it's stopping, for others it's cutting back. We'll talk honestly about what's safe and realistic.</p></details><details><summary>Is it confidential?</summary><p>Yes, with a few legal exceptions, such as a serious risk to someone's safety. I'll explain them before we start.</p></details><details><summary>What does it cost?</summary><p><span class="fill">$___ for 50 minutes.</span> The first chat is free.</p></details></div></div></div></section>
+
+<section class="pad end"><div class="wrap"><h2 id="eh">One small call is enough for today</h2><div class="row"><a class="btn" href="../mockup/start.html#book">Book a free chat</a><a class="btn l" href="../mockup/start.html#book">Send a message</a></div></div></section>
+</main>
+<footer><div class="wrap"><div class="lines"><div><a href="tel:1800250015">1800 250 015</a>Alcohol and other drugs</div><div><a href="tel:1800858858">1800 858 858</a>Gambling Help</div><div><a href="tel:131114">13 11 14</a>Lifeline, 24 hours</div><div><a href="tel:000">000</a>Emergency</div></div><p>Petra, holistic therapy. <span class="fill">Email</span>, <span class="fill">phone</span>. In person in <span class="fill">Suburb</span> and online across Australia.</p><p style="margin:0">I acknowledge the <span class="fill">Traditional Custodians</span> of the land where I live and work, and pay my respects to Elders past and present.</p></div></footer>
+<script>{
+const $=i=>document.getElementById(i);
+const C={me:{h:"You don't have to hit rock bottom",lead:'Therapy for alcohol, drugs, gambling and the habits that have quietly taken over. You can still be unsure. You can still be using. We start from there.',th:'Does this sound like you?',tp:"None of these make you weak. They're often what coping looks like after it's gone on too long.",list:['You said "just tonight" again',"You're hiding how much, or how often",'It used to help. Now it mostly numbs',"You've stopped before, and it came back",'You look fine from the outside'],eh:'One small call is enough for today'},
+them:{h:"You can't fix it. You can get support",lead:"Loving someone who drinks, uses or gambles is exhausting. You can talk to me on your own, whether or not they're ready.",th:'Does this sound like home?',tp:"You didn't cause this, and you can't control it. You can still change how you live alongside it.",list:['You check bottles, bank accounts or messages','You cover for them, then resent it','You can tell how the night will go from the sound of the key',"You've stopped telling your friends",'You wonder whether helping is making it worse'],eh:'You deserve support too'}};
+const show=k=>{const c=C[k];for(const i of ['h','lead','th','tp','eh'])$(i).textContent=c[i];$('list').innerHTML=c.list.map(x=>`<li>${x}</li>`).join('')};
+$('who').addEventListener('change',e=>show(e.target.value));show(document.querySelector('[name=w]:checked').value);
+const path=$('hump'),done=$('done'),dot=$('dot'),len=path.getTotalLength(),S=[[0,'Notice where you feel it. Chest, throat, hands?'],[14,"It's getting stronger. That's what waves do."],[28,'Breathe out for longer than you breathe in.'],[40,"This is near the top. You don't have to do anything."],[54,"It's starting to turn. Drop your shoulders."],[68,'Think of one person who would be glad to hear from you.'],[80,'Nearly there. Feel your feet on the floor.']];
+done.style.strokeDasharray=len;let raf=0,t0=0;
+const put=p=>{const q=path.getPointAtLength(len*p);dot.setAttribute('cx',q.x);dot.setAttribute('cy',q.y);done.style.strokeDashoffset=len*(1-p)};put(0);
+const stop=(m,b)=>{cancelAnimationFrame(raf);raf=0;$('say').textContent=m;$('ride').textContent=b};
+const tick=n=>{const s=(n-t0)/1000;if(s>=90){put(1);return stop('You stayed with it. That counts.','Ride another')}put(s/90);const m=S.filter(x=>x[0]<=s).pop()[1];if($('say').textContent!==m)$('say').textContent=m;raf=requestAnimationFrame(tick)};
+$('ride').addEventListener('click',()=>{if(raf){put(0);return stop("You don't have to fight it. Just watch it move.",'Ride the wave')}t0=performance.now();$('ride').textContent='Stop';raf=requestAnimationFrame(tick)});
+}</script>
+</body></html>

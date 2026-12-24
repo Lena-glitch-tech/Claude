@@ -7,3 +7,9 @@
 | `mockup/` | Clickable 6-page responsive mockup. Open `mockup/index.html` in a browser |
 
 Yellow-highlighted text in the mockup is a placeholder for Petra to fill in or confirm.
+
+## Landing page versions
+
+- **`landing-pages/index.html`**: compare five alternative landing pages with the original mockup. Start here.
+- **`03-landing-page-versions.md`**: what each version is betting on, its risks and a recommendation.
+- **`img/`**: stock placeholder photos from Unsplash, shared by every page. The person in `portrait.jpg` is not Petra.

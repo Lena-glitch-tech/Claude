@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Petra, holistic therapy: version 3, Gentle guide</title>
+<meta name="description" content="Tell us what's been going on and find a gentle place to start with Petra.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300..600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#20383a;--soft:#4c6466;--teal:#2c6462;--mist:#d9e8e4;--mist2:#b7cfcb;--sand:#f0dcc0;--line:#c6d6d3}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:#fff;color:var(--ink);font:300 17px/1.65 "Lexend",system-ui,sans-serif;overflow-x:clip}
+img{display:block;width:100%;height:100%;object-fit:cover}
+h1,h2,h3{font-weight:400;line-height:1.14;margin:0;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(36px,4.6vw,60px)}h2{font-size:clamp(29px,3.4vw,46px)}h3{font-size:22px;letter-spacing:-.01em}
+p{margin:0 0 1em;text-wrap:pretty}a{color:inherit;text-underline-offset:4px}strong{font-weight:500}
+:focus-visible{outline:3px solid #c8803b;outline-offset:3px;border-radius:10px}
+.wrap{max-width:1200px;margin:auto;padding-inline:clamp(16px,4vw,48px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 26px;border-radius:14px;background:var(--teal);color:#fff;text-decoration:none;font:400 17px/1.2 "Lexend",sans-serif;border:0;cursor:pointer}
+.btn:hover{background:#1d4a49}
+.fill{text-decoration:underline dotted;text-decoration-thickness:2px;text-underline-offset:4px}
+.sea{position:relative;isolation:isolate;padding-bottom:clamp(40px,5vw,72px)}
+.sea>img{position:absolute;inset:0;z-index:-2;height:78%}.sea::before{content:"";position:absolute;inset:0 0 auto;height:78%;z-index:-1;background:linear-gradient(rgba(222,236,233,.94) 0,rgba(222,236,233,.82) 45%,rgba(222,236,233,.35))}
+.top{display:flex;align-items:center;gap:24px;padding-block:18px}.top>a:first-child{font-size:25px;font-weight:500;letter-spacing:-.03em;text-decoration:none;margin-right:auto}
+.top nav{display:flex;gap:22px;font-size:16px}.top nav a{text-decoration:none;padding:10px 0}.top nav a:hover{text-decoration:underline}
+.now{border:1.5px solid var(--ink);border-radius:12px;padding:9px 16px;font:400 16px "Lexend",sans-serif;background:#fff;color:var(--ink);cursor:pointer;min-height:44px}
+.intro{padding:clamp(28px,4vw,60px) 0 clamp(26px,3vw,40px);max-width:760px}.intro p{font-size:19px;margin:18px 0 0;max-width:34em}
+.guide{background:#fff;border-radius:28px;box-shadow:0 24px 70px -20px rgba(20,60,60,.35);display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);overflow:hidden}
+.ask{padding:clamp(22px,3.4vw,44px)}fieldset{border:0;padding:0;margin:0 0 30px}fieldset:last-child{margin:0}
+legend{font-size:20px;font-weight:400;padding:0;margin-bottom:14px}legend small{font-size:15px;color:var(--soft);font-weight:300;display:block;margin-top:2px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opts label{cursor:pointer;position:relative}.opts input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opts span{display:block;padding:11px 17px;border-radius:14px;background:var(--mist);font-size:16px;line-height:1.35;border:1.5px solid transparent;transition:background .15s}
+.opts label:hover span{background:var(--mist2)}.opts input:checked+span{background:var(--ink);color:#fff}.opts input:focus-visible+span{outline:3px solid #c8803b;outline-offset:2px}
+.reply{background:var(--sand);padding:clamp(22px,3.4vw,44px);display:flex;flex-direction:column}
+.reply h2{font-size:clamp(25px,2.4vw,33px);margin:0 0 14px}.reply ul{margin:0 0 20px;padding-left:20px}.reply li{margin-bottom:6px}.reply .btn{margin-top:auto}.reply small{font-size:14.5px;line-height:1.5;margin-top:14px;color:#5b4a30}
+.sos{border-radius:22px;background:#fff;border:2px solid var(--ink);padding:24px 28px;margin-bottom:24px}.sos h2{font-size:27px;margin-bottom:12px}
+.sos ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px 40px}.sos a{font-weight:500;font-size:21px}.sos li span{display:block;font-size:16px}
+section.s{padding-block:clamp(64px,8vw,116px)}
+.cmp{margin-top:40px;display:grid;grid-template-columns:minmax(110px,.6fr) repeat(3,minmax(0,1fr));border-radius:24px;overflow:hidden}
+.cmp>*{padding:20px 22px;border-bottom:1px solid var(--line)}
+.cmp .h{padding:0;border:0}.cmp .h figure{margin:0;height:190px}.cmp .b img{object-position:50% 12%}.cmp .a.h{border-radius:24px 0 0 0;overflow:hidden}.cmp .h h3{padding:20px 22px 6px}
+.cmp .lab{color:var(--soft);padding-left:0}
+.a{background:#eef4f2}.b{background:#fbf3e7}.c{background:#f1eef5}
+.me{background:var(--teal);color:#eaf4f2}.me .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,6vw,90px);align-items:center}.me figure{margin:0;border-radius:28px;overflow:hidden;aspect-ratio:1}.me h2{margin-bottom:22px}.me p{font-size:18px}
+.path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:36px;list-style:none;padding:0}.path li{padding:0 26px 0 0}.path i{display:block;height:14px;border-radius:99px 0 0 99px;background:var(--mist2);margin-right:-26px;margin-bottom:20px}.path li:nth-child(2) i{background:#7fb0ab;border-radius:0}.path li:nth-child(3) i{background:var(--teal);border-radius:0 99px 99px 0;margin-right:0}.path li:last-child{padding:0}.path p{color:var(--soft);margin-top:8px}
+.book{background:var(--mist)}.book .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,6vw,90px)}
+form.f{display:grid;gap:16px;background:#fff;border-radius:24px;padding:clamp(20px,3vw,36px)}.f label{display:grid;gap:6px;font-weight:400}.f input,.f textarea{font:300 16px/1.5 "Lexend",sans-serif;border:1.5px solid #7d9895;border-radius:12px;padding:12px 14px;color:var(--ink);width:100%;min-height:50px}.f textarea{min-height:130px}.f output{display:none;background:var(--mist);border-radius:12px;padding:14px 16px}.f output.on{display:block}
+details{border-bottom:1px solid #a9c2be}summary{cursor:pointer;padding:16px 0;font-weight:400}details p{padding-left:20px;color:var(--soft)}
+footer{padding-block:48px;font-size:16px;color:var(--soft)}footer .r{display:flex;flex-wrap:wrap;gap:10px 40px;margin-bottom:20px}
+@media(max-width:860px){.top nav{display:none}.guide,.me .wrap,.book .wrap{grid-template-columns:minmax(0,1fr)}.cmp{display:block;border-radius:0;overflow:visible}.cmp .lab{display:none}.path{grid-template-columns:minmax(0,1fr);gap:26px}.path li{padding:0}.path i,.path li:nth-child(n) i{margin-right:0;border-radius:99px;height:10px}
+.cmp{display:flex;flex-direction:column}.cmp>*{border:0;padding:8px 20px}.cmp>.h{padding:0}.cmp .a{order:1}.cmp .b{order:2}.cmp .c{order:3}.cmp [data-l]::before{content:attr(data-l);display:block;color:var(--soft);font-size:15px}.cmp .last{padding-bottom:24px;margin-bottom:18px;border-radius:0 0 22px 22px}.cmp .h{border-radius:22px 22px 0 0;overflow:hidden}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<!-- Review bar: delete before launch -->
+<style>.rv{background:#1c1c1c;color:#fff;font:500 14px/1.4 system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding:6px 18px}.rv>*{flex:none;min-width:auto}.rv a{color:#fff;padding:7px 0;text-decoration:none;white-space:nowrap}.rv a:hover,.rv a[aria-current]{text-decoration:underline;text-underline-offset:5px}.rv span{margin-left:auto;color:#cfcfcf}@media(max-width:860px){.rv{flex-wrap:nowrap;overflow-x:auto}.rv span{margin:0;white-space:nowrap}}</style>
+<nav class="rv" aria-label="Design versions"><a href="index.html">All versions</a><a href="1-quiet-editorial.html">1 Quiet editorial</a><a href="2-dawn-to-dusk.html">2 Dawn to dusk</a><a href="3-gentle-guide.html" aria-current=page>3 Gentle guide</a><a href="4-meet-petra.html">4 Meet Petra</a><a href="5-recovery-first.html">5 Recovery first</a><span>Stock photos. The person shown is not Petra. Dotted text needs her details.</span></nav>
+<div class="sea"><img src="../img/water.jpg" alt=""><div class="wrap">
+<header class="top"><a href="#">Petra</a><nav aria-label="Main"><a href="#ways">Ways to work</a><a href="#petra">About</a><a href="../mockup/start.html#fees">Fees</a></nav><button class="now" id="now" type="button" aria-expanded="false" aria-controls="sos">I need help now</button></header>
+<div class="sos" id="sos" hidden tabindex="-1"><h2>You can talk to someone right now</h2><ul><li><a href="tel:000">000</a><span>Emergency, if you or someone else is in danger</span></li><li><a href="tel:131114">13 11 14</a><span>Lifeline, 24 hours</span></li><li><a href="tel:1800250015">1800 250 015</a><span>Alcohol and other drug support</span></li></ul></div>
+<div class="intro"><h1>What's been going on?</h1><p>You don't need to know which kind of therapy you need. Choose anything that sounds like you, and I'll suggest a gentle place to start.</p></div>
+<form class="guide" id="guide" aria-label="Find a place to start"><div class="ask">
+<fieldset><legend>Lately…<small>Choose as many as you like</small></legend><div class="opts" id="feel"></div></fieldset>
+<fieldset><legend>What sounds most comfortable?</legend><div class="opts" id="pref"></div></fieldset></div>
+<div class="reply" aria-live="polite"><h2 id="rt">You could simply start with a chat</h2><div id="rb"><p>Fifteen free minutes with Petra, by phone or video. Tell her what's going on in your own words, and work out a first step together.</p></div><a class="btn" href="#book" id="go">Book a free chat</a><small>This is a guide, not a diagnosis. Your choices stay on this page and aren't saved.</small></div></form>
+</div></div>
+<main>
+<section class="s" id="ways"><div class="wrap"><h2>Three ways to work, side by side</h2>
+<div class="cmp">
+<div class="lab h"></div>
+<div class="a h"><figure><img src="../img/room.jpg" alt="A sunlit room with armchairs and plants"></figure><h3>Talk therapy</h3></div><div class="b h"><figure><img src="../img/breath.jpg" alt="A person sitting cross-legged on a yoga mat"></figure><h3>Breath &amp; movement</h3></div><div class="c h"><figure><img src="../img/candle.jpg" alt="Candlelight in a dim room"></figure><h3>Energy medicine</h3></div>
+<div class="lab">What it is</div><div class="a" style="margin:0" data-l="What it is">Evidence-based therapy: CBT, ACT, trauma-informed</div><div class="b" style="margin:0" data-l="What it is">Gentle yoga-based practice</div><div class="c" style="margin:0" data-l="What it is">A complementary, spiritual practice</div>
+<div class="lab">What you do</div><div class="a" style="margin:0" data-l="What you do">Talk, reflect and try new skills</div><div class="b" style="margin:0" data-l="What you do">Breathe, stretch and rest, even in a chair</div><div class="c" style="margin:0" data-l="What you do">Lie back and rest, fully clothed</div>
+<div class="lab">People often come for</div><div class="a" style="margin:0" data-l="People often come for">Addiction, anxiety, depression, trauma</div><div class="b" style="margin:0" data-l="People often come for">Tension, stress, restlessness</div><div class="c" style="margin:0" data-l="People often come for">Meaning, reconnection, a sense of spirit</div>
+<div class="lab">Good to know</div><div class="a" style="margin:0" data-l="Good to know">Where most people start</div><div class="b" style="margin:0" data-l="Good to know">Works on its own or with talk therapy</div><div class="c" style="margin:0" data-l="Good to know">Optional, and never a replacement for treatment</div>
+<div class="lab" style="border:0">Read more</div><div class="a last" style="margin:0;border:0"><a href="../mockup/talk-therapy.html">Talk therapy</a></div><div class="b last" style="margin:0;border:0"><a href="../mockup/breath-movement.html">Breath &amp; movement</a></div><div class="c last" style="margin:0;border:0"><a href="../mockup/energy-medicine.html">Energy medicine</a></div>
+</div></div></section>
+
+<section class="s me" id="petra"><div class="wrap"><figure><img src="../img/portrait.jpg" alt="Placeholder portrait, to be replaced with a photo of Petra"></figure><div><h2>You'll be talking with Petra</h2><p>It's a practice of one. The person you speak to in the free chat is the person you'll work with.</p><p><span class="fill">Two or three warm sentences from Petra about her experience and why she does this work.</span></p><p><span class="fill">Registration (PACFA / ACA), qualifications, years of practice.</span></p><a href="../mockup/about.html">More about Petra</a></div></div></section>
+
+<section class="s"><div class="wrap"><h2>What happens after you book</h2><ol class="path"><li><i></i><h3>A free 15-minute chat</h3><p>You talk, I listen. You can ask me anything, including fees.</p></li><li><i></i><h3>A first session</h3><p>In person in <span class="fill">Suburb</span> or online. We go at your pace.</p></li><li><i></i><h3>A plan that fits you</h3><p>We decide together what to work on and how. You can change it at any time.</p></li></ol></div></section>
+
+<section class="s book" id="book"><div class="wrap"><div><h2>Book your free chat</h2><p style="margin-top:18px">Leave a name and one way to reach you. That's all I need.</p>
+<details><summary>Do I need a referral?</summary><p>No. You can book directly.</p></details><details><summary>Can I come if I'm still drinking or using?</summary><p>Yes. We start where you are. If stopping suddenly could be unsafe, I'll help you connect with a GP or detox service first.</p></details><details><summary>What does it cost after the free chat?</summary><p class="fill">$___ for a 50-minute session.</p></details></div>
+<form class="f" id="bookform"><label>Your first name<input name="name" autocomplete="given-name" required></label><label>Phone or email<input name="reach" required></label><label>Anything you'd like me to know (optional)<textarea name="note" id="note"></textarea></label><button class="btn">Ask for a free chat</button><output id="done">Thank you. This is a design preview, so nothing was sent.</output></form></div></section>
+</main>
+<footer><div class="wrap"><div class="r"><strong>Petra, holistic therapy</strong><span class="fill">Email</span><span class="fill">Phone</span><span>Lifeline 13 11 14</span><span>Alcohol and drug support 1800 250 015</span><span>Emergency 000</span></div><p>I acknowledge the <span class="fill">Traditional Custodians</span> of the land where I live and work, and pay my respects to Elders past and present. Energy medicine is a complementary practice and doesn't replace medical or psychological care.</p></div></footer>
+<script>{
+const $=i=>document.getElementById(i);
+const F=[['off',"I can't switch my mind off",'my mind won\'t switch off'],['use',"I'm drinking, using or gambling more than I'd like",'I\'m drinking, using or gambling more than I\'d like'],['flat','I feel flat or numb','I feel flat or numb'],['past','Something from the past still affects me','something from the past still affects me'],['tense','My body is always tense','my body is always tense'],['loss',"I've lost someone or something",'I\'ve lost someone or something'],['lost',"I don't feel like myself",'I don\'t feel like myself'],['other',"I'm worried about someone else",'I\'m worried about someone else']];
+const P=[['talk','Talking'],['body','Something for my body'],['spirit','Something more spiritual'],['any',"I'm not sure"]];
+$('feel').innerHTML=F.map(f=>`<label><input type="checkbox" name="f" value="${f[0]}"><span>${f[1]}</span></label>`).join('');
+$('pref').innerHTML=P.map(p=>`<label><input type="radio" name="p" value="${p[0]}"><span>${p[1]}</span></label>`).join('');
+let last='';
+const update=()=>{
+ const f=[...document.querySelectorAll('[name=f]:checked')].map(x=>x.value),p=document.querySelector('[name=p]:checked')?.value,has=x=>f.includes(x);
+ if(!f.length&&!p)return reset();
+ let t,b='',l=[];
+ const clinical=has('use')||has('past')||has('flat');
+ if(has('other')&&f.length===1){t='Start with a chat about them, and about you';b="Supporting someone is hard on you too. Petra can talk through what's happening and what might help, whether or not they're ready.";l=['You can come on your own','You keep their privacy, and yours']}
+ else if(p==='body'&&!clinical){t='Breath & movement could be a good start';b='Small, gentle practices to help your body settle. You can add talk therapy whenever you want to.';l=['No yoga experience needed','You can do it all from a chair']}
+ else if(p==='spirit'&&!clinical){t='A chat about energy medicine';b="It's a complementary, spiritual practice, and it isn't for everyone. Use the free chat to ask anything and see if it feels right.";l=['Fully clothed and restful','It never replaces medical or psychological care']}
+ else{t='Talk therapy looks like a good start';
+  b=has('use')?"You don't have to have stopped, or be sure that you want to. You'd begin by looking at what's going on, without judgement.":has('past')?"You won't have to tell the whole story. You'd begin with feeling steady, and go at your own pace.":'An evidence-based way to understand what\'s happening and find things that help.';
+  if(p==='body'||has('tense'))l.push('You can add breath and movement when you feel ready');
+  if(p==='spirit')l.push('Energy medicine can sit alongside it later, if you still feel drawn to it');
+  if(has('use'))l.push("If you drink or use every day, please talk to a GP before stopping suddenly. Petra can help you arrange it");
+  if(!l.length)l.push('In person or online','No referral needed')}
+ $('rt').textContent=t;$('rb').innerHTML=`<p>${b}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+ const said=F.filter(x=>has(x[0])).map(x=>x[2]);const note=$('note');
+ const msg=said.length?`Lately, ${said.length>1?said.slice(0,-1).join(', ')+' and '+said.at(-1):said[0]}.`:'';
+ if(note.value===last){note.value=msg;last=msg}
+};
+const T=$('rt').textContent,B=$('rb').innerHTML;
+const reset=()=>{$('rt').textContent=T;$('rb').innerHTML=B;if($('note').value===last){$('note').value='';last=''}};
+$('guide').addEventListener('change',update);$('guide').addEventListener('submit',e=>e.preventDefault());
+$('now').addEventListener('click',()=>{const s=$('sos');s.hidden=!s.hidden;$('now').setAttribute('aria-expanded',!s.hidden);if(!s.hidden)s.focus()});
+$('bookform').addEventListener('submit',e=>{e.preventDefault();$('done').classList.add('on')});
+}</script>
+</body></html>
