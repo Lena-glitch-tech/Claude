@@ -14,3 +14,4 @@ Yellow-highlighted text in the mockup is a placeholder for Petra to fill in or c
 - **`03-landing-page-versions.md`**: what each version is betting on, its risks and a recommendation.
 - **`04-client-walkthrough.md`**: the pages read as a client would, what was missing, and what Petra needs to confirm for version 6.
 - **`img/`**: stock placeholder photos from Unsplash, shared by every page. The person in `portrait.jpg` is not Petra.
+- **`netlify-preview/`**: what the client sees. One page with a tab for each of the three chosen designs, plus a short "Why this design?" note. Drag this folder into Netlify. Rebuild it with `python3 build-netlify-preview.py`.
