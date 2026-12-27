@@ -32,15 +32,12 @@ D = [
   ours="It's the most direct of the three. It says who you can't help, and explains why there are no client reviews. It also makes promises in your name, and those are only drafts.",
   ask="Which of the promises would you not make, or say differently?"),
 ]
-TOAST = '''<script>document.addEventListener('click',e=>{const a=e.target.closest('a[data-soon]');if(!a)return;e.preventDefault();let t=document.getElementById('tst');if(!t){t=document.createElement('div');t.id='tst';t.setAttribute('role','status');t.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1c1c1c;color:#fff;font:500 16px/1.4 system-ui;padding:14px 20px;border-radius:14px;z-index:99;width:max-content;max-width:88vw';document.body.append(t)}t.textContent="This page comes next, once you've picked a direction.";clearTimeout(t.x);t.hidden=false;t.x=setTimeout(()=>t.hidden=true,2800)})</script>'''
 used = set()
 for n, d in enumerate(D, 1):
     s = (R / f"landing-pages/{d['src']}.html").read_text()
     a = s.index('<!-- Review bar'); s = s[:a] + s[s.index('</nav>', s.index('<nav class="rv"')) + 6:]
-    s = re.sub(r'href="\.\./mockup/[^"]+"', 'href="#" data-soon', s)
     s = s.replace('<a href="https://', '<a target="_blank" href="https://')
     s = re.sub(r'<title>.*?</title>', f"<title>{d['name']}</title>\n<meta name=\"robots\" content=\"noindex,nofollow\">", s, flags=re.S)
-    s = s.replace('</body>', TOAST + '</body>')
     assert 'class="rv"' not in s and '../mockup' not in s
     used |= set(re.findall(r'\.\./img/([\w-]+\.jpg)', s))
     (O / f"designs/{d['id']}.html").write_text(s)
@@ -54,7 +51,7 @@ frames = ''.join(f'<div class="pane" role="tabpanel" id="p-{d["id"]}" aria-label
 cards = ''.join(f'<button class="card" data-id="{d["id"]}"><img src="img/preview-{n}.jpg" alt=""><strong>{d["name"]}</strong><span>{e(d["short"])}</span></button>' for n, d in enumerate(D, 1))
 notes = ''.join(f'<div class="nt" data-note="{d["id"]}" hidden><p class="idea">{e(d["idea"])}</p><h3>What you asked for, and where it is</h3><dl>' + ''.join(f'<div><dt>{e(q)}</dt><dd>{e(w)}</dd></div>' for q, w in d['asked']) + f'</dl><h3>Where we tried something different</h3><p>{e(d["ours"])}</p><div class="ask"><h3>One question for you</h3><p>{e(d["ask"])}</p></div></div>' for d in D)
 (O / 'index.html').write_text('''<!DOCTYPE html>
-<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Three home page designs</title><meta name="robots" content="noindex,nofollow">
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Three website designs</title><meta name="robots" content="noindex,nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Petrona:wght@350..500&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--ink:#26332e;--soft:#53615b;--clay:#a8472c;--leaf:#dde8da;--line:#d3ddd1;--serif:"Petrona",Georgia,serif}
@@ -81,9 +78,9 @@ h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.015em;line-heigh
 <body>
 <header class="bar"><button class="home" id="home" type="button">Welcome page</button><div role="tablist" aria-label="Designs">''' + tabs + '''</div><button class="why" id="why" type="button" aria-expanded="false" aria-controls="note" aria-label="Why this design?" hidden><span class="l">Why this design?</span><span class="s">Why?</span></button></header>
 <main class="stage">
-<section class="hi" id="hi"><div><h1>Hi Petra, here are three ideas for your home page</h1><p class="in">Pick one and scroll slowly, as if you were visiting for the first time. Go with your first feeling. When you're curious, tap <strong>Why</strong> at the top to read what we were thinking.</p>
+<section class="hi" id="hi"><div><h1>Hi Petra, here are three ideas for your website</h1><p class="in">Each one is a single page that holds everything, so you can go live sooner. Pick one and scroll slowly, as if you were visiting for the first time. Go with your first feeling. When you're curious, tap <strong>Why</strong> at the top to read what we were thinking.</p>
 <div class="cards">''' + cards + '''</div>
-<div class="how"><div><h2>While you look</h2><ul><li>Which one feels most like you?</li><li>Does anything feel wrong, or not like you?</li><li>Is there a part you'd like to keep from another one?</li></ul></div><div><h2>Still to come</h2><ul><li>All photos are placeholders, including the portrait.</li><li>Dotted underlines mark details we need from you.</li><li>Promises in the text are drafts for you to change.</li><li>The forms don't send anything yet.</li></ul></div></div></div></section>
+<div class="how"><div><h2>While you look</h2><ul><li>Which one feels most like you?</li><li>Does anything feel wrong, or not like you?</li><li>Is there a part you'd like to keep from another one?</li></ul></div><div><h2>Still to come</h2><ul><li>Energy medicine has its own section for now, and can grow into its own page later.</li><li>All photos are placeholders, including the portrait.</li><li>Dotted underlines mark details we need from you.</li><li>Promises in the text are drafts for you to change.</li><li>The forms don't send anything yet.</li></ul></div></div></div></section>
 ''' + frames + '''
 <aside class="note" id="note" aria-label="Why this design?"><div class="nh"><h2 id="nt" tabindex="-1"></h2><button class="x" id="x" type="button" aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg></button></div><div class="nb" id="nb">''' + notes + '''<p class="fine">Photos, prices and dotted text are placeholders.</p><button class="bk" id="bk" type="button">Back to the welcome page</button></div></aside>
 </main>

@@ -1,6 +1,6 @@
 # Placeholder photos
 
-From Unsplash unless noted, for design previews only. Replace them with real photos before launch, above all `portrait.jpg`: it is a stock photo of someone who is **not** Petra.
+From Unsplash unless noted, for design previews only. Replace them with real photos before launch, above all `portrait.jpg`: it shows someone who is **not** Petra.
 
 | File | Source image |
 |---|---|
@@ -13,4 +13,4 @@ From Unsplash unless noted, for design previews only. Replace them with real pho
 | `breath.jpg` | https://images.unsplash.com/photo-1552196563-55cd4e45efb3 |
 | `candle.jpg` | https://images.unsplash.com/photo-1603006905003-be475563bc59 |
 | `hands.jpg` | https://images.unsplash.com/photo-1593811167562-9cef47bfc4d7 |
-| `portrait.jpg`, `portrait-face.jpg` | Supplied by the designer. Only 612 x 408 px, so it looks soft at large sizes. It looks like an agency stock photo: check the licence before putting it anywhere public. |
+| `portrait.jpg`, `portrait-face.jpg` | https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91 |

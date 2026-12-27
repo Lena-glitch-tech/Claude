@@ -73,7 +73,7 @@ footer{background:#fdeedd;color:#66535b;padding:clamp(70px,8vw,110px) 0 44px;fon
 @media(max-width:1000px){.mn{display:none}.mm{display:block;margin-left:auto}}
 @media(max-width:800px){.two,.trio{grid-template-columns:minmax(0,1fr)}.arc{width:64px}.arc text{display:none}.bar{padding-left:20px;gap:10px}.bar .btn{padding:8px 16px}.words dl div{grid-template-columns:minmax(0,1fr)}.two figure{aspect-ratio:1}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sun::before,.sun::after{transition:none}}
-img[alt^="Placeholder portrait"]{object-position:53% 40%}
+img[alt^="Placeholder portrait"]{object-position:46% 40%}
 </style>
 </head>
 <body>
@@ -89,15 +89,15 @@ img[alt^="Placeholder portrait"]{object-position:53% 40%}
 
 <section class="part morning" id="talk" data-h="Morning"><div class="wrap two"><div><p class="when">In the morning, clarity</p><h2>Talk it through</h2>
 <p>Maybe you woke up promising that today will be different. Maybe you're just tired of your own thoughts. Talk therapy gives all of that somewhere to go.</p><p>We start here, with evidence-based approaches such as CBT, ACT and trauma-informed therapy. You don't have to have stopped drinking or using, or be sure that you want to.</p>
-<ul class="tags"><li>Addiction and recovery</li><li>Anxiety and overthinking</li><li>Depression and low mood</li><li>Trauma, recent or long ago</li></ul><a href="#" data-soon>More about talk therapy</a></div>
+<ul class="tags"><li>Addiction and recovery</li><li>Anxiety and overthinking</li><li>Depression and low mood</li><li>Trauma, recent or long ago</li></ul><a href="#cost">What does it cost?</a></div>
 <figure><img src="../img/room.jpg" alt="A sunlit room with armchairs and plants"></figure></div></section>
 
 <section class="part midday" id="breath" data-h="Midday"><div class="wrap">
 <button class="sun" id="sun" type="button" aria-describedby="sunhint"><span id="suntext" aria-live="polite">Tap to breathe</span></button>
-<div class="txt"><p class="when">At midday, a pause</p><h2>Come back to your breath</h2><p id="sunhint">Tap the sun for three slow breaths: in for four, out for six. This is how breath and movement sessions feel. Small, gentle, yoga-based practices, adapted to your body and your day.</p><p>No yoga experience needed, and you can do it all from a chair.</p><a href="#" data-soon>More about breath &amp; movement</a></div></div></section>
+<div class="txt"><p class="when">At midday, a pause</p><h2>Come back to your breath</h2><p id="sunhint">Tap the sun for three slow breaths: in for four, out for six. This is how breath and movement sessions feel. Small, gentle, yoga-based practices, adapted to your body and your day.</p><p>No yoga experience needed, and you can do it all from a chair.</p></div></div></section>
 
 <section class="part golden" id="petra" data-h="Afternoon"><div class="wrap two"><figure><img src="../img/portrait.jpg" alt="Placeholder portrait, to be replaced with a photo of Petra"></figure><div><p class="when">Walking beside you</p><h2>I'm Petra</h2>
-<p>I bring talk therapy, yoga and shamanic energy medicine into one practice, because people aren't only a mind, or only a body.</p><p><span class="fill">A few warm lines from Petra about her own path to this work.</span></p><dl class="ck"><div><dt>Registered</dt><dd><span class="fill">PACFA or ACA, member number.</span> Look me up on the public register before you call.</dd></div><div><dt>Trained</dt><dd><span class="fill">Degree, place and year.</span> Ask to see it, any time.</dd></div><div><dt>Honest</dt><dd>If I'm not the right person, I'll say so and help you find someone who is.</dd></div></dl><a href="#" data-soon>Read my story</a></div></div></section>
+<p>I bring talk therapy, yoga and shamanic energy medicine into one practice, because people aren't only a mind, or only a body.</p><p><span class="fill">A few warm lines from Petra about her own path to this work.</span></p><dl class="ck"><div><dt>Registered</dt><dd><span class="fill">PACFA or ACA, member number.</span> Look me up on the public register before you call.</dd></div><div><dt>Trained</dt><dd><span class="fill">Degree, place and year.</span> Ask to see it, any time.</dd></div><div><dt>Honest</dt><dd>If I'm not the right person, I'll say so and help you find someone who is.</dd></div></dl><a href="#write">Say hello</a></div></div></section>
 
 <div class="sunset" data-h="Sunset" aria-hidden="true"><img src="../img/dusk.jpg" alt=""></div>
 
@@ -109,7 +109,7 @@ img[alt^="Placeholder portrait"]{object-position:53% 40%}
 <div><dt>Clearing</dt><dd>A long breath out, as if you've put something down</dd></div>
 <div><dt>Soul retrieval</dt><dd>Feeling like yourself again</dd></div></dl></div>
 <div class="trio"><div><h3>What happens</h3><p>You rest, fully clothed, while I work quietly. Many people compare it to a guided meditation. <span class="fill">Petra to confirm the details.</span></p></div><div><h3>What it is</h3><p>A complementary, spiritual practice. It doesn't diagnose or treat a condition, and it never replaces your medical or psychological care.</p></div><div><h3>Where it comes from</h3><p><span class="fill">Petra's teacher, tradition and years of training, and how she honours it.</span></p></div><div><h3>Your choice</h3><p>I'll never touch you without asking first. It's here if you feel drawn to it. If you don't, we never need to mention it. You can pause or stop at any time.</p></div></div>
-<a href="#" data-soon>More about energy medicine</a></div></section>
+<a href="#write">Ask me about energy medicine</a></div></section>
 
 <section class="night" id="night" data-h="3 am"><div class="wrap"><h2>And at 3 am, the questions</h2><p class="lead">The house is quiet and your head isn't. Here are some answers for right now.</p>
 <div class="faq"><details open><summary>Is it bad enough to ask for help?</summary><p>If you're awake wondering, that's reason enough. You don't need a diagnosis or a disaster.</p></details>
@@ -141,4 +141,4 @@ const inn=()=>{if(n++===3){txt.textContent='Lovely. Once more?';timer=0;n=0;retu
 const out=()=>{sun.style.setProperty('--t','6s');sun.classList.remove('in');txt.textContent='And out';timer=setTimeout(inn,6000)};
 sun.addEventListener('click',()=>{if(timer){clearTimeout(timer);timer=0;n=0;sun.style.setProperty('--t','1.2s');sun.classList.remove('in');txt.textContent='Tap to breathe'}else inn()});
 }</script>
-<script>document.addEventListener('click',e=>{const a=e.target.closest('a[data-soon]');if(!a)return;e.preventDefault();let t=document.getElementById('tst');if(!t){t=document.createElement('div');t.id='tst';t.setAttribute('role','status');t.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1c1c1c;color:#fff;font:500 16px/1.4 system-ui;padding:14px 20px;border-radius:14px;z-index:99;width:max-content;max-width:88vw';document.body.append(t)}t.textContent="This page comes next, once you've picked a direction.";clearTimeout(t.x);t.hidden=false;t.x=setTimeout(()=>t.hidden=true,2800)})</script></body></html>
+</body></html>
