@@ -25,13 +25,17 @@ Open `landing-pages/index.html` to compare them. Each version makes a different 
 - **One day is the thread:** morning for talk, midday for breath, dusk for energy medicine. The page's sky changes colour, and a small sun crosses the menu bar.
 - **"Energy medicine, in everyday words"** pairs traditional terms with ordinary feelings. The idea comes from the Sanctuary at Sedona page Petra sent; the wording is new. Petra should check that each pairing is true to her tradition.
 - **The breathing sun** lets people try a little of the work before booking.
-- **Risk:** it's the longest page and has the least menu. Energy medicine comes late, so people looking for it have to scroll.
+- **"And at 3 am, the questions"** puts the hard ones (who finds out, what if I slip, is it bad enough) at the hour people really ask them. Then the sun comes up again, and that's where the booking form is.
+- **Risk:** it's the longest page. The menu now jumps to each part, but it still asks for more scrolling than the others.
 
 ## Different directions
 
 ### 3. Gentle guide
 - **Starts with a question instead of a claim.** Someone who's overwhelmed can recognise a feeling more easily than choose a therapy.
 - **It suggests a start, never a diagnosis.** Addiction, trauma and low mood always lead to talk therapy first, even if the person picks "something more spiritual".
+- **It also asks "What worries you about asking for help?"** and answers that worry on the spot, with a link to the full answer.
+- **"I don't feel safe right now" is one of the choices.** It replaces the booking button with Lifeline and 000.
+- **Petra says hello first,** so people know who's asking before they answer.
 - **Their answers fill in the booking message,** so they don't have to face an empty box.
 - **"I need help now" is in the header** instead of only in the footer.
 - **Risk:** Petra must approve every suggestion. On a live site the answers are sensitive health information, so they shouldn't go to analytics or ad tools.
@@ -64,6 +68,6 @@ Open `landing-pages/index.html` to compare them. Each version makes a different 
 - Tested on desktop and phone sizes. Animations are user-started or follow scrolling, and forms don't send anything.
 
 ## How to choose
-1. Show Petra three at most: 6, 1 and one contrast (4 or 5). Ask **"which one feels like you?"** before "which one do you like?"
+1. Show Petra three: 2, 3 and 6. Ask **"which one feels like you?"** before "which one do you like?"
 2. Show two favourites to five people who aren't therapists. After ten seconds ask what she does, who it's for and what they'd do next.
 3. After launch, compare free-chat bookings, not page views.

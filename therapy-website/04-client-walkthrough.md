@@ -6,6 +6,8 @@ I read every page as the person most likely to need exactly what Petra offers: d
 
 ## What I thought on each page
 
+This was my first read. Versions 2 and 3 have since been updated to fix what I noted here.
+
 | Version | What worked on me | Where I'd have closed the tab |
 |---|---|---|
 | Original | Covers everything, good FAQs | The credentials are listed, but I can't check them |
@@ -16,6 +18,8 @@ I read every page as the person most likely to need exactly what Petra offers: d
 | 5 Recovery first | It described me | It's loud, and someone might see my screen |
 
 ## What was missing everywhere
+
+"What the pages had" describes the pages before version 6. Versions 2 and 3 now cover most of these too, in their own way.
 
 | What I'd worry about | What the pages had | What version 6 adds |
 |---|---|---|
@@ -31,7 +35,7 @@ I read every page as the person most likely to need exactly what Petra offers: d
 
 ## What Petra needs to decide
 
-Dotted text marks a missing detail. The items below are **promises written on her behalf**, so she should change anything she wouldn't actually do.
+Dotted text marks a missing detail. The items below are **promises written on her behalf** in versions 2, 3 and 6, so she should change anything she wouldn't actually do.
 
 1. **Privacy:** the name on bank statements, how notes are stored, voicemail rules, what she says if family call, and the legal limits. Her professional body can check this wording.
 2. **Slipping:** is "come anyway" right if someone arrives drunk or high? If not, say what happens instead.
