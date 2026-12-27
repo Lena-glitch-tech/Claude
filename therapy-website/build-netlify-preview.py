@@ -13,15 +13,15 @@ D = [
          ("Energy medicine in words that speak to everybody", "Each traditional term sits beside a feeling people already know."),
          ("Natural light and nature", "Sunrise, misty hills, and colours that change like the sky."),
          ("Easy booking everywhere", "The \"Free chat\" button follows people down the page.")],
-  ours="Your notes suggested one main palette with a colour for each approach. Here the colours follow the sky instead. The evening part is a deep purple, so tell us if it feels too mystical.",
+  ours="Your notes suggested one main palette with a colour for each approach. Here the colours follow the sky instead. The evening part is a deep purple, so tell me if it feels too mystical.",
   ask="Are the everyday words for heavy energy, imprints, clearing and soul retrieval true to how you were taught?"),
  dict(src='3-gentle-guide', id='gentle-guide', name='Gentle guide', short='The page asks what\'s been going on, then suggests a gentle first step.',
   idea="Many people don't know which kind of help they need. So the page asks how they've been feeling, suggests one place to start, and answers the thing that worries them most. Try tapping a few answers.",
-  asked=[("\"Not sure which approach is right for you? Let's talk.\"", "We liked that line so much that we built the whole page around it."),
+  asked=[("\"Not sure which approach is right for you? Let's talk.\"", "I liked that line so much that I built the whole page around it."),
          ("Let people go straight to what they came for", "They choose what fits, or compare all three approaches side by side."),
          ("Therapy as evidence-based, energy work as complementary", "The comparison says so plainly. Addiction, trauma and low mood always lead to talk therapy first."),
          ("Calm colours", "These come from the \"Ocean calm\" palette in your notes.")],
-  ours="Your notes suggested soft serif headings. We used a rounder, plainer font here because it's easy to read when you're stressed. The colours lean blue-green, so tell us if it feels clinical.",
+  ours="Your notes suggested soft serif headings. I used a rounder, plainer font here because it's easy to read when you're stressed. The colours lean blue-green, so tell me if it feels clinical.",
   ask="Tap through some answers the way a client might. Are you happy with what it suggests?"),
  dict(src='6-before-you-trust-me', id='before-you-trust-me', name='Before you trust me', short='The page answers what nervous people really want to ask.',
   idea="This one is for someone who needs you but is scared to book. It answers their private questions in the order they'd come up: who will find out, what happens in the room, what if I slip, and can I check you're qualified?",
@@ -49,7 +49,7 @@ e = html.escape
 tabs = ''.join(f'<button role="tab" id="t-{d["id"]}" aria-controls="p-{d["id"]}" aria-selected="false" tabindex="-1" data-id="{d["id"]}">{d["name"]}</button>' for d in D)
 frames = ''.join(f'<div class="pane" role="tabpanel" id="p-{d["id"]}" aria-labelledby="t-{d["id"]}"><iframe title="{d["name"]} design" data-src="designs/{d["id"]}.html"></iframe></div>' for d in D)
 cards = ''.join(f'<button class="card" data-id="{d["id"]}"><img src="img/preview-{n}.jpg" alt=""><strong>{d["name"]}</strong><span>{e(d["short"])}</span></button>' for n, d in enumerate(D, 1))
-notes = ''.join(f'<div class="nt" data-note="{d["id"]}" hidden><p class="idea">{e(d["idea"])}</p><h3>What you asked for, and where it is</h3><dl>' + ''.join(f'<div><dt>{e(q)}</dt><dd>{e(w)}</dd></div>' for q, w in d['asked']) + f'</dl><h3>Where we tried something different</h3><p>{e(d["ours"])}</p><div class="ask"><h3>One question for you</h3><p>{e(d["ask"])}</p></div></div>' for d in D)
+notes = ''.join(f'<div class="nt" data-note="{d["id"]}" hidden><p class="idea">{e(d["idea"])}</p><h3>What you asked for, and where it is</h3><dl>' + ''.join(f'<div><dt>{e(q)}</dt><dd>{e(w)}</dd></div>' for q, w in d['asked']) + f'</dl><h3>Where I tried something different</h3><p>{e(d["ours"])}</p><div class="ask"><h3>One question for you</h3><p>{e(d["ask"])}</p></div></div>' for d in D)
 (O / 'index.html').write_text('''<!DOCTYPE html>
 <html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Three website designs</title><meta name="robots" content="noindex,nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Petrona:wght@350..500&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
@@ -78,9 +78,9 @@ h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.015em;line-heigh
 <body>
 <header class="bar"><button class="home" id="home" type="button">Welcome page</button><div role="tablist" aria-label="Designs">''' + tabs + '''</div><button class="why" id="why" type="button" aria-expanded="false" aria-controls="note" aria-label="Why this design?" hidden><span class="l">Why this design?</span><span class="s">Why?</span></button></header>
 <main class="stage">
-<section class="hi" id="hi"><div><h1>Hi Petra, here are three ideas for your website</h1><p class="in">Each one is a single page that holds everything, so you can go live sooner. Pick one and scroll slowly, as if you were visiting for the first time. Go with your first feeling. When you're curious, tap <strong>Why</strong> at the top to read what we were thinking.</p>
+<section class="hi" id="hi"><div><h1>Hi Petra, here are three ideas for your website</h1><p class="in">Each one is a single page that holds everything, so you can go live sooner. Pick one and scroll slowly, as if you were visiting for the first time. When you're curious, tap <strong>Why</strong> at the top to read what I was thinking.</p>
 <div class="cards">''' + cards + '''</div>
-<div class="how"><div><h2>While you look</h2><ul><li>Which one feels most like you?</li><li>Does anything feel wrong, or not like you?</li><li>Is there a part you'd like to keep from another one?</li></ul></div><div><h2>Still to come</h2><ul><li>Energy medicine has its own section for now, and can grow into its own page later.</li><li>All photos are placeholders, including the portrait.</li><li>Dotted underlines mark details we need from you.</li><li>Promises in the text are drafts for you to change.</li><li>The forms don't send anything yet.</li></ul></div></div></div></section>
+<div class="how"><div><h2>While you look</h2><ul><li>Which one feels most like you?</li><li>Does anything feel wrong, or not like you?</li><li>Is there a part you'd like to keep from another one?</li></ul></div><div><h2>Still to come</h2><ul><li>Energy medicine has its own section for now, and can grow into its own page later.</li><li>All photos are placeholders, including the portrait.</li><li>Dotted underlines mark details I need from you.</li><li>Promises in the text are drafts for you to change.</li><li>The forms don't send anything yet.</li></ul></div></div></div></section>
 ''' + frames + '''
 <aside class="note" id="note" aria-label="Why this design?"><div class="nh"><h2 id="nt" tabindex="-1"></h2><button class="x" id="x" type="button" aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg></button></div><div class="nb" id="nb">''' + notes + '''<p class="fine">Photos, prices and dotted text are placeholders.</p><button class="bk" id="bk" type="button">Back to the welcome page</button></div></aside>
 </main>
