@@ -10,6 +10,7 @@ Yellow-highlighted text in the mockup is a placeholder for Petra to fill in or c
 
 ## Landing page versions
 
-- **`landing-pages/index.html`**: compare five alternative landing pages with the original mockup. Start here.
+- **`landing-pages/index.html`**: compare six alternative landing pages with the original mockup. Start here.
 - **`03-landing-page-versions.md`**: what each version is betting on, its risks and a recommendation.
+- **`04-client-walkthrough.md`**: the pages read as a client would, what was missing, and what Petra needs to confirm for version 6.
 - **`img/`**: stock placeholder photos from Unsplash, shared by every page. The person in `portrait.jpg` is not Petra.
