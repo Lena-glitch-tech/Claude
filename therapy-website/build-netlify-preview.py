@@ -29,7 +29,7 @@ D = [
          ("A hand-drawn line and soft shapes", "One line starts as a tangle and loosens as you scroll."),
          ("Soft serif headings and lots of space", "Both are here, on white with deep greens."),
          ("A colour for each approach", "Green for talk, terracotta for breath, plum for energy medicine. Tap between them under \"What actually happens in the room?\"")],
-  ours="It's the most direct of the three. It says who you can't help, and explains why there are no client reviews. It also makes promises in your name, and those are only drafts.",
+  ours="It's the most direct of the three. It says who you can't help, and shows people how to check your credentials. It also makes promises in your name, and those are only drafts.",
   ask="Which of the promises would you not make, or say differently?"),
 ]
 used = set()
@@ -80,7 +80,7 @@ h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.015em;line-heigh
 <main class="stage">
 <section class="hi" id="hi"><div><h1>Hi Petra, here are three ideas for your website</h1><p class="in">Each one is a single page that holds everything, so you can go live sooner. Pick one and scroll slowly, as if you were visiting for the first time. When you're curious, tap <strong>Why</strong> at the top to read what I was thinking.</p>
 <div class="cards">''' + cards + '''</div>
-<div class="how"><div><h2>While you look</h2><ul><li>Which one feels most like you?</li><li>Does anything feel wrong, or not like you?</li><li>Is there a part you'd like to keep from another one?</li></ul></div><div><h2>Still to come</h2><ul><li>Energy medicine has its own section for now, and can grow into its own page later.</li><li>All photos are placeholders, including the portrait.</li><li>Dotted underlines mark details I need from you.</li><li>Promises in the text are drafts for you to change.</li><li>The forms don't send anything yet.</li></ul></div></div></div></section>
+<div class="how"><div><h2>While you look</h2><ul><li>Which one feels most like you?</li><li>Does anything feel wrong, or not like you?</li><li>Is there a part you'd like to keep from another one?</li></ul></div><div><h2>Still to come</h2><ul><li>Energy medicine has its own section for now, and can grow into its own page later.</li><li>There's space for client reviews, if you have some you're allowed to share.</li><li>All photos are placeholders, including the portrait.</li><li>Dotted underlines mark details I need from you.</li><li>Promises in the text are drafts for you to change.</li><li>The forms don't send anything yet.</li></ul></div></div></div></section>
 ''' + frames + '''
 <aside class="note" id="note" aria-label="Why this design?"><div class="nh"><h2 id="nt" tabindex="-1"></h2><button class="x" id="x" type="button" aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg></button></div><div class="nb" id="nb">''' + notes + '''<p class="fine">Photos, prices and dotted text are placeholders.</p><button class="bk" id="bk" type="button">Back to the welcome page</button></div></aside>
 </main>

@@ -261,7 +261,7 @@ Footer: crisis lines · Acknowledgement of Country · registration · disclaimer
 
 > These are design and content considerations, not legal advice. Petra should check them against her registering body's code.
 
-- [ ] **Registration decides the rules.** If Petra is an **AHPRA-registered psychologist**, the National Law (s133) **bans testimonials** about clinical services, and AHPRA's advertising guidelines apply strictly. If she's a **PACFA/ACA counsellor**, follow their codes of ethics on advertising. *The mockup deliberately has no testimonials until this is confirmed.*
+- [ ] **Registration decides the rules.** If Petra is an **AHPRA-registered psychologist**, the National Law (s133) **bans testimonials** about clinical services, and AHPRA's advertising guidelines apply strictly. If she's a **PACFA/ACA counsellor**, follow their codes of ethics on advertising (PACFA allows truthful testimonials with a clear permission statement; see `04-client-walkthrough.md`, item 8). *The mockup deliberately has no testimonials until this is confirmed.*
 - [ ] **No health claims for energy medicine.** Present it as complementary and spiritual; don't say it treats, cures or diagnoses anything. Australian Consumer Law and the state codes of conduct for health practitioners prohibit misleading health claims. ✅ *disclaimer on page + footer*
 - [ ] **Medicare:** counsellors are generally *not* eligible for Better Access rebates; some private health funds do rebate PACFA/ACA-registered counsellors. Only mention what's true for her.
 - [ ] **Crisis information in the footer:** Lifeline 13 11 14, 000, and for addiction the **National Alcohol and Other Drug Hotline 1800 250 015**. ✅

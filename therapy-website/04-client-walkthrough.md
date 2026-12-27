@@ -44,5 +44,5 @@ Dotted text marks a missing detail. The items below are **promises written on he
 5. **Energy medicine:** who taught her, in which tradition, and who it isn't suitable for.
 6. **Fees:** the page uses a sample $160. She needs to set the real fee, reduced-fee places and cancellation rule.
 7. **Replies:** can she answer within one working day, and by text?
-8. **No reviews:** the page says she doesn't ask for them. If she's AHPRA-registered she can't use testimonials about her care in advertising anyway. If she isn't, and wants reviews, change that text.
+8. **Client reviews:** designs 2, 3 and 6 have marked spaces for them. The Australian rules depend on her registration. [PACFA](https://www.pacfa.org.au/common/Uploaded%20files/PCFA/Documents/Documents%20and%20Forms/Guidelines-for-advertising-counselling-and-psychotherapy-services.pdf) (section 5.3) allows testimonials that are truthful and factual, with a clear permission statement. [AHPRA](https://www.ahpra.gov.au/resources/advertising-hub/resources-for-advertisers/testimonial-tool.aspx) professions, such as psychology, can't use comments about clinical care in advertising, only things like communication style or service. ACA's code still needs checking.
 9. **The video:** 30 seconds on a phone, near a window, in her own words. I think this would do more for trust than anything else here.
