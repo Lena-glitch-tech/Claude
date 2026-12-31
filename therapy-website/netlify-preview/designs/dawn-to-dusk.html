@@ -21,7 +21,7 @@ p{margin:0 0 1em;text-wrap:pretty}a{color:inherit;text-underline-offset:4px}
 .wrap{max-width:1180px;margin:auto;padding-inline:clamp(20px,5vw,56px)}
 .btn{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;min-height:54px;padding:12px 30px;border-radius:99px;background:var(--rose);color:#fff;text-decoration:none;font-weight:700;border:0;font-size:17px}
 .btn:hover{background:#732f35}.btn.moon{background:#f6e7c8;color:var(--night)}.btn.moon:hover{background:#fff}
-.fill{text-decoration:underline dotted;text-decoration-thickness:2px;text-underline-offset:4px}
+.fill{-webkit-text-decoration-line:underline;-webkit-text-decoration-style:dotted;text-decoration-line:underline;text-decoration-style:dotted;text-decoration-thickness:2px;text-underline-offset:4px}
 
 header{position:sticky;top:0;z-index:20;height:0;display:flow-root}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:14px auto 0;max-width:1120px;width:calc(100% - 28px);background:#fffaf4;border-radius:99px;padding:8px 8px 8px 26px;box-shadow:0 6px 30px rgba(50,25,40,.12)}
@@ -79,7 +79,7 @@ img[alt^="Placeholder portrait"]{object-position:46% 40%}
 </head>
 <body>
 
-<header><div class="bar"><a href="#">Petra</a><nav class="mn" aria-label="Main"><a href="#talk">Talk</a><a href="#breath">Breath</a><a href="#petra">About</a><a href="#energy">Energy medicine</a><a href="#cost">Fees</a></nav>
+<header><div class="bar"><a href="#">Petra</a><nav class="mn" aria-label="Main"><a href="#talk">Talk therapy</a><a href="#breath">Breath &amp; movement</a><a href="#petra">About</a><a href="#energy">Energy medicine</a><a href="#cost">Fees</a></nav>
 <svg class="arc" viewBox="0 0 190 38" aria-hidden="true"><path d="M8 34Q95-22 182 34" fill="none" stroke="#d9c3b6" stroke-width="2" stroke-linecap="round"/><circle id="orb" r="8" cx="8" cy="34" fill="#e98b5b"/><text id="hour" x="95" y="34" text-anchor="middle">Sunrise</text></svg>
 <details class="mm" id="mm"><summary>Menu</summary><nav aria-label="Menu"><a href="#talk">Talk therapy</a><a href="#breath">Breath &amp; movement</a><a href="#petra">About Petra</a><a href="#energy">Energy medicine</a><a href="#cost">Fees</a><a href="#private">Privacy</a></nav></details><a class="btn" href="#write">Free chat</a></div></header>
 <main>
@@ -89,8 +89,8 @@ img[alt^="Placeholder portrait"]{object-position:46% 40%}
 <figure><img src="../img/sunrise.jpg" alt="Sunrise over a beach with gentle waves"></figure></section>
 
 <section class="part morning" id="talk" data-h="Morning"><div class="wrap two"><div><p class="when">In the morning, clarity</p><h2>Talk it through</h2>
-<p>Maybe you woke up promising that today will be different. Maybe you're just tired of your own thoughts. Talk therapy gives all of that somewhere to go.</p><p>We start here, with evidence-based approaches such as CBT, ACT and trauma-informed therapy. You don't have to have stopped drinking or using, or be sure that you want to.</p>
-<ul class="tags"><li>Addiction and recovery</li><li>Anxiety and overthinking</li><li>Depression and low mood</li><li>Trauma, recent or long ago</li></ul><a href="#cost">What does it cost?</a></div>
+<p>Maybe you woke up promising that today will be different. Maybe you're just tired of your own thoughts. Talk therapy gives all of that somewhere to go.</p><p>I use evidence-based approaches such as CBT, ACT and trauma-informed therapy. You don't have to have stopped drinking or using, or be sure that you want to.</p>
+<ul class="tags"><li>Addiction and recovery</li><li>Anxiety and overthinking</li><li>Depression and low mood</li><li>Trauma, recent or long ago</li><li>Grief, stress and burnout</li><li>Relationships, self-worth and life changes</li></ul><a href="#cost">What does it cost?</a></div>
 <figure><img src="../img/room.jpg" alt="A sunlit room with armchairs and plants"></figure></div></section>
 
 <section class="part midday" id="breath" data-h="Midday"><div class="wrap">
@@ -98,7 +98,7 @@ img[alt^="Placeholder portrait"]{object-position:46% 40%}
 <div class="txt"><p class="when">At midday, a pause</p><h2>Come back to your breath</h2><p id="sunhint">Tap the sun for three slow breaths: in for four, out for six. This is how breath and movement sessions feel. Small, gentle, yoga-based practices, adapted to your body and your day.</p><p>No yoga experience needed, and you can do it all from a chair.</p></div></div></section>
 
 <section class="part golden" id="petra" data-h="Afternoon"><div class="wrap two"><figure><img src="../img/portrait.jpg" alt="Placeholder portrait, to be replaced with a photo of Petra"></figure><div><p class="when">Walking beside you</p><h2>I'm Petra</h2>
-<p>I bring talk therapy, yoga and shamanic energy medicine into one practice, because people aren't only a mind, or only a body.</p><p><span class="fill">A few warm lines from Petra about her own path to this work.</span></p><dl class="ck"><div><dt>Registered</dt><dd><span class="fill">PACFA or ACA, member number.</span> Look me up on the public register before you call.</dd></div><div><dt>Trained</dt><dd><span class="fill">Degree, place and year.</span> Ask to see it, any time.</dd></div><div><dt>Honest</dt><dd>If I'm not the right person, I'll say so and help you find someone who is.</dd></div></dl><a href="#write">Say hello</a></div></div></section>
+<p>I bring talk therapy, yoga and shamanic energy medicine into one practice, because people aren't only a mind, or only a body.</p><p><span class="fill">A few warm lines from Petra about her own path to this work.</span></p><dl class="ck"><div><dt>Registered</dt><dd><span class="fill">Petra's professional body and how to look her up, once confirmed.</span></dd></div><div><dt>Trained</dt><dd><span class="fill">Degree, place and year.</span> Ask to see it, any time.</dd></div><div><dt>Honest</dt><dd>If I'm not the right person, I'll say so and help you find someone who is.</dd></div></dl><a href="#write">Say hello</a></div></div></section>
 
 <section class="said" id="said" data-h="Late afternoon"><div class="wrap"><p class="when">On the way home</p><h2>What clients say</h2><div class="qs"><figure><blockquote><span class="fill">Client review: what it's like to work with Petra</span></blockquote><figcaption><span class="fill">First name or initial, shared with permission</span></figcaption></figure><figure><blockquote><span class="fill">Client review: what they'd tell a friend who's nervous</span></blockquote><figcaption><span class="fill">First name or initial, shared with permission</span></figcaption></figure></div></div></section>
 
@@ -111,7 +111,7 @@ img[alt^="Placeholder portrait"]{object-position:46% 40%}
 <div><dt>An imprint</dt><dd>The same pattern again, even when you know better</dd></div>
 <div><dt>Clearing</dt><dd>A long breath out, as if you've put something down</dd></div>
 <div><dt>Soul retrieval</dt><dd>Feeling like yourself again</dd></div></dl></div>
-<div class="trio"><div><h3>What happens</h3><p>You rest, fully clothed, while I work quietly. Many people compare it to a guided meditation. <span class="fill">Petra to confirm the details.</span></p></div><div><h3>What it is</h3><p>A complementary, spiritual practice. It doesn't diagnose or treat a condition, and it never replaces your medical or psychological care.</p></div><div><h3>Where it comes from</h3><p><span class="fill">Petra's teacher, tradition and years of training, and how she honours it.</span></p></div><div><h3>Your choice</h3><p>I'll never touch you without asking first. It's here if you feel drawn to it. If you don't, we never need to mention it. You can pause or stop at any time.</p></div></div>
+<div class="trio"><div><h3>What happens</h3><p>You rest, fully clothed, while I work quietly. Many people compare it to a guided meditation. <span class="fill">Petra to confirm the details.</span></p></div><div><h3>What it is</h3><p>A complementary, spiritual practice. It doesn't diagnose or treat a condition, and it never replaces your medical or psychological care.</p></div><div><h3>Where it comes from</h3><p><span class="fill">Petra's teacher, tradition and years of training, and how she honours it.</span></p></div><div><h3>Your choice</h3><p>Choose it on its own, or weave it in with talk therapy and breathwork. I'll never touch you without asking first, and you can pause or stop at any time.</p></div></div>
 <a href="#write">Ask me about energy medicine</a></div></section>
 
 <section class="night" id="night" data-h="3 am"><div class="wrap"><h2>And at 3 am, the questions</h2><p class="lead">The house is quiet and your head isn't. Here are some answers for right now.</p>
